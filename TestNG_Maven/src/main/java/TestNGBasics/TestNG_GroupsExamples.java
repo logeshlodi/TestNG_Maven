@@ -19,7 +19,7 @@ public class TestNG_GroupsExamples {
 		System.out.println("Add Item to the Cart");
 	}
 	
-	@Test(groups = {"Sanity"})
+	@Test(groups = {"Sanity"} , alwaysRun =  false)
 	public void donePayment() {
 		System.out.println("Complete Payment");
 	}

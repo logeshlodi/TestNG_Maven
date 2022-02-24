@@ -14,7 +14,7 @@ public class TestNG_AssertionExamples {
 	@Test(priority = 1)
 	public void softAssert(){
 		SoftAssert softAssertion= new SoftAssert();
-		System.out.println("softAssert Method Was Started");
+        System.out.println("softAssert Method Was Started");
 		softAssertion.assertTrue(false);
 		System.out.println("softAssert Method Was Executed");
 		
@@ -30,6 +30,7 @@ public class TestNG_AssertionExamples {
 	
 	@Test(priority = 2)
 	public void hardAssert(){
+
 		System.out.println("hardAssert Method Was Started");
 		Assert.assertTrue(true);
 		System.out.println("hardAssert Method Was Executed");

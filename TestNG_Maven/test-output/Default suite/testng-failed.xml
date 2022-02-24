@@ -3,11 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="challenge.UploadFileUsingFileDetector">
+      <class name="TestNGBasics.TestNG_ParametersExamples">
         <methods>
-          <include name="upload"/>
+          <include name="params"/>
         </methods>
-      </class> <!-- challenge.UploadFileUsingFileDetector -->
+      </class> <!-- TestNGBasics.TestNG_ParametersExamples -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

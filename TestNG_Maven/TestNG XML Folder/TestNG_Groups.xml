@@ -4,8 +4,8 @@
 	<test thread-count="5" name="Test">
 		<groups>
 			<run>
-			<exclude name="Sanity"></exclude>
-			<include name="Regression"></include>
+			<exclude name="Regression"></exclude>
+			<include name="Sanity"></include>
 			</run>
 		</groups>
 		<classes>
