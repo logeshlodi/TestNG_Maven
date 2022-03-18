@@ -1,6 +1,6 @@
 package challenge;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -41,7 +41,7 @@ public class DownloadPDF {
 		options.setHeadless(false);
 		FirefoxOptions profile1 = options.setProfile(profile);
 		driver = new FirefoxDriver(profile1);
-		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		driver.manage().window().maximize();
 		driver.get("http://enos.itcollege.ee/~jpoial/allalaadimised/reading/");
 		WebElement pdf = driver.findElement(By.linkText("Advanced-java.pdf"));

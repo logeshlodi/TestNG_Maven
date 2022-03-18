@@ -1,6 +1,6 @@
 package challenge;
 
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -17,7 +17,7 @@ public class UploadFileUsingFileDetector {
 	public void upload() {
 		driver = new ChromeDriver();
 		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		driver.get("http://files.fm");
 		WebElement ele = driver.findElement(By.xpath("//input[@type='file'][2]"));
 

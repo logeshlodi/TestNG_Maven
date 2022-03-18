@@ -3,11 +3,12 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="TestNGBasics.TestNG_ParametersExamples">
+      <class name="TestNGBasics.TestNG_AssertionExamples">
         <methods>
-          <include name="params"/>
+          <include name="softAssert"/>
+          <include name="hardAssert"/>
         </methods>
-      </class> <!-- TestNGBasics.TestNG_ParametersExamples -->
+      </class> <!-- TestNGBasics.TestNG_AssertionExamples -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

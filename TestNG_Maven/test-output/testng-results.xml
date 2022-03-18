@@ -1,21 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="3" total="5" passed="2" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2022-01-07T21:22:41 IST" name="Default suite" finished-at="2022-01-07T21:22:41 IST" duration-ms="134">
+  <suite started-at="2022-03-09T21:35:00 IST" name="Suite" finished-at="2022-03-09T21:35:00 IST" duration-ms="79">
     <groups>
+      <group name="Sanity">
+        <method signature="TestNG_GroupsExamples.addToCart()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" name="addToCart" class="TestNGBasics.TestNG_GroupsExamples"/>
+        <method signature="TestNG_GroupsExamples.donePayment()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" name="donePayment" class="TestNGBasics.TestNG_GroupsExamples"/>
+      </group> <!-- Sanity -->
     </groups>
-    <test started-at="2022-01-07T21:22:41 IST" name="Default test" finished-at="2022-01-07T21:22:41 IST" duration-ms="134">
-      <class name="interviewQuestions.Guess">
-        <test-method is-config="true" signature="before()[pri:0, instance:interviewQuestions.Guess@2b662a77]" started-at="2022-01-07T21:22:41 IST" name="before" finished-at="2022-01-07T21:22:41 IST" duration-ms="30" status="PASS">
+    <test started-at="2022-03-09T21:35:00 IST" name="Test" finished-at="2022-03-09T21:35:00 IST" duration-ms="79">
+      <class name="TestNGBasics.TestNG_GroupsExamples">
+        <test-method signature="addToCart()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" started-at="2022-03-09T21:35:00 IST" name="addToCart" finished-at="2022-03-09T21:35:00 IST" duration-ms="13" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- before -->
-        <test-method signature="myTest()[pri:0, instance:interviewQuestions.Guess@2b662a77]" started-at="2022-01-07T21:22:41 IST" name="myTest" finished-at="2022-01-07T21:22:41 IST" duration-ms="65" status="PASS">
+        </test-method> <!-- addToCart -->
+        <test-method signature="donePayment()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" started-at="2022-03-09T21:35:00 IST" name="donePayment" finished-at="2022-03-09T21:35:00 IST" duration-ms="2" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- myTest -->
-      </class> <!-- interviewQuestions.Guess -->
-    </test> <!-- Default test -->
-  </suite> <!-- Default suite -->
+        </test-method> <!-- donePayment -->
+      </class> <!-- TestNGBasics.TestNG_GroupsExamples -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
 </testng-results>

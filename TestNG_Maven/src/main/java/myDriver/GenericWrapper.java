@@ -2,7 +2,7 @@ package myDriver;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
@@ -22,7 +22,7 @@ public class GenericWrapper implements Wrapper{
 		driver = new ChromeDriver();
 		driver.manage().window().maximize();
 		driver.get(url);	
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		System.out.println("Entered url is "+url);
 		takeSnap();
 	}

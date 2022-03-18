@@ -7,7 +7,7 @@ import java.awt.Toolkit;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import javax.imageio.ImageIO;
 
@@ -22,7 +22,7 @@ public class AlertSnap {
 		//System.setProperty("webdriver.chrome.driver", "./driver/chromedriver.exe");
 		ChromeDriver driver = new ChromeDriver();
 		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		driver.get("https://www.irctc.co.in/eticketing/loginHome.jsf");
 		driver.findElement(By.xpath("//span[text()='AGENT LOGIN']")).click();
 		driver.findElement(By.id("loginbutton")).click();

@@ -2,9 +2,8 @@ package gridScript;
 
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
-import org.openqa.selenium.Platform;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -32,7 +31,7 @@ public class Leaftaps {
 		// Load the URL
 		driver.get("http://leaftaps.com/opentaps");
 		// Set wait
-		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 		// Maximize
 		driver.manage().window().maximize();
 	}

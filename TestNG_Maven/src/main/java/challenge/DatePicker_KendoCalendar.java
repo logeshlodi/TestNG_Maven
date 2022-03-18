@@ -1,5 +1,6 @@
 package challenge;
 
+import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -25,7 +26,7 @@ public class DatePicker_KendoCalendar {
 		// Launch the demo site to handle date time picker.
 		browser = new FirefoxDriver();
 		browser.manage().window().maximize();
-		wait = new WebDriverWait(browser, 5);
+		wait = new WebDriverWait(browser, Duration.ofSeconds(5));
 	}
 
 	@Test

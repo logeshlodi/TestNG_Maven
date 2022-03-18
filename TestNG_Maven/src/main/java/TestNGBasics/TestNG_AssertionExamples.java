@@ -21,7 +21,7 @@ public class TestNG_AssertionExamples {
 		softAssertion.assertEquals("Hello", "HELLO", "First soft assert failed");
 		System.out.println("Soft assert success....");
 		softAssertion.assertTrue("Hello".equals("hello"), "Second soft assert failed");
-		softAssertion.assertTrue("Welcome".equals("Welcome"), "Third soft assert failed");
+		softAssertion.assertTrue("Welcome".equals("Welcome"), "Third soft assert passed");
 		System.out.println("*** test case two executed successfully ***");
 		
 		softAssertion.assertAll();
@@ -36,7 +36,7 @@ public class TestNG_AssertionExamples {
 		System.out.println("hardAssert Method Was Executed");
 		
 		System.out.println("*** test case one started ***");
-		Assert.assertEquals(5, 5, "First hard assert failed");
+		Assert.assertEquals(5, 5, "First hard assert passed");
 		System.out.println("hard assert success....");
 		Assert.assertTrue("Hello".equals("hello"), "Second hard assert failed");
 		System.out.println("*** test case one executed successfully ***");

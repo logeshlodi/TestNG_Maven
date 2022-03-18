@@ -3,10 +3,9 @@ package TestNG_Maven;
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -27,7 +26,7 @@ void naukriLocalRunUsingChrome() {
 	op.setHeadless(true);
 	driver = new ChromeDriver(op);	
 	driver.get("https://www.naukri.com/");
-	driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 	WebElement uploadEle = driver.findElement(By.cssSelector("#file_upload"));
 	uploadEle.sendKeys(getFile());
 	String errorMsg = driver.findElement(By.cssSelector(".error-header .error")).getText();
@@ -41,7 +40,7 @@ void naukriLocalRunUsingChrome() {
 void naukriLocalRunUsingFireFox() {
 	driver = new FirefoxDriver();
 	driver.get("https://www.naukri.com/");
-	driver.manage().timeouts().implicitlyWait(40, TimeUnit.SECONDS);
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(40));
 	WebElement uploadEle = driver.findElement(By.cssSelector("#file_upload"));
 	uploadEle.sendKeys(getFile());
 	String errorMsg = driver.findElement(By.cssSelector(".error-header .error")).getText();
@@ -53,7 +52,7 @@ void naukriLocalRunUsingFireFox() {
 void uploadMultipleFiles() {
 	driver = new ChromeDriver();	
 	driver.get("https://files.fm/");
-	driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 	WebElement uploadEle = driver.findElement(By.xpath("//input[@type='file'][2]"));
 	LocalFileDetector detector = new LocalFileDetector();
 	((RemoteWebElement)uploadEle).setFileDetector(detector);
@@ -82,7 +81,7 @@ void naukri() throws MalformedURLException {
 	driver = new RemoteWebDriver(new URL(Cred.URL), caps);
 	driver.manage().window().maximize();
 	driver.get("https://www.naukri.com/");
-	driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS);
+	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
 	WebElement uploadEle = driver.findElement(By.id("file_upload"));
 	LocalFileDetector detector = new LocalFileDetector();
 	((RemoteWebElement)uploadEle).setFileDetector(detector);
