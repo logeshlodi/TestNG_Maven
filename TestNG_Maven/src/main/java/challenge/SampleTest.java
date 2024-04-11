@@ -97,7 +97,7 @@ public class SampleTest {
 		DesiredCapabilities dc = new DesiredCapabilities();
 //		DesiredCapabilities.firefox();
 		dc.setCapability(FirefoxOptions.FIREFOX_OPTIONS, options);
-		dc.setCapability(FirefoxProfile.ALLOWED_HOSTS_PREFERENCE, profile);
+		//dc.setCapability(FirefoxProfile.ALLOWED_HOSTS_PREFERENCE, profile);
 //		dc.setCapability("marionette", false);
 
 		/*

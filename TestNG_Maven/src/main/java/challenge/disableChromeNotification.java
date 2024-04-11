@@ -10,7 +10,7 @@ public class disableChromeNotification {
 		ChromeOptions op = new ChromeOptions();
 		op.addArguments("--disable-notifications");
 		ChromeDriver driver = new ChromeDriver(op);
-		op.setHeadless(true);
+		//op.setHeadless(true);
 //		op.addArguments("--allow-silent-push");
 		op.addArguments("--disable-translate-new-ux");
 

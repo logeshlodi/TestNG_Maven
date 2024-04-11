@@ -38,7 +38,7 @@ public class DownloadPDF {
 		profile.setPreference("browser.helperApps.alwaysAsk.force", false);
 		// System.setProperty("webdriver.gecko.driver", "./drivers/geckodriver.exe");
 		FirefoxOptions options = new FirefoxOptions();
-		options.setHeadless(false);
+		//options.setHeadless(false);
 		FirefoxOptions profile1 = options.setProfile(profile);
 		driver = new FirefoxDriver(profile1);
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));

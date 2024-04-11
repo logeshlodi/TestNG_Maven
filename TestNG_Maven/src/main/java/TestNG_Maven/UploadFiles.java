@@ -23,7 +23,7 @@ RemoteWebDriver driver;
 //@Test
 void naukriLocalRunUsingChrome() {
 	ChromeOptions op = new ChromeOptions();
-	op.setHeadless(true);
+	//op.setHeadless(true);
 	driver = new ChromeDriver(op);	
 	driver.get("https://www.naukri.com/");
 	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
