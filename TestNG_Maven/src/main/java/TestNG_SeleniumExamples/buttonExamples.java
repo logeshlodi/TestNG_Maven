@@ -22,7 +22,7 @@ public class buttonExamples {
 		driver.manage().window().maximize();
 
 		// Load app
-		driver.get("http://www.leafground.com/pages/Button.html");
+		driver.get("https://www.leafground.com/button.xhtml");
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 

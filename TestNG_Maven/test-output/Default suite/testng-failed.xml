@@ -3,12 +3,11 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="TestNGBasics.TestNG_AssertionExamples">
+      <class name="gridScript.JqueryUi">
         <methods>
-          <include name="softAssert"/>
-          <include name="hardAssert"/>
+          <include name="frame"/>
         </methods>
-      </class> <!-- TestNGBasics.TestNG_AssertionExamples -->
+      </class> <!-- gridScript.JqueryUi -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

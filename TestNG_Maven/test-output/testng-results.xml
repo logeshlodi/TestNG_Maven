@@ -1,25 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="3" total="5" passed="2" failed="0" skipped="0">
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2022-03-09T21:35:00 IST" name="Suite" finished-at="2022-03-09T21:35:00 IST" duration-ms="79">
+  <suite started-at="2024-04-18T15:22:29 IST" name="Default suite" finished-at="2024-04-18T15:22:38 IST" duration-ms="8177">
     <groups>
-      <group name="Sanity">
-        <method signature="TestNG_GroupsExamples.addToCart()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" name="addToCart" class="TestNGBasics.TestNG_GroupsExamples"/>
-        <method signature="TestNG_GroupsExamples.donePayment()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" name="donePayment" class="TestNGBasics.TestNG_GroupsExamples"/>
-      </group> <!-- Sanity -->
     </groups>
-    <test started-at="2022-03-09T21:35:00 IST" name="Test" finished-at="2022-03-09T21:35:00 IST" duration-ms="79">
-      <class name="TestNGBasics.TestNG_GroupsExamples">
-        <test-method signature="addToCart()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" started-at="2022-03-09T21:35:00 IST" name="addToCart" finished-at="2022-03-09T21:35:00 IST" duration-ms="13" status="PASS">
+    <test started-at="2024-04-18T15:22:29 IST" name="Default test" finished-at="2024-04-18T15:22:38 IST" duration-ms="8177">
+      <class name="challenge.DownloadFiles">
+        <test-method signature="downloadFiles()[pri:0, instance:challenge.DownloadFiles@3f6f6701]" started-at="2024-04-18T15:22:29 IST" name="downloadFiles" finished-at="2024-04-18T15:22:38 IST" duration-ms="8127" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- addToCart -->
-        <test-method signature="donePayment()[pri:0, instance:TestNGBasics.TestNG_GroupsExamples@359f7cdf]" started-at="2022-03-09T21:35:00 IST" name="donePayment" finished-at="2022-03-09T21:35:00 IST" duration-ms="2" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- donePayment -->
-      </class> <!-- TestNGBasics.TestNG_GroupsExamples -->
-    </test> <!-- Test -->
-  </suite> <!-- Suite -->
+        </test-method> <!-- downloadFiles -->
+      </class> <!-- challenge.DownloadFiles -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
 </testng-results>

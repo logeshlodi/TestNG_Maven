@@ -3,13 +3,11 @@
 <suite name="Failed suite [Selenium]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="TestNG(failed)">
     <classes>
-      <class name="TestNG_Maven.AppTest">
+      <class name="gridScript.JqueryUi">
         <methods>
-          <include name="beforeMethod"/>
-          <include name="f"/>
-          <include name="afterMethod"/>
+          <include name="frame"/>
         </methods>
-      </class> <!-- TestNG_Maven.AppTest -->
+      </class> <!-- gridScript.JqueryUi -->
     </classes>
   </test> <!-- TestNG(failed) -->
 </suite> <!-- Failed suite [Selenium] -->

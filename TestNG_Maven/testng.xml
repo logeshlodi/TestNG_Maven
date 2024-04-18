@@ -3,7 +3,7 @@
 <suite name="Selenium">
   <test thread-count="5" name="TestNG">
     <classes>
-      <class name="TestNG_Maven.AppTest"/>
+      <class name="challenge.ZoomPage"/>
     </classes>
   </test> <!-- TestNG -->
 </suite> <!-- Selenium -->

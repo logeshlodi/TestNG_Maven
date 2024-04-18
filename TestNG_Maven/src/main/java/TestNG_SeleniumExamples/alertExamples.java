@@ -23,7 +23,7 @@ public class alertExamples {
 		// Load app
 		//driver.get("https://jqueryui.com/tooltip/");
 		
-		driver.get("http://www.leafground.com/pages/Alert.html");
+		driver.get("https://www.leafground.com/alert.xhtml");
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		
