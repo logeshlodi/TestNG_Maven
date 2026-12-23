@@ -74,7 +74,7 @@ Testcontainers for a real MySQL, Checkstyle and SpotBugs for static analysis.
 
 ## File-by-file review
 
-Paths are under `TestNG_Maven/` unless they start with `.github` or `docs`.
+Paths are relative to the repository root. (Until December 2026 the project sat in a `TestNG_Maven/` subfolder.)
 
 | File | Purpose | Problems found | Change and reason | Breaking |
 |------|---------|----------------|-------------------|----------|

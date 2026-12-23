@@ -35,7 +35,7 @@ runnable test that checks its result, and every topic ends with interview questi
 
 ```bash
 git clone https://github.com/logeshlodi/TestNG_Maven.git
-cd TestNG_Maven/TestNG_Maven
+cd TestNG_Maven
 ./mvnw test                                            # offline TestNG basics, no browser needed
 ./mvnw test -Dsuite="TestNG XML Folder/browser.xml"   # every Selenium example in Chrome
 ```
@@ -60,7 +60,7 @@ changed. Details: [docs/FRAMEWORK-DESIGN.md](docs/FRAMEWORK-DESIGN.md).
 ## Folder structure
 
 ```
-TestNG_Maven/                    Maven project
+TestNG_Maven/                    repository root, the Maven project
 ├── pom.xml
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           Selenium Grid (hub, Chrome, Firefox)

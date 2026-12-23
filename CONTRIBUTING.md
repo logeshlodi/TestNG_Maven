@@ -10,7 +10,7 @@ This is a personal learning repository, but fixes and new examples are welcome.
 
 ## Adding an example
 
-1. Put the test in `TestNG_Maven/src/test/java` in the package that matches the topic.
+1. Put the test in `src/test/java` in the package that matches the topic.
 2. Use the practice site (`support.LocalSite`) rather than a public demo site. Add a page under
    `src/test/resources/site` if you need one.
 3. Extend `support.BaseTest` for browser tests, use explicit waits, and assert the outcome with AssertJ.
@@ -28,7 +28,6 @@ This is a personal learning repository, but fixes and new examples are welcome.
 ## Checks
 
 ```bash
-cd TestNG_Maven
 ./mvnw verify                                         # offline suite
 ./mvnw test -Dsuite="TestNG XML Folder/browser.xml"  # browser suite
 ```

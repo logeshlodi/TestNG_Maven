@@ -14,7 +14,7 @@
 
 ```bash
 git clone https://github.com/logeshlodi/TestNG_Maven.git
-cd TestNG_Maven/TestNG_Maven
+cd TestNG_Maven
 ./mvnw test          # Windows: mvnw.cmd test
 ```
 
@@ -55,7 +55,7 @@ lines, publish port 4444 on the hub, and run with `SITE_HOST=host.docker.interna
 
 ## 6. IDE setup
 
-**IntelliJ IDEA:** File → Open → select `TestNG_Maven/pom.xml` → Open as Project. Set the project SDK to
+**IntelliJ IDEA:** File → Open → select `pom.xml` → Open as Project. Set the project SDK to
 Java 21 (File → Project Structure). TestNG support is built in: right-click a class or a suite XML →
 Run. Add settings under Run → Edit Configurations → Environment variables.
 
@@ -85,7 +85,7 @@ Jenkins or Azure DevOps: run the same commands (`./mvnw -B test -Dsuite=...`) an
 
 | Problem | Fix |
 |---------|-----|
-| `Tests run: 0` with `-Dtest=...` | The class name is wrong, or you are in the repo root instead of `TestNG_Maven/`. |
+| `Tests run: 0` with `-Dtest=...` | The class name is wrong, or you are not in the repository root. |
 | `Detected Java version ... requires at least 21` | Install Java 21+ and point `JAVA_HOME` at it. |
 | `NoSuchDriverException` / Selenium Manager error | The browser isn't installed, or the network blocks driver downloads. Install the browser, or set `SE_OFFLINE=true` with a driver on `PATH`, or run on a Grid. |
 | Browser window doesn't appear | `HEADLESS` defaults to true when the `CI` variable is set. Run with `HEADLESS=false`. |
