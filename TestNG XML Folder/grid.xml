@@ -10,6 +10,7 @@
       <class name="gridScript.CrystalCruises"/>
       <class name="challenge.DownloadFiles2"/>
       <class name="challenge.SampleTest"/>
+      <class name="challenge.SampleTestHttpClient5"/>
     </classes>
   </test>
 </suite>

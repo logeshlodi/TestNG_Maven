@@ -25,6 +25,7 @@
 		<poi.version>6.0.1</poi.version>
 		<assertj.version>3.27.7</assertj.version>
 		<h2.version>2.6.260</h2.version>
+		<httpclient5.version>5.7</httpclient5.version>
 
 		<maven-compiler.version>3.16.0</maven-compiler.version>
 		<!-- Stay on Surefire 3.5.x: from 3.6.0 Surefire runs TestNG through the JUnit Platform and
@@ -93,6 +94,14 @@
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
 			<version>${h2.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Apache HttpClient 5 for challenge.ActiveNodeDeterminer, the second way to ask the Grid
+		     which node ran a session (challenge.SampleTest uses the JDK HttpClient) -->
+		<dependency>
+			<groupId>org.apache.httpcomponents.client5</groupId>
+			<artifactId>httpclient5</artifactId>
+			<version>${httpclient5.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>

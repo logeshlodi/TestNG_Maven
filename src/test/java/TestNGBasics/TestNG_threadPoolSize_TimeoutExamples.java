@@ -22,6 +22,9 @@ import support.LocalSite;
 public class TestNG_threadPoolSize_TimeoutExamples {
 
 	// @Test(invocationCount = 3, invocationTimeOut = 50000, threadPoolSize = 3)
+	// Laptop variant: @Test(invocationCount = 3, threadPoolSize = 4). A pool bigger than the number of
+	// runs starts all 3 browsers at once and leaves one thread idle; with 2 threads the third run waits
+	// for a free thread, which is easier to see in the "Running on thread" lines. Try both.
 	@Test(invocationCount = 3, threadPoolSize = 2)
 	public void dropDown() {
 		DropdownPage dropdowns = new DropdownPage(DriverFactory.start()).open(LocalSite.page("dropdown.html"));
