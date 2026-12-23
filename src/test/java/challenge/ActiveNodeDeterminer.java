@@ -1,6 +1,7 @@
 package challenge;
 
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
@@ -59,7 +60,7 @@ public class ActiveNodeDeterminer {
 		request.setEntity(new StringEntity(new Json().toJson(Map.of("query", query)), ContentType.APPLICATION_JSON));
 
 		try (CloseableHttpClient client = HttpClients.createDefault()) {
-			String response = client.execute(request, r -> EntityUtils.toString(r.getEntity()));
+			String response = client.execute(request, r -> EntityUtils.toString(r.getEntity(), StandardCharsets.UTF_8));
 
 			Map<String, Object> json = new Json().toType(response, Map.class);
 			Map<String, Object> data = (Map<String, Object>) json.get("data");

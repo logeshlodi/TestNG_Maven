@@ -41,7 +41,7 @@ Some topics have a second way to do the same thing, from earlier laptop examples
 | 29 | Keyword wrapper | `src/main/java/myDriver`, `src/test/java/myDriver/WrapperExamples` | `-Dtest=WrapperExamples` |
 | 30 | Page Object Model, fluent pages | `src/main/java/framework/pages`, `PageObjectExamples` | `-Dtest=PageObjectExamples` |
 | 31 | Driver factory, ThreadLocal, configuration | `framework/DriverFactory`, `framework/BrowserType`, `config/Settings`, `support/BaseTest` | `BROWSER=firefox ./mvnw test -Dtest=PageObjectExamples` |
-| 32 | Parallel execution | `TestNG_invocationCountExamples`, `TestNG_threadPoolSize_TimeoutExamples` (try the laptop variant `threadPoolSize = 4` too), `parallel.xml` vs `sequential.xml` | `parallel.xml` |
+| 32 | Parallel execution | `TestNG_invocationCountExamples`, `TestNG_threadPoolSize_TimeoutExamples` (`dropDown` on 2 threads, the laptop variant `dropDownOnFourThreads` on 4), `parallel.xml` vs `sequential.xml` | `parallel.xml` |
 | 33 | Reporting | `target/surefire-reports/index.html`, `emailable-report.html`, `challenge/SendEmailReport` | any suite |
 | 34 | Docker and Selenium Grid | `docker-compose.yml`, `gridScript/CrystalCruises`, `challenge/SampleTest` (JDK HttpClient), `challenge/SampleTestHttpClient5` + `challenge/ActiveNodeDeterminer` (Apache HttpClient 5, second way), `challenge/DownloadFiles2` | `docker compose up -d`, then `GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"` |
 | 35 | Cloud runs | `gridScript/JqueryUi` (Sauce Labs), `TestNG_Maven/UploadFiles` (BrowserStack) | `cloud.xml` with your own account |

@@ -7,7 +7,7 @@ topic now has more than one way to do it.
 
 | Topic (roadmap step) | Modernized way | Laptop way, kept as a second approach |
 |----------------------|----------------|----------------------------------------|
-| 32 Parallel execution: `threadPoolSize` | `TestNG_threadPoolSize_TimeoutExamples.dropDown()` with `threadPoolSize = 2` | The laptop value `threadPoolSize = 4` is kept as a commented variant above the test, with a note on what changes. Swap the two lines and compare the "Running on thread" output. |
+| 32 Parallel execution: `threadPoolSize` | `TestNG_threadPoolSize_TimeoutExamples.dropDown()` with `threadPoolSize = 2` | The laptop value `threadPoolSize = 4` runs as its own test, `dropDownOnFourThreads()`, next to the default. `poolSizeLimitsTheThreads()` then checks that the 2-thread pool used at most 2 threads and the 4-thread pool used 3 (one per run). Both run in `browser.xml` in CI; compare the "Running on thread" lines. |
 | 34 Selenium Grid: which node ran my session? | `challenge/SampleTest`: JDK `java.net.http.HttpClient` asks Grid 4's GraphQL endpoint | `challenge/ActiveNodeDeterminer` + `challenge/SampleTestHttpClient5`: Apache HttpClient 5 (classic API) with the laptop's `ActiveNodeDeterminer`/`GridNode` design and its longer Firefox download profile. Both run in `grid.xml`. |
 
 Run both Grid ways:
