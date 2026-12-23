@@ -5,9 +5,11 @@
 A learning repository for **TestNG** and **Selenium WebDriver** with **Maven**: annotations, priorities,
 groups, data providers, listeners, retries, parallel runs, Selenium basics, Grid and cloud runs.
 
-> The repo is being modernized in steps. Step 1 (this version) brings the build up to date and takes
-> every secret out of the code. Later steps move the examples into runnable tests with working demo
-> sites, and add the full learning roadmap and interview preparation.
+> The repo is being modernized in steps. Step 1 brought the build up to date and took every secret
+> out of the code. Step 2 (this version) turns every example into a runnable test against a practice
+> site that starts inside the tests, adds a small framework (driver factory, page objects) and runs
+> everything in CI, including on a Selenium Grid in Docker. Step 3 adds the learning roadmap and
+> interview preparation.
 
 ## Requirements
 
@@ -21,11 +23,30 @@ groups, data providers, listeners, retries, parallel runs, Selenium basics, Grid
 
 ```bash
 cd TestNG_Maven
-./mvnw test                      # offline TestNG basics, no browser needed (this is what CI runs)
-./mvnw test -Dsuite="TestNG XML Folder/TestNG_Priority.xml"   # any other suite
+./mvnw test                                                   # offline TestNG basics, no browser
+./mvnw test -Dsuite="TestNG XML Folder/browser.xml"          # every browser example (Chrome)
+./mvnw test -Dsuite="TestNG XML Folder/TestNG_Priority.xml"  # one topic
+./mvnw test -Dtest=DropDownExamples                          # one class
 ```
 
 On Windows use `mvnw.cmd` instead of `./mvnw`.
+
+| Suite | What it runs | Needs |
+|-------|--------------|-------|
+| `offline.xml` (default) | Annotations, priority, groups, dependencies, assertions, retries, Excel data, JDBC with H2 | Nothing |
+| `browser.xml` | All Selenium examples, data providers and parallel runs with a browser, challenges, page objects | Chrome (or `BROWSER=firefox` / `edge`) |
+| `firefox.xml` | Firefox profile download | Firefox |
+| `grid.xml` | Remote runs, downloads from a Grid node, which node ran the session | A Grid: `docker compose up -d`, then `GRID_URL=http://localhost:4444` |
+| `live-sites.xml` | TestLeaf's public Leaftaps CRM | Internet |
+| `cloud.xml` | Sauce Labs and BrowserStack | Accounts (see below) |
+| `learning-failures.xml` | Tests that fail on purpose, to read failure reports | Nothing |
+| `TestNG_*.xml`, `parallel.xml`, `sequential.xml` | One topic each | See the suite |
+
+Browser settings, as environment variables or `-D` properties: `BROWSER` (chrome, firefox, edge),
+`HEADLESS` (true or false; true by default on CI servers), `GRID_URL` (run on a Grid).
+
+The browser examples use the practice pages in `src/test/resources/site`, served by `support.LocalSite`
+inside the test run. Public demo sites change or vanish; local pages keep the examples working offline.
 
 Reports are written to `TestNG_Maven/target/surefire-reports` (`index.html`, `emailable-report.html`).
 
@@ -46,7 +67,7 @@ isn't set. In CI, store them as repository secrets.
 ```bash
 export SAUCE_USERNAME=your-sauce-username
 export SAUCE_ACCESS_KEY=your-sauce-access-key
-./mvnw test -Dsuite="TestNG XML Folder/cloud-and-grid.xml"
+./mvnw test -Dsuite="TestNG XML Folder/cloud.xml"
 ```
 
 All lookups go through `config.Settings`: environment variable first, then system property, then a
@@ -55,6 +76,11 @@ default.
 ## Start a local Selenium Grid
 
 ```bash
-docker run -d -p 4444:4444 --shm-size=2g selenium/standalone-chrome
-export GRID_URL=http://localhost:4444
+cd TestNG_Maven
+docker compose up -d          # hub + Chrome node + Firefox node, UI at http://localhost:4444/ui
+GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"
+docker compose down
 ```
+
+`docker-compose.yml` uses host networking so Grid browsers can reach the practice site. On Docker
+Desktop (Windows, Mac) see the comment at the top of that file.

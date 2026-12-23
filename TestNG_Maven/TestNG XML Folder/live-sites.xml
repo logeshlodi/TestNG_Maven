@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Examples against public practice sites (TestLeaf's Leaftaps CRM). These can fail when the site is
+  down or changes, which is exactly why the main suites use the local practice site.
+-->
+<suite name="Live practice sites">
+  <test name="Leaftaps">
+    <classes>
+      <class name="challenge.CreateLeadWithDataProvider_indices"/>
+      <class name="dataBaseTesting.CreateLead"/>
+    </classes>
+  </test>
+</suite>

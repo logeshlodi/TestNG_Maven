@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  These tests FAIL ON PURPOSE so you can see failures, skips, alwaysRun and the testng-failed.xml
+  rerun file in the reports. Not part of CI.
+-->
+<suite name="Intentional failures">
+  <test name="alwaysRun and enabled">
+    <classes>
+      <class name="TestNGBasics.TestNG_alwaysRunEnabledExamples"/>
+    </classes>
+  </test>
+</suite>

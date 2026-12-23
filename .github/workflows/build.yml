@@ -13,6 +13,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Stops Selenium Manager from sending anonymous usage statistics.
+  SE_AVOID_STATS: "true"
+
 jobs:
   offline-suite:
     name: Offline TestNG suite (Java ${{ matrix.java }}, ${{ matrix.os }})
@@ -42,6 +46,84 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: testng-reports-${{ matrix.os }}-java${{ matrix.java }}
+          name: testng-reports-offline-${{ matrix.os }}-java${{ matrix.java }}
           path: TestNG_Maven/target/surefire-reports
+          if-no-files-found: ignore
+
+  browser-suite:
+    name: Browser examples (headless ${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    defaults:
+      run:
+        working-directory: TestNG_Maven
+    env:
+      BROWSER: ${{ matrix.browser }}
+      HEADLESS: "true"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run the browser suite
+        run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/browser.xml"
+      - name: Run the Firefox profile example
+        if: matrix.browser == 'firefox'
+        run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/firefox.xml"
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testng-reports-browser-${{ matrix.browser }}
+          path: |
+            TestNG_Maven/target/surefire-reports
+            TestNG_Maven/target/screenshots
+          if-no-files-found: ignore
+
+  grid-suite:
+    name: Selenium Grid in Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: TestNG_Maven
+    env:
+      GRID_URL: http://localhost:4444
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Start Selenium Grid (hub, Chrome node, Firefox node)
+        run: |
+          docker compose up -d
+          for i in $(seq 1 60); do
+            if curl -fs http://localhost:4444/status | grep -q '"ready": *true'; then echo "Grid is ready"; exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Run the Grid suite and the browser suite on the Grid
+        run: |
+          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/grid.xml"
+          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/browser.xml"
+      - name: Stop the Grid
+        if: always()
+        run: docker compose down
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testng-reports-grid
+          path: |
+            TestNG_Maven/target/surefire-reports
+            TestNG_Maven/target/screenshots
           if-no-files-found: ignore
