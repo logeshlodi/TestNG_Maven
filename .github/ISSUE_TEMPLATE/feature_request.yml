@@ -1,0 +1,11 @@
+name: New example or topic
+description: Suggest something to learn or practise.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic
+      description: What should the example teach, and where does it fit in the learning roadmap?
+    validations:
+      required: true
