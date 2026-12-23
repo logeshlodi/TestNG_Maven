@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
-  Selenium Grid examples. Start the Grid first:  docker compose up -d   (from TestNG_Maven/)
+  Selenium Grid examples. Start the Grid first:  docker compose up -d   (from the repository root)
   then run with GRID_URL=http://localhost:4444. Tests skip themselves when GRID_URL is not set.
 -->
 <suite name="Selenium Grid" parallel="classes" thread-count="2">
