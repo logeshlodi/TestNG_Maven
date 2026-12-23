@@ -1,5 +1,13 @@
 # Changelog
 
+## Laptop examples brought in (December 2026)
+
+- From the `laptop-files`/`laptop-filess` branches: `challenge/ActiveNodeDeterminer` and
+  `challenge/SampleTestHttpClient5`, a second way to find a session's Grid node with Apache
+  HttpClient 5 (added to `grid.xml`); the laptop `threadPoolSize = 4` variant noted in
+  `TestNG_threadPoolSize_TimeoutExamples`. HttpClient 5.7 added in test scope.
+- New `docs/LAPTOP-EXAMPLES.md` maps each laptop edit to the modernized code.
+
 ## Project folder flattened (December 2026)
 
 - The project files moved from the `TestNG_Maven/` subfolder to the repository root, so a clone opens
