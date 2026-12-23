@@ -1,110 +1,105 @@
 package challenge;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Date;
 import java.util.Properties;
-import javax.mail.Authenticator;
-import javax.mail.Message;
-import javax.mail.MessagingException;
-import javax.mail.Multipart;
-import javax.mail.PasswordAuthentication;
-import javax.mail.Session;
-import javax.mail.Transport;
-import javax.mail.internet.AddressException;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeBodyPart;
-import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeMultipart;
 
+import config.Settings;
+import jakarta.mail.Authenticator;
+import jakarta.mail.Message;
+import jakarta.mail.MessagingException;
+import jakarta.mail.Multipart;
+import jakarta.mail.PasswordAuthentication;
+import jakarta.mail.Session;
+import jakarta.mail.Transport;
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeBodyPart;
+import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.internet.MimeMultipart;
+
+/**
+ * Sends the TestNG emailable report by e-mail after a run.
+ *
+ * <p>What changed and why:
+ * <ul>
+ *   <li>The SMTP user, password and addresses come from the environment (see {@link Settings}).
+ *       A password typed into source code is readable by anyone who can see the repo, forever.</li>
+ *   <li>javax.mail moved to Jakarta Mail ({@code jakarta.mail}); Angus Mail is its implementation.</li>
+ *   <li>The report path is relative to the project, not a path on one person's laptop.</li>
+ * </ul>
+ *
+ * <p>For Gmail, turn on 2-step verification and create an <em>app password</em>; normal account
+ * passwords are refused by Gmail's SMTP server.
+ *
+ * <pre>
+ * export SMTP_USER=you@example.com
+ * export SMTP_PASSWORD=your-app-password
+ * export REPORT_MAIL_TO=team@example.com
+ * then run main() from the IDE after "mvn test" has written the report
+ * </pre>
+ *
+ * <p>Enterprise note: CI servers (GitHub Actions, Jenkins, Azure DevOps) usually publish reports as
+ * build artifacts or post to chat instead of e-mailing them, which avoids storing SMTP secrets at all.
+ */
 public class SendEmailReport {
 
-	public static void sendEmailWithAttachments(String host, String port,
-			final String userName, final String password, String toAddress,
-			String subject, String message, String[] attachFiles)
-					throws AddressException, MessagingException {
-		// sets SMTP server properties
+	public static void sendEmailWithAttachments(String host, String port, final String userName,
+			final String password, String toAddress, String subject, String message, String... attachFiles)
+			throws MessagingException, IOException {
+
 		Properties properties = new Properties();
 		properties.put("mail.smtp.host", host);
 		properties.put("mail.smtp.port", port);
 		properties.put("mail.smtp.auth", "true");
 		properties.put("mail.smtp.starttls.enable", "true");
-		properties.put("mail.user", userName);
-		properties.put("mail.password", password);
 
-		// creates a new session with an authenticator
 		Authenticator auth = new Authenticator() {
-			public PasswordAuthentication getPasswordAuthentication() {
+			@Override
+			protected PasswordAuthentication getPasswordAuthentication() {
 				return new PasswordAuthentication(userName, password);
 			}
 		};
 		Session session = Session.getInstance(properties, auth);
 
-		// creates a new e-mail message
 		Message msg = new MimeMessage(session);
-
 		msg.setFrom(new InternetAddress(userName));
-		InternetAddress[] toAddresses = { new InternetAddress(toAddress) };
-		msg.setRecipients(Message.RecipientType.TO, toAddresses);
+		msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toAddress));
 		msg.setSubject(subject);
 		msg.setSentDate(new Date());
 
-		// creates message part
-		MimeBodyPart messageBodyPart = new MimeBodyPart();
-		messageBodyPart.setContent(message, "text/html");
+		MimeBodyPart body = new MimeBodyPart();
+		body.setContent(message, "text/html; charset=UTF-8");
 
-		// creates multi-part
 		Multipart multipart = new MimeMultipart();
-		multipart.addBodyPart(messageBodyPart);
+		multipart.addBodyPart(body);
 
-		// adds attachments
-		if (attachFiles != null && attachFiles.length > 0) {
-			for (String filePath : attachFiles) {
-				MimeBodyPart attachPart = new MimeBodyPart();
-
-				try {
-					attachPart.attachFile(filePath);
-				} catch (IOException ex) {
-					ex.printStackTrace();
-				}
-
-				multipart.addBodyPart(attachPart);
-			}
+		for (String filePath : attachFiles) {
+			MimeBodyPart attachment = new MimeBodyPart();
+			attachment.attachFile(new File(filePath));
+			multipart.addBodyPart(attachment);
 		}
-		// sets the multi-part as e-mail's content
-		msg.setContent(multipart);
 
-		// sends the e-mail
-		Transport.send(msg); 
+		msg.setContent(multipart);
+		Transport.send(msg);
 	}
 
-	/**
-	 * Test sending e-mail with attachments
-	 */
-	public static void main(String[] args) {
-		// SMTP info
-		String host = "smtp.gmail.com";
-		String port = "587";
-		String mailFrom = "arulprasath36@gmail.com";
-		String password = "Riyaagniprasath!@34";
-
-		// message info
-		String mailTo = "arulprasath@zoho.com";
-		String subject = "Test Report";
-		String message = "Report is attached.";
-
-		// attachments
-		String[] attachFiles = new String[1];
-		attachFiles[0] = "C:\\Users\\Elcot\\git\\TestAutomationExamples\\automationWithSelenium\\test-output\\emailable-report.html";
-		//attachFiles[1] = "e:/Test/Music.mp3";
-		//attachFiles[2] = "e:/Test/Video.mp4";        
-
-		try {
-			sendEmailWithAttachments(host, port, mailFrom, password, mailTo,
-					subject, message, attachFiles);
-			System.out.println("Email sent.");
-		} catch (Exception ex) {
-			System.out.println("Could not send email.");
-			ex.printStackTrace();
+	public static void main(String[] args) throws Exception {
+		if (!Settings.allPresent("SMTP_USER", "SMTP_PASSWORD", "REPORT_MAIL_TO")) {
+			System.out.println("Set SMTP_USER, SMTP_PASSWORD and REPORT_MAIL_TO to send the report.");
+			return;
 		}
+
+		String report = Settings.get("REPORT_PATH", "target/surefire-reports/emailable-report.html");
+		sendEmailWithAttachments(
+				Settings.get("SMTP_HOST", "smtp.gmail.com"),
+				Settings.get("SMTP_PORT", "587"),
+				Settings.get("SMTP_USER"),
+				Settings.get("SMTP_PASSWORD"),
+				Settings.get("REPORT_MAIL_TO"),
+				"Test Report",
+				"Report is attached.",
+				report);
+		System.out.println("Email sent with " + report);
 	}
 }

@@ -1,5 +1,6 @@
 package gridScript;
 
+import java.net.URI;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
@@ -21,7 +22,7 @@ public class Leaftaps {
 		
 		FirefoxOptions options = new FirefoxOptions(dc);
 
-		RemoteWebDriver driver = new RemoteWebDriver(new URL(url), options);
+		RemoteWebDriver driver = new RemoteWebDriver(URI.create(url).toURL(), options);
 		// Load the URL
 		driver.get("http://leaftaps.com/opentaps");
 		// Set wait

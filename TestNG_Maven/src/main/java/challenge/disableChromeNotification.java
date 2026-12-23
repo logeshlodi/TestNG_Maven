@@ -9,16 +9,14 @@ public class disableChromeNotification {
 		//System.setProperty("webdriver.chrome.driver","./driver/chromedriver.exe");
 		ChromeOptions op = new ChromeOptions();
 		op.addArguments("--disable-notifications");
+		// Options must be set BEFORE the driver starts; the old code changed them afterwards,
+		// so they had no effect. setHeadless(true) was removed in Selenium 4: use the argument.
+		op.addArguments("--headless=new");
 		ChromeDriver driver = new ChromeDriver(op);
-		op.setHeadless(true);
-//		op.addArguments("--allow-silent-push");
-		op.addArguments("--disable-translate-new-ux");
 
 		driver.get("https://www.google.co.in/");
 		System.out.println(driver.getTitle());
-		//driver.findElementById("gs_st0").click();
-		//System.out.println(driver.getTitle());
-		//driver.switchTo().alert().accept();
+		driver.quit();
 	}
 
 }
