@@ -1,12 +1,14 @@
 package challenge;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
 import org.apache.hc.client5.http.classic.methods.HttpPost;
-import org.apache.hc.client5.http.impl.classic.BasicHttpClientResponseHandler;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.core5.http.ContentType;
@@ -30,8 +32,9 @@ import org.openqa.selenium.remote.SessionId;
  *   <li>Gson is no longer shipped with Selenium, so the JSON is read with Selenium's own
  *       {@link Json}.</li>
  *   <li>{@code client.execute(request)} returning a {@code CloseableHttpResponse} is deprecated in
- *       HttpClient 5, and so is {@code EntityUtils.toString}; {@code BasicHttpClientResponseHandler}
- *       reads the body as text, fails on an HTTP error status and closes the response for you.</li>
+ *       HttpClient 5; a response handler reads the body and the client closes the response for you.
+ *       {@code EntityUtils.toString} and {@code BasicHttpClientResponseHandler} are deprecated too
+ *       (HttpClient 5.7), so the handler reads the body stream itself.</li>
  *   <li>The Grid address is passed in (from {@code GRID_URL}) instead of a fixed LAN IP and port.</li>
  * </ul>
  */
@@ -60,7 +63,14 @@ public class ActiveNodeDeterminer {
 		request.setEntity(new StringEntity(new Json().toJson(Map.of("query", query)), ContentType.APPLICATION_JSON));
 
 		try (CloseableHttpClient client = HttpClients.createDefault()) {
-			String response = client.execute(request, new BasicHttpClientResponseHandler());
+			String response = client.execute(request, r -> {
+				if (r.getCode() >= 300) {
+					throw new IOException("Grid answered HTTP " + r.getCode() + " " + r.getReasonPhrase());
+				}
+				try (InputStream body = r.getEntity().getContent()) {
+					return new String(body.readAllBytes(), StandardCharsets.UTF_8);
+				}
+			});
 
 			Map<String, Object> json = new Json().toType(response, Map.class);
 			Map<String, Object> data = (Map<String, Object>) json.get("data");
