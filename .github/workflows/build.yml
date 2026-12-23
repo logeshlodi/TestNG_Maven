@@ -1,0 +1,47 @@
+name: Build and test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-suite:
+    name: Offline TestNG suite (Java ${{ matrix.java }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        java: ['21']
+        include:
+          - os: ubuntu-latest
+            java: '25'
+    defaults:
+      run:
+        working-directory: TestNG_Maven
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Compile and run the offline suite
+        run: ./mvnw -B -ntp verify
+      - name: Upload TestNG reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testng-reports-${{ matrix.os }}-java${{ matrix.java }}
+          path: TestNG_Maven/target/surefire-reports
+          if-no-files-found: ignore

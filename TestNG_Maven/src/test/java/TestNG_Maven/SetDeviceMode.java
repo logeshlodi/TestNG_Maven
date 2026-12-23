@@ -1,6 +1,7 @@
 package TestNG_Maven;
 
 
+import java.net.URI;
 import java.net.URL;
 
 //import org.testng.annotations.BeforeMethod;
@@ -39,7 +40,7 @@ public class SetDeviceMode {
         api = new SetDeviceMode();
 
         String hubAddress = String.format("http://%s:%s@hub.crossbrowsertesting.com:80/wd/hub", username, authkey);
-        URL url = new URL(hubAddress);
+        URL url = URI.create(hubAddress).toURL();
         driver = new RemoteWebDriver(url, caps);
         // record a video using the API instead of the capabilities above.
         //api.record_video(driver.getSessionId().toString());

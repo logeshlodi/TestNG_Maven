@@ -26,7 +26,7 @@ public class editFieldsExamples {
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 		
 		WebElement email = driver.findElement(By.id("email"));
-		email.sendKeys("lodi@gmail.com");
+		email.sendKeys("learner@example.com");
 		
 		WebElement appendText = driver.findElement(By.xpath("//input[contains(@value,'Append')]"));
 		appendText.sendKeys("Text"+Keys.TAB);

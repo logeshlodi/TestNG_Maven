@@ -2,84 +2,48 @@ package dataBaseTesting;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
-/*
- *  Dependencies:
- *  
- * https://mvnrepository.com/artifact/mysql/mysql-connector-java
- * compile group: 'mysql', name: 'mysql-connector-java', version: '5.1.6'
-*/
+import config.Settings;
 
+/**
+ * Checks in the database that a lead created through the UI was saved.
+ *
+ * <p>What changed and why:
+ * <ul>
+ *   <li>The database address, user and password come from {@code DB_URL}, {@code DB_USER} and
+ *       {@code DB_PASSWORD} (see {@link Settings}) instead of being typed into the code.</li>
+ *   <li>{@link PreparedStatement} replaces string concatenation. Gluing input into SQL is how SQL
+ *       injection happens, and interviewers ask about it.</li>
+ *   <li>try-with-resources closes the connection even when a query fails.</li>
+ *   <li>{@code Class.forName(...)} is gone: JDBC 4 drivers register themselves.</li>
+ * </ul>
+ */
 public class DataBaseConnection {
-	
-	public void database(String data){
-		// JDBC driver name and database URL
-		final String JDBC_DRIVER = "com.mysql.cj.jdbc.Driver";
-		final String DB_URL = "jdbc:mysql://13.233.35.41:3306/opentaps";
-		
-		// DataBase Credentials
-		final String user = "opentaps";
-		final String pass = "Leaf@123";
-		
-		Connection conn = null;
-		Statement stmt = null;
-		
-		try {
-			// Register JDBC Driver
-			Class.forName(JDBC_DRIVER);
-			
-			// Open a Connection
-			try {
-				conn = DriverManager.getConnection(DB_URL, user, pass);
-				
-				// Execute a Query
-				stmt = conn.createStatement();
-				
-				String sql = "SELECT FIRST_NAME, LAST_NAME FROM OPENTAPS.PERSON WHERE PARTY_ID = "+data;
-				ResultSet executeQuery = stmt.executeQuery(sql);
-				
-				// Extract Data from Result Set
-				while(executeQuery.next()) {
-					String fName = executeQuery.getString("FIRST_NAME");
-					String lName = executeQuery.getString("LAST_NAME");
-					
-					System.out.print("First Name: "+fName+ " Last Name: "+lName);
+
+	public void database(String partyId) {
+		String url = Settings.get("DB_URL");
+		String user = Settings.get("DB_USER");
+		String password = Settings.get("DB_PASSWORD");
+		if (url == null || user == null || password == null) {
+			System.out.println("Set DB_URL, DB_USER and DB_PASSWORD to check the database.");
+			return;
+		}
+
+		String sql = "SELECT FIRST_NAME, LAST_NAME FROM PERSON WHERE PARTY_ID = ?";
+		try (Connection conn = DriverManager.getConnection(url, user, password);
+				PreparedStatement stmt = conn.prepareStatement(sql)) {
+			stmt.setString(1, partyId);
+			try (ResultSet rs = stmt.executeQuery()) {
+				while (rs.next()) {
+					System.out.println("First Name: " + rs.getString("FIRST_NAME")
+							+ " Last Name: " + rs.getString("LAST_NAME"));
 				}
-				
-				// Close all connections
-				executeQuery.close();
-				stmt.close();
-				conn.close();
-				
-			} catch (SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
 			}
-			
-			
-			
-			
-		} catch (ClassNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (SQLException e) {
+			throw new IllegalStateException("Database check failed for party " + partyId, e);
 		}
-		
-		
-		
-		}
-	
-
+	}
 }
-
-
-
-
-
-
-
-
-
-

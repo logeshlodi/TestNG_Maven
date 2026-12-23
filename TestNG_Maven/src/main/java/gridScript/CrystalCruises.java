@@ -1,5 +1,6 @@
 package gridScript;
 
+import java.net.URI;
 import java.io.UncheckedIOException;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -26,7 +27,7 @@ public class CrystalCruises {
 		dc.setBrowserName("chrome");
 		ChromeOptions options = new ChromeOptions();
 		options.merge(dc);  
-		RemoteWebDriver driver = new RemoteWebDriver(new URL("http://localhost:4444/wd/hub"), options);
+		RemoteWebDriver driver = new RemoteWebDriver(URI.create("http://localhost:4444/wd/hub").toURL(), options);
 
 		// Load the URL
 		driver.get("http://legacy.crystalcruises.com/Calendar.aspx");

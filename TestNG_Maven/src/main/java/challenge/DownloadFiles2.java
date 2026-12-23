@@ -1,62 +1,51 @@
 package challenge;
 
-import java.io.File;
-import java.net.InetAddress;
-import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
-import java.net.UnknownHostException;
 import java.util.HashMap;
+import java.util.Map;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.Capabilities;
-import org.openqa.selenium.Platform;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.testng.SkipException;
 import org.testng.annotations.Test;
 
-public class DownloadFiles2 {
-	RemoteWebDriver driver;
-	ChromeOptions options;
-	Capabilities caps;
-	DesiredCapabilities dc;
-	HashMap<String, Object> prefs;
+import config.Settings;
 
-	public String generateRandomFolderName() {
-		long number = (long) Math.floor(Math.random() * 900000000L) + 10000000L;
-		String folderName = Long.toString(number);
-		return folderName;
-	}
+/**
+ * Downloading a file on a remote (Selenium Grid) browser.
+ *
+ * <p>Key idea: on Grid the file lands on the node, not on your machine. Selenium 4 can bring it back:
+ * set {@code se:downloadsEnabled}, then use {@code getDownloadableFiles()} and {@code downloadFile(...)}.
+ *
+ * <p>What changed and why: DesiredCapabilities and {@code setVersion("ANY")} are gone in Selenium 4,
+ * so ChromeOptions carries everything; the hub address comes from {@code GRID_URL} instead of a fixed
+ * LAN IP; the download folder no longer points at one person's Windows profile.
+ */
+public class DownloadFiles2 {
 
 	@Test
-	public void downloadFiles() throws InterruptedException, UnknownHostException, MalformedURLException {
+	public void downloadFiles() throws Exception {
+		String gridUrl = Settings.get("GRID_URL");
+		if (gridUrl == null) {
+			throw new SkipException("Set GRID_URL (for example http://localhost:4444) to run this Grid example");
+		}
+
 		ChromeOptions options = new ChromeOptions();
-		HashMap<String, Object> setPath = new HashMap<String, Object>();
-		File file = new File("C:\\Users\\dell\\Downloads");
-		System.out.println(file);
-		setPath.put("download.default_directory", file.getAbsolutePath()); // To set path
-		setPath.put("safebrowsing.enabled", "false"); // To disable security check
+		Map<String, Object> prefs = new HashMap<>();
+		prefs.put("safebrowsing.enabled", false);
+		options.setExperimentalOption("prefs", prefs);
+		options.setEnableDownloads(true); // sets se:downloadsEnabled so the Grid keeps the files
 
-		HashMap<String, Object> chromeOptionsMap = new HashMap<String, Object>();
-		options.setExperimentalOption("prefs", setPath);
-		options.addArguments("--disable-extensions");
-
-		dc = new DesiredCapabilities(); // Adding capabilities
-		dc.setCapability(ChromeOptions.CAPABILITY, chromeOptionsMap);
-		dc.setCapability(ChromeOptions.CAPABILITY, options);
-
-		dc.setVersion("ANY");
-		dc.setPlatform(Platform.WINDOWS);
-
-		driver = new RemoteWebDriver(new URL("http://192.168.1.8:4445/wd/hub"), dc);
-		driver.manage().window().maximize();
-		driver.get("https://www.win-rar.com/predownload.html");
-		System.out.println(InetAddress.getLocalHost().getHostAddress());
-
-		System.out.println(System.getProperty("os.name"));
-		System.out.println(System.getProperty("user.name"));
-		driver.findElement(By.linkText("Download WinRAR")).click();
-		// Thread.sleep(25000);
-
+		RemoteWebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
+		try {
+			driver.get("https://the-internet.herokuapp.com/download");
+			driver.findElement(By.cssSelector("#content a")).click();
+			Thread.sleep(2000); // the download needs a moment; a FluentWait on getDownloadedFiles() is better
+			System.out.println("Files on the Grid node: " + driver.getDownloadedFiles());
+		} finally {
+			driver.quit();
+		}
 	}
 }

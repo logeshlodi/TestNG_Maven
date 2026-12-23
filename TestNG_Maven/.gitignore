@@ -1,1 +1,23 @@
+# Build output
 /target/
+
+# TestNG / Surefire reports (generated on every run)
+/test-output/
+
+# Files written by the examples at run time
+/snap/
+/snaps/
+/Snap/
+/downloads/
+
+# IDE files (re-create them from pom.xml with "Import Maven project")
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Local secrets: copy config/secrets.example.properties instead of committing real values
+*.local.properties
+.env

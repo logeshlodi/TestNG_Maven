@@ -1,5 +1,6 @@
 package gridScript;
 
+import java.net.URI;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.HashMap;
@@ -50,7 +51,7 @@ public class JqueryUi {
 		options.setCapability("sauce:options", sauceOptions);
 
 		RemoteWebDriver driver = new RemoteWebDriver(
-				new URL(SAUCE_URL), options);
+				URI.create(SAUCE_URL).toURL(), options);
 		
 		//Load the URL
 		driver.get("http://jqueryui.com/draggable/");

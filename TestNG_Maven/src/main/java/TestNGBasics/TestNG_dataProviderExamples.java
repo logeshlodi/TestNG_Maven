@@ -17,14 +17,14 @@ public class TestNG_dataProviderExamples {
 		
 		String[][] data = new String[3][2];
 		
-		data[0][0] = "logesh@gmail.com";
-		data[0][1] = "logesh@7";
+		data[0][0] = "user1@example.com";
+		data[0][1] = "demo-pass-1";
 		
-		data[1][0] = "lodi@gmail.com";
-		data[1][1] = "lodi@7";
+		data[1][0] = "user2@example.com";
+		data[1][1] = "demo-pass-2";
 		
-		data[2][0] = "log@gmail.com";  //NullPointerException occurs if array index is duplicate
-		data[2][1] = "log@7";
+		data[2][0] = "user3@example.com";  //NullPointerException occurs if array index is duplicate
+		data[2][1] = "demo-pass-3";
 		
 		return data;
 		
