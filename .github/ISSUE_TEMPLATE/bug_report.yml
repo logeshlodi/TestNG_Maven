@@ -1,0 +1,24 @@
+name: Example is broken
+description: An example fails or doesn't build.
+labels: [bug]
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Example
+      description: Class or suite, for example TestNG_SeleniumExamples.DropDownExamples
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Command you ran and the error. Remove any credentials from logs.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Java version, browser and version, local or Grid
