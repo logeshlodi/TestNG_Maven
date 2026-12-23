@@ -1,68 +1,51 @@
 package TestNG_Maven;
 
+import static org.assertj.core.api.Assertions.assertThat;
 
-import java.net.URI;
-import java.net.URL;
+import java.util.Map;
 
-//import org.testng.annotations.BeforeMethod;
-//import org.testng.annotations.AfterMethod;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.Assert;
-import org.testng.annotations.*;
-import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.remote.RemoteWebDriver;
-import java.util.HashMap;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.testng.SkipException;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.Test;
 
+import framework.BrowserType;
+import framework.DriverFactory;
+import support.LocalSite;
+
+/**
+ * Testing a mobile layout with Chrome's device emulation: a phone-sized screen, touch and a mobile
+ * user agent, without a phone.
+ *
+ * <p>Modernized: the old version ran on CrossBrowserTesting, a cloud service that has since shut
+ * down, and crashed with a NullPointerException when its environment variables were missing.
+ * Device emulation is free and runs anywhere Chrome runs. For real devices, use a device cloud
+ * (BrowserStack, Sauce Labs) or Appium.
+ */
 public class SetDeviceMode {
-    private RemoteWebDriver driver;
-    private SetDeviceMode api;
-    private String score;
 
-    @BeforeMethod
-    public void setUp() throws Exception {
-        String username = System.getenv("CBTUSRNAME").replaceAll("@", "%40");
-        String authkey = System.getenv("CBTAUTH");
-        System.out.println(username);
+	@Test
+	public void phoneSizedViewport() {
+		if (DriverFactory.browser() != BrowserType.CHROME) {
+			throw new SkipException("Device emulation is a Chrome feature");
+		}
+		ChromeOptions options = BrowserType.chromeOptions(DriverFactory.headless());
+		options.setExperimentalOption("mobileEmulation", Map.of(
+				"deviceMetrics", Map.of("width", 390, "height", 844, "pixelRatio", 3.0, "touch", true),
+				"userAgent", "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile"));
 
-        DesiredCapabilities caps = new DesiredCapabilities();
-        HashMap<String, String> cbtoptions = new HashMap<String, String>();
+		var driver = DriverFactory.start(options);
+		driver.get(LocalSite.page("index.html"));
 
-        cbtoptions.put("record_video", "true");
-        cbtoptions.put("screenResolution", "1366x768");
-        caps.setCapability("name", "CBT Java");
-        caps.setCapability("browserName", "Chrome");
-        caps.setCapability("browserVersion", "84");
-        caps.setCapability("platformName", "Windows 10");
-        caps.setCapability("cbt:options", cbtoptions);
+		long width = (Long) ((JavascriptExecutor) driver).executeScript("return window.innerWidth;");
+		String agent = (String) ((JavascriptExecutor) driver).executeScript("return navigator.userAgent;");
+		assertThat(width).isEqualTo(390L);
+		assertThat(agent).contains("iPhone");
+	}
 
-
-        //api = new SetDeviceMode(username, authkey);
-        api = new SetDeviceMode();
-
-        String hubAddress = String.format("http://%s:%s@hub.crossbrowsertesting.com:80/wd/hub", username, authkey);
-        URL url = URI.create(hubAddress).toURL();
-        driver = new RemoteWebDriver(url, caps);
-        // record a video using the API instead of the capabilities above.
-        //api.record_video(driver.getSessionId().toString());
-    }
-
-    @Test
-    public void testToDo() {
-        // test 1: Get title.
-        driver.get("https://www.whatsmybrowser.org");
-        // test 2:check what title equals.
-        Assert.assertEquals("What browser am I using?", driver.getTitle());
-        System.out.println(driver.getTitle());
-        score = "Pass";
-    }
-
-    @AfterMethod
-    public void tearDown() throws Exception {
-        if (driver != null) {
-            // Set the score depending on the tests.
-            //api.setScore(score, driver.getSessionId().toString());
-            driver.quit();
-            System.out.println(score);
-        }
-    }
+	@AfterMethod(alwaysRun = true)
+	public void quit() {
+		DriverFactory.quit();
+	}
 }

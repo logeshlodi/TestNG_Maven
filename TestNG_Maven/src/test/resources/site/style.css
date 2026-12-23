@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 52rem; }
+label { display: block; margin-top: 1rem; }
+button { margin: .3rem; padding: .4rem .8rem; }
+#position { position: relative; left: 40px; top: 10px; }
+#color { background-color: rgb(144, 238, 144); }
+#size { width: 120px; height: 40px; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #999; padding: .3rem .6rem; }
+.hidden { display: none; }

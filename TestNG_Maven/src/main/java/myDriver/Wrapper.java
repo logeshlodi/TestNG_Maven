@@ -2,34 +2,35 @@ package myDriver;
 
 import java.io.IOException;
 
+/**
+ * The actions a keyword-style wrapper offers. Programming to an interface lets tests depend on
+ * "something that can click and type" rather than on one implementation.
+ */
 public interface Wrapper {
-	
-	public void launchBrowser(String url) throws IOException;
-	
-		
-	public void enterById(String id, String value) throws IOException;
-		
-	public void enterByName(String name, String value) throws IOException;
 
-	public void clickByLinkText(String linkText) throws IOException;
+	void launchBrowser(String url) throws IOException;
 
-	public void enterByClass(String classValue, String value) throws IOException;
-			
-	public void enterByTag(String tagName, String value) throws IOException;
-	
-	public void enterByXpath(String xpath, String value) throws IOException;
-	
-	public void clickByid(String id) throws IOException;
-	
-	public void clickByXpath(String xpath);
-	
-	public void clickByName(String name);
-	
-	public void clickByClass(String clas);
-	
-	public void clickBytag(String tag);
-	
-	
-	public void takeSnap() throws IOException;
+	void enterById(String id, String value) throws IOException;
 
+	void enterByName(String name, String value) throws IOException;
+
+	void clickByLinkText(String linkText) throws IOException;
+
+	void enterByClass(String classValue, String value) throws IOException;
+
+	void enterByTag(String tagName, String value) throws IOException;
+
+	void enterByXpath(String xpath, String value) throws IOException;
+
+	void clickByid(String id) throws IOException;
+
+	void clickByXpath(String xpath) throws IOException;
+
+	void clickByName(String name) throws IOException;
+
+	void clickByClass(String clas) throws IOException;
+
+	void clickBytag(String tag) throws IOException;
+
+	void takeSnap() throws IOException;
 }

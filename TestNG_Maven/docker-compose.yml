@@ -1,0 +1,35 @@
+# Selenium Grid 4 with one Chrome and one Firefox node.
+#
+#   docker compose up -d          start (Grid UI: http://localhost:4444/ui)
+#   GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/browser.xml"
+#   docker compose down           stop
+#
+# network_mode: host lets the browsers reach the practice site that the tests start on this machine.
+# It works on Linux (and CI). On Docker Desktop for Windows/Mac, remove the network_mode lines, add
+# 'ports: ["4444:4444"]' to the hub, and run the tests with SITE_HOST=host.docker.internal.
+services:
+  selenium-hub:
+    image: selenium/hub:4.55
+    network_mode: host
+
+  chrome:
+    image: selenium/node-chrome:4.55
+    shm_size: 2gb
+    network_mode: host
+    depends_on: [selenium-hub]
+    environment:
+      SE_EVENT_BUS_HOST: localhost
+      SE_NODE_PORT: "5555"
+      SE_NODE_MAX_SESSIONS: "2"
+      SE_NODE_ENABLE_MANAGED_DOWNLOADS: "true"
+
+  firefox:
+    image: selenium/node-firefox:4.55
+    shm_size: 2gb
+    network_mode: host
+    depends_on: [selenium-hub]
+    environment:
+      SE_EVENT_BUS_HOST: localhost
+      SE_NODE_PORT: "5556"
+      SE_NODE_MAX_SESSIONS: "2"
+      SE_NODE_ENABLE_MANAGED_DOWNLOADS: "true"

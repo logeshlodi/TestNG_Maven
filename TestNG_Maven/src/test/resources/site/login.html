@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Sign in</h1>
+<!-- Accepts any e-mail with the password "secret-demo". Only for practice. -->
+<form id="login" onsubmit="event.preventDefault(); signIn();">
+  <label>Email <input name="email" type="email" required></label>
+  <label>Password <input name="password" type="password" required></label>
+  <button type="submit">LOGIN</button>
+</form>
+<p id="message" role="status"></p>
+<script>
+  function signIn() {
+    var email = document.querySelector('[name=email]').value;
+    var ok = document.querySelector('[name=password]').value === 'secret-demo';
+    var msg = document.getElementById('message');
+    msg.textContent = ok ? 'Welcome, ' + email : 'Invalid email or password';
+    msg.className = ok ? 'success' : 'error';
+  }
+</script>
+</body>
+</html>

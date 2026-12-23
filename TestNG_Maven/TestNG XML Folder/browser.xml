@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Every browser example against the local practice site (no internet needed).
+  Chrome by default; set BROWSER=firefox or BROWSER=edge, HEADLESS=true/false, or GRID_URL to run on a Grid.
+-->
+<suite name="Browser examples">
+  <test name="Selenium basics">
+    <classes>
+      <class name="TestNG_Maven.SimpleTest"/>
+      <class name="TestNG_SeleniumExamples.AlertExamples"/>
+      <class name="TestNG_SeleniumExamples.ButtonExamples"/>
+      <class name="TestNG_SeleniumExamples.DropDownExamples"/>
+      <class name="TestNG_SeleniumExamples.EditFieldsExamples"/>
+      <class name="TestNG_SeleniumExamples.WaitExamples"/>
+      <class name="TestNG_SeleniumExamples.FrameExamples"/>
+      <class name="TestNG_SeleniumExamples.WindowExamples"/>
+      <class name="TestNG_SeleniumExamples.WebTableExamples"/>
+      <class name="TestNG_SeleniumExamples.ShadowDomExamples"/>
+      <class name="TestNG_SeleniumExamples.JavaScriptExecutorExamples"/>
+    </classes>
+  </test>
+  <test name="TestNG features with a browser">
+    <classes>
+      <class name="TestNGBasics.TestNG_dataProviderExamples"/>
+      <class name="TestNGBasics.TestNG_invocationCountExamples"/>
+      <class name="TestNGBasics.TestNG_threadPoolSize_TimeoutExamples">
+        <methods><include name="dropDown"/></methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Challenges">
+    <classes>
+      <class name="challenge.AlertSnap"/>
+      <class name="challenge.DatePicker_KendoCalendar"/>
+      <class name="challenge.DownloadFiles"/>
+      <class name="challenge.DisableChromeNotification"/>
+      <class name="challenge.UploadFileUsingFileDetector"/>
+      <class name="challenge.ZoomPage"/>
+      <class name="TestNG_Maven.SetDeviceMode"/>
+      <class name="TestNG_Maven.UploadFiles">
+        <methods><include name="uploadWithHeadlessChrome"/></methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Framework: page objects and wrapper">
+    <classes>
+      <class name="TestNG_SeleniumExamples.PageObjectExamples"/>
+      <class name="myDriver.WrapperExamples"/>
+    </classes>
+  </test>
+  <suite-files>
+    <suite-file path="TestNG_Parameters.xml"/>
+  </suite-files>
+</suite>

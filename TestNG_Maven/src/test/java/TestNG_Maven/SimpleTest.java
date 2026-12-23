@@ -1,38 +1,36 @@
 package TestNG_Maven;
 
-import org.openqa.selenium.WebDriver;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-//import org.testng.annotations.BeforeMethod;
-//import org.testng.annotations.AfterMethod;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.Assert;
-import org.testng.annotations.*;
- 
-public class SimpleTest {
- WebDriver driver ;
- @Test
- public void f() {
-   
-     String baseUrl = "https://www.toolsqa.com/";
-       
-          
-         System.out.println("Launching Google Chrome browser"); 
-         System.setProperty("webdriver.chrome.driver","E:\\Selenium Automation\\Dependency Jar Files\\Selenium Driver Packages\\Chrome\\chromedriver.exe");
-         driver = new ChromeDriver();
-         driver.get(baseUrl);
-         String testTitle = "Free QA Automation Tools For Everyone";
-         String originalTitle = driver.getTitle();
-         Assert.assertEquals(originalTitle, testTitle);
-  }
- 
- @BeforeMethod
- public void beforeMethod() {
- System.out.println("Starting Test On Chrome Browser");
- }
- 
- @AfterMethod
- public void afterMethod() {
- driver.close();
- System.out.println("Finished Test On Chrome Browser");
- }
+
+import support.BaseTest;
+
+/**
+ * The smallest browser test: open a page and check its title.
+ *
+ * <p>Modernized: {@code System.setProperty("webdriver.chrome.driver", "E:\\...")} pointed at one
+ * laptop's driver file. Selenium Manager (built into Selenium 4.6+) finds or downloads the right
+ * driver, so the line is gone. The browser now comes from {@link BaseTest}, and the page is the
+ * practice site because toolsqa.com changed its title.
+ */
+public class SimpleTest extends BaseTest {
+
+	@BeforeMethod
+	public void beforeMethod() {
+		System.out.println("Starting test");
+	}
+
+	@Test
+	public void f() {
+		driver.get(page("index.html"));
+		assertThat(driver.getTitle()).isEqualTo("Practice site");
+	}
+
+	@AfterMethod
+	public void afterMethod() {
+		System.out.println("Finished test");
+	}
 }

@@ -1,175 +1,127 @@
 package myDriver;
 
-import java.io.File;
 import java.io.IOException;
-import java.time.Duration;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
-import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.remote.RemoteWebDriver;
 
-public class GenericWrapper implements Wrapper{
+import framework.DriverFactory;
 
-	protected static RemoteWebDriver driver;
-	int i = 1;
+/**
+ * A "keyword" wrapper: one method per action, each logging and taking a screenshot. Many in-house
+ * frameworks start like this before moving to page objects ({@code framework.pages}).
+ *
+ * <p>What changed and why:
+ * <ul>
+ *   <li>The driver was {@code protected static}, shared by every test and thread, which breaks
+ *       parallel runs. It now belongs to the wrapper instance and comes from {@link DriverFactory}.</li>
+ *   <li>Every method caught exceptions and only printed them, so a failed step let the test go on and
+ *       pass. Failures now propagate and fail the test; the screenshot is still taken.</li>
+ *   <li>The many enterByX/clickByX pairs share one private method each, instead of copies (DRY).</li>
+ *   <li>Screenshots go to {@code target/screenshots}, not a committed folder.</li>
+ * </ul>
+ */
+public class GenericWrapper implements Wrapper {
 
+	protected WebDriver driver;
+	private int shot = 1;
+
+	@Override
 	public void launchBrowser(String url) throws IOException {
-		//System.setProperty("webdriver.chrome.driver", "./driver/chromedriver.exe");
-		driver = new ChromeDriver();
-		driver.manage().window().maximize();
-		driver.get(url);	
-		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
-		System.out.println("Entered url is "+url);
+		driver = DriverFactory.start();
+		driver.get(url);
+		System.out.println("Entered url is " + url);
 		takeSnap();
 	}
 
+	public void quitBrowser() {
+		DriverFactory.quit();
+	}
+
+	@Override
 	public void takeSnap() throws IOException {
-		File src = driver.getScreenshotAs(OutputType.FILE);	
-		File dest = new File("./Snap/img"+i+".jpg");
-		FileUtils.copyFile(src, dest);
-		i++;
+		Path folder = Files.createDirectories(Path.of("target", "screenshots", "wrapper"));
+		Files.write(folder.resolve("img" + shot++ + ".png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
 	}
 
+	@Override
 	public void enterById(String id, String value) throws IOException {
-		try {
-			WebElement ele = driver.findElement(By.id(id));		
-			ele.clear();
-			ele.sendKeys(value);
-			System.out.println("id is "+id+ " and passed with the vale"+value);
-		} catch (NoSuchElementException e) {
-			e.printStackTrace();
-		}finally {
-			takeSnap();
-		}
+		enter(By.id(id), value);
 	}
 
+	@Override
 	public void enterByName(String name, String value) throws IOException {
-		try {
-			WebElement ele = driver.findElement(By.name(name));		
-			ele.clear();
-			ele.sendKeys(value);
-			System.out.println("name is "+name+ " and passed with the vale"+value);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}finally {
-			takeSnap();
-		}	
+		enter(By.name(name), value);
 	}
 
-	public void clickByLinkText(String linkText) throws IOException {
-		try {
-			driver.findElement(By.linkText(linkText)).click();;	
-			System.out.println("Current url is "+driver.getCurrentUrl()+" after clicking the linktext of "+linkText);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}finally {
-			takeSnap();
-		}
-	}
-
+	@Override
 	public void enterByClass(String classValue, String value) throws IOException {
-		try {
-			WebElement ele = driver.findElement(By.className(classValue));
-			ele.clear();
-			ele.sendKeys(value);
-			System.out.println("name is "+classValue+ " and passed with the vale"+value);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}finally {
-			takeSnap();
-		}
+		enter(By.className(classValue), value);
 	}
 
+	@Override
 	public void enterByTag(String tagName, String value) throws IOException {
-		try {
-			WebElement ele = driver.findElement(By.tagName(tagName));
-			ele.clear();
-			ele.sendKeys(value);
-			System.out.println("name is "+tagName+ " and passed with the vale"+value);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}finally {
-			takeSnap();
-		}
-
+		enter(By.tagName(tagName), value);
 	}
 
+	@Override
 	public void enterByXpath(String xpath, String value) throws IOException {
-		try {
-			WebElement ele = driver.findElement(By.xpath(xpath));
-			ele.clear();
-			ele.sendKeys(value);
-			System.out.println("name is "+xpath+ " and passed with the value "+value);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}finally {
-			takeSnap();
-		}
+		enter(By.xpath(xpath), value);
 	}
 
+	@Override
+	public void clickByLinkText(String linkText) throws IOException {
+		click(By.linkText(linkText));
+		System.out.println("Current url is " + driver.getCurrentUrl());
+	}
+
+	@Override
 	public void clickByid(String id) throws IOException {
+		click(By.id(id));
+	}
+
+	@Override
+	public void clickByXpath(String xpath) throws IOException {
+		click(By.xpath(xpath));
+	}
+
+	@Override
+	public void clickByName(String name) throws IOException {
+		click(By.name(name));
+	}
+
+	@Override
+	public void clickByClass(String clas) throws IOException {
+		click(By.className(clas));
+	}
+
+	@Override
+	public void clickBytag(String tag) throws IOException {
+		click(By.tagName(tag));
+	}
+
+	private void enter(By locator, String value) throws IOException {
 		try {
-			WebElement ele = driver.findElement(By.id(id));
-			ele.click();
-			//ele.toString();
-			System.out.println(ele+" is clicked");
-		} catch (Exception e) {
-			e.printStackTrace();
-		}finally{
+			WebElement element = driver.findElement(locator);
+			element.clear();
+			element.sendKeys(value);
+			System.out.println(locator + " was given the value " + value);
+		} finally {
 			takeSnap();
 		}
 	}
 
-	public void clickByXpath(String xpath) {
-		WebElement ele = driver.findElement(By.xpath(xpath));
-		ele.click();
-		//ele.toString();
-		System.out.println(ele.toString()+" is clicked");
+	private void click(By locator) throws IOException {
 		try {
+			driver.findElement(locator).click();
+			System.out.println(locator + " is clicked");
+		} finally {
 			takeSnap();
-		} catch (IOException e) {
-		e.printStackTrace();
 		}
 	}
-
-	public void clickByName(String name) {
-		WebElement ele = driver.findElement(By.name(name));
-		ele.click();
-		System.out.println(ele+" is clicked");
-		try {
-			takeSnap();
-		} catch (IOException e) {
-		e.printStackTrace();
-		}
-	}
-
-	public void clickByClass(String clas) {
-		WebElement ele = driver.findElement(By.className(clas));
-		ele.click();
-		System.out.println(ele+" is clicked");
-		try {
-			takeSnap();
-		} catch (IOException e) {
-		e.printStackTrace();
-		}
-
-	}
-
-	public void clickBytag(String tag) {
-		WebElement ele = driver.findElement(By.tagName(tag));
-		ele.click();
-		System.out.println(ele+" is clicked");
-		try {
-			takeSnap();
-		} catch (IOException e) {
-		e.printStackTrace();
-		}
-
-	}
-
 }
-

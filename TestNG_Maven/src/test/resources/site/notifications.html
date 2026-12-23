@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notifications</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>Notifications</h1>
+<p>Notification permission: <span id="permission">checking</span></p>
+<script>
+  // "prompt" means the site may ask; "denied" means the browser blocks the question.
+  navigator.permissions.query({ name: 'notifications' })
+    .then(function (status) { document.getElementById('permission').textContent = status.state; })
+    .catch(function () { document.getElementById('permission').textContent = 'unsupported'; });
+</script>
+</body>
+</html>

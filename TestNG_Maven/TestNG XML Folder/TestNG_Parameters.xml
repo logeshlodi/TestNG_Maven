@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite parallel="classes" name="Suite" >
-<!-- Demo values only. Never put a real login in a suite file: suites are committed to git. -->
+<!-- Practice-site values only. Never put a real login in a suite file: suites are committed to git. -->
 <parameter name="emailId" value="learner@example.com"></parameter>
-<parameter name="password" value="not-a-real-password"></parameter>
+<parameter name="password" value="secret-demo"></parameter>
   <test thread-count="5" name="chromedriver">
   <parameter name="browser" value="chrome"></parameter>
     <classes>

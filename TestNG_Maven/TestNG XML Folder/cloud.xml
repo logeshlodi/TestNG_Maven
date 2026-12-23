@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Cloud runs. Each test skips itself when its account settings are missing (see README). -->
+<suite name="Cloud">
+  <test name="Sauce Labs and BrowserStack">
+    <groups><run><include name="cloud"/></run></groups>
+    <classes>
+      <class name="gridScript.JqueryUi"/>
+      <class name="TestNG_Maven.UploadFiles"/>
+    </classes>
+  </test>
+</suite>
