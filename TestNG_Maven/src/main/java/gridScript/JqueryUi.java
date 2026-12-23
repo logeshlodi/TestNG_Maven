@@ -2,6 +2,8 @@ package gridScript;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Platform;
@@ -9,18 +11,31 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 public class JqueryUi {
-	public static final String USERNAME = "ortoni0001";
-	public static final String ACCESS_KEY = "ace4ca3f-f752-47ec-84a5-d4299bdf3d05";
-	public static final String URL =
-			"https://" + USERNAME + ":" + ACCESS_KEY + "@ondemand.saucelabs.com:443/wd/hub";
+	// Sauce Labs credentials come from the environment (or -D system properties),
+	// never from the code. Set SAUCE_USERNAME and SAUCE_ACCESS_KEY locally or as CI secrets.
+	private static final String SAUCE_URL = "https://ondemand.saucelabs.com:443/wd/hub";
+
+	private static String setting(String name) {
+		String value = System.getenv(name);
+		if (value == null || value.isEmpty()) {
+			value = System.getProperty(name);
+		}
+		return value;
+	}
 	
 	
 
 	@Test
 	public void frame() throws InterruptedException, MalformedURLException {
+		String username = setting("SAUCE_USERNAME");
+		String accessKey = setting("SAUCE_ACCESS_KEY");
+		if (username == null || username.isEmpty() || accessKey == null || accessKey.isEmpty()) {
+			throw new SkipException("Set SAUCE_USERNAME and SAUCE_ACCESS_KEY to run this test on Sauce Labs");
+		}
 		
 		DesiredCapabilities dc = new DesiredCapabilities();
 		dc.setBrowserName("chrome");
@@ -29,8 +44,13 @@ public class JqueryUi {
 		ChromeOptions options = new ChromeOptions();
 		options.merge(dc);  
 		
+		Map<String, Object> sauceOptions = new HashMap<>();
+		sauceOptions.put("username", username);
+		sauceOptions.put("accessKey", accessKey);
+		options.setCapability("sauce:options", sauceOptions);
+
 		RemoteWebDriver driver = new RemoteWebDriver(
-				new URL(URL), options);
+				new URL(SAUCE_URL), options);
 		
 		//Load the URL
 		driver.get("http://jqueryui.com/draggable/");

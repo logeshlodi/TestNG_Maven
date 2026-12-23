@@ -11,12 +11,6 @@ import org.testng.annotations.Test;
 
 public class Leaftaps {
 
-	/*
-	 * public static final String USERNAME = "ortoni0001"; public static final
-	 * String ACCESS_KEY = "ace4ca3f-f752-47ec-84a5-d4299bdf3d05"; // public static
-	 * final String URL = "https://" + USERNAME + ":" + ACCESS_KEY +
-	 * "@ondemand.saucelabs.com:443/wd/hub";
-	 */
 	@Test
 	public void login() throws InterruptedException, MalformedURLException {
 		String url = "http://localhost:4444/wd/hub";
