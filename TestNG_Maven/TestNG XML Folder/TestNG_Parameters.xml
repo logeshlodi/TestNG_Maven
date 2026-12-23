@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite parallel="classes" name="Suite" >
-<parameter name="emailId" value ="lodi@gmail.com"></parameter>
-<parameter name="password" value ="lodi@7"></parameter>
-  <test thread-count="5" name="chromedriver">
-  <parameter name="browser" value="chrome"></parameter>
-    <classes>
-      <class name="TestNGBasics.TestNG_ParametersExamples"/>
-    </classes>
-  </test> <!-- Test -->
-  <test thread-count="5" name="firefoxdriver">
-  <parameter name="browser" value="firefox"></parameter>
-    <classes>
-      <class name="TestNGBasics.TestNG_ParametersExamples"/>
-    </classes>
-  </test> <!-- Test -->
-</suite> <!-- Suite -->
+<suite parallel="classes" name="Suite">
+	<parameter name="emailId" value="lodi@gmail.com"></parameter>
+	<parameter name="password" value="lodi@7"></parameter>
+	<test thread-count="5" name="chromedriver">
+		<parameter name="browser" value="chrome"></parameter>
+		<classes>
+			<class name="TestNGBasics.TestNG_ParametersExamples" />
+		</classes>
+	</test> <!--
+	Test -->
+	<test thread-count="5" name="firefoxdriver">
+		<parameter name="browser" value="firefox"></parameter>
+		<classes>
+			<class name="TestNGBasics.TestNG_ParametersExamples" />
+		</classes>
+	</test> <!--
+	Test -->
+</suite> <!--
+Suite -->

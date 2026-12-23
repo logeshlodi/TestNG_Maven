@@ -18,7 +18,7 @@ public class TestNG_threadPoolSize_TimeoutExamples {
 	 */	
 	//@Test(invocationCount = 3 , invocationTimeOut = 50000 , threadPoolSize = 3) 
 	//@Test(timeOut = 2000)
-	@Test(invocationCount = 3 , threadPoolSize = 2)
+	@Test(invocationCount = 3 , threadPoolSize = 4)
 	public void dropDown() {
 
 		WebDriver driver = new ChromeDriver();

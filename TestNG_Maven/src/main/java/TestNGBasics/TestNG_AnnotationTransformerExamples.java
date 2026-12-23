@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 
 import org.testng.annotations.ITestAnnotation;
 import org.testng.internal.annotations.IAnnotationTransformer;
+import org.testng.internal.annotations.ITest;
 
 public class TestNG_AnnotationTransformerExamples implements IAnnotationTransformer {
 

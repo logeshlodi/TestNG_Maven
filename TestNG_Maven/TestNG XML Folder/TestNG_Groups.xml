@@ -4,12 +4,14 @@
 	<test thread-count="5" name="Test">
 		<groups>
 			<run>
-			<exclude name="Regression"></exclude>
-			<include name="Sanity"></include>
+				<exclude name="Regression"></exclude>
+				<include name="Sanity"></include>
 			</run>
 		</groups>
 		<classes>
 			<class name="TestNGBasics.TestNG_GroupsExamples" />
 		</classes>
-	</test> <!-- Test -->
-</suite> <!-- Suite -->
+	</test> <!--
+	Test -->
+</suite> <!--
+Suite -->
