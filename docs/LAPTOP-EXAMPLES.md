@@ -1,0 +1,36 @@
+# More ways: your earlier laptop examples
+
+In December 2026 the uncommitted work from an old laptop clone was pushed to the `laptop-files`
+and `laptop-filess` branches (old `TestNG_Maven/` subfolder layout, Selenium 4.38, Java 25 in the
+pom). This page shows what from those commits now lives in the modernized layout, and where a
+topic now has more than one way to do it.
+
+| Topic (roadmap step) | Modernized way | Laptop way, kept as a second approach |
+|----------------------|----------------|----------------------------------------|
+| 32 Parallel execution: `threadPoolSize` | `TestNG_threadPoolSize_TimeoutExamples.dropDown()` with `threadPoolSize = 2` | The laptop value `threadPoolSize = 4` runs as its own test, `dropDownOnFourThreads()`, next to the default. `poolSizeLimitsTheThreads()` then checks that the 2-thread pool used at most 2 threads and the 4-thread pool used 3 (one per run). Both run in `browser.xml` in CI; compare the "Running on thread" lines. |
+| 34 Selenium Grid: which node ran my session? | `challenge/SampleTest`: JDK `java.net.http.HttpClient` asks Grid 4's GraphQL endpoint | `challenge/ActiveNodeDeterminer` + `challenge/SampleTestHttpClient5`: Apache HttpClient 5 (classic API) with the laptop's `ActiveNodeDeterminer`/`GridNode` design and its longer Firefox download profile. Both run in `grid.xml`. |
+
+Run both Grid ways:
+
+```bash
+docker compose up -d
+GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"
+docker compose down
+```
+
+## Laptop edits already covered by the modernized code
+
+| Laptop edit | Where it already is |
+|-------------|---------------------|
+| `SendEmailReport`: `javax.mail` imports changed to `jakarta.mail` | `challenge/SendEmailReport` already uses Jakarta Mail (Angus Mail) and reads the SMTP user, password and addresses from the environment. |
+| `TestNG_alwaysRunEnabledExamples`: typo in the `dependsOnMethods` class name fixed | Fixed on master by referring to the method by name alone: `dependsOnMethods = "login"`. |
+| `TestNG_AnnotationTransformerExamples`: extra import `org.testng.internal.annotations.ITest` | Not needed: the class now implements the public `org.testng.IAnnotationTransformer` and uses no `ITest`. |
+| `SampleTest`: Apache HttpClient 4 code moved to HttpClient 5 | Kept as the second approach above (`ActiveNodeDeterminer`). |
+| `pom.xml`: newer versions of Selenium, TestNG, POI, MySQL, Jakarta Mail, plugins | The modernized pom has newer versions of all of them; only HttpClient 5 was added, for `ActiveNodeDeterminer`. |
+| `TestNG XML Folder/*.xml`, `testng.xml`: re-indented by the IDE | No content change, so the suite files stay as they are. |
+
+## Kept out of git
+
+IDE settings (`.classpath`, `.project`, `.settings/`) and TestNG run output (`test-output/`) are
+created on your machine and are ignored by `.gitignore`. Delete the old `TestNG_Maven/` subfolder
+in your laptop clone after pulling `master`; the project now sits at the repository root.

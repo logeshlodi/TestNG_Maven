@@ -2,6 +2,9 @@ package TestNGBasics;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
@@ -10,7 +13,8 @@ import framework.pages.DropdownPage;
 import support.LocalSite;
 
 /**
- * {@code threadPoolSize}: run the invocations of one test in parallel, here 3 runs on 2 threads.
+ * {@code threadPoolSize}: run the invocations of one test in parallel, here 3 runs on 2 threads
+ * (default) and on 4 threads (the laptop variant).
  * {@code timeOut}: fail a single run that takes longer than the limit (milliseconds).
  *
  * <p>Parallel runs need one browser per thread; {@link DriverFactory} keeps it in a ThreadLocal.
@@ -21,9 +25,36 @@ import support.LocalSite;
  */
 public class TestNG_threadPoolSize_TimeoutExamples {
 
+	/** Thread names seen by each pool, checked by {@link #poolSizeLimitsTheThreads()}. */
+	private final Set<String> twoThreadPool = ConcurrentHashMap.newKeySet();
+	private final Set<String> fourThreadPool = ConcurrentHashMap.newKeySet();
+
 	// @Test(invocationCount = 3, invocationTimeOut = 50000, threadPoolSize = 3)
+	// Default: 3 runs on 2 threads, so the third run waits for a free thread.
 	@Test(invocationCount = 3, threadPoolSize = 2)
 	public void dropDown() {
+		chooseAppium(twoThreadPool);
+	}
+
+	/**
+	 * Laptop variant: {@code threadPoolSize = 4}. A pool bigger than the number of runs starts all
+	 * 3 browsers at once and leaves one thread idle. Compare the "Running on thread" lines of the two.
+	 */
+	@Test(invocationCount = 3, threadPoolSize = 4)
+	public void dropDownOnFourThreads() {
+		chooseAppium(fourThreadPool);
+	}
+
+	/** The pool size is the most threads the runs can use: 2 for the default, 3 (one per run) for 4. */
+	@Test(dependsOnMethods = {"dropDown", "dropDownOnFourThreads"})
+	public void poolSizeLimitsTheThreads() {
+		System.out.println("threadPoolSize = 2 used " + twoThreadPool + ", threadPoolSize = 4 used " + fourThreadPool);
+		assertThat(twoThreadPool).hasSizeBetween(1, 2);
+		assertThat(fourThreadPool).hasSize(3);
+	}
+
+	private void chooseAppium(Set<String> threadsSeen) {
+		threadsSeen.add(Thread.currentThread().getName());
 		DropdownPage dropdowns = new DropdownPage(DriverFactory.start()).open(LocalSite.page("dropdown.html"));
 		System.out.println("Running on thread " + Thread.currentThread().getName());
 

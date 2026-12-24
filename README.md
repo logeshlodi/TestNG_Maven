@@ -152,6 +152,7 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 | [Framework design](docs/FRAMEWORK-DESIGN.md) | Why each piece exists, when not to use it, trade-offs |
 | [Setup and troubleshooting](docs/SETUP-AND-TROUBLESHOOTING.md) | Install, IDEs (IntelliJ, Eclipse, VS Code), Docker, CI, common errors |
 | [Modernization report](docs/MODERNIZATION-REPORT.md) | What changed in December 2026 and why, validation results, risks |
+| [More ways: laptop examples](docs/LAPTOP-EXAMPLES.md) | Earlier laptop examples kept as a second approach next to the modernized ones |
 
 ## Best practices shown here
 

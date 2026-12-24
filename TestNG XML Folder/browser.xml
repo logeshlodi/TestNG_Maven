@@ -25,7 +25,11 @@
       <class name="TestNGBasics.TestNG_dataProviderExamples"/>
       <class name="TestNGBasics.TestNG_invocationCountExamples"/>
       <class name="TestNGBasics.TestNG_threadPoolSize_TimeoutExamples">
-        <methods><include name="dropDown"/></methods>
+        <methods>
+          <include name="dropDown"/>
+          <include name="dropDownOnFourThreads"/>
+          <include name="poolSizeLimitsTheThreads"/>
+        </methods>
       </class>
     </classes>
   </test>
