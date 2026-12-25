@@ -33,4 +33,4 @@ docker compose down
 
 IDE settings (`.classpath`, `.project`, `.settings/`) and TestNG run output (`test-output/`) are
 created on your machine and are ignored by `.gitignore`. Delete the old `TestNG_Maven/` subfolder
-in your laptop clone after pulling `master`; the project now sits at the repository root.
+in your laptop clone after pulling `main`; the project now sits at the repository root.
