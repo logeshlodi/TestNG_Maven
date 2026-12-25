@@ -68,7 +68,7 @@ Open the `TestNG_Maven` folder. Run tests from the Testing view or with the term
 
 ## 7. CI
 
-`.github/workflows/build.yml` runs on every push to `master` and every pull request:
+`.github/workflows/build.yml` runs on every push to `main` and every pull request:
 
 - offline suite on Ubuntu and Windows (Java 21) and Ubuntu (Java 25),
 - browser suite in headless Chrome and headless Firefox,
