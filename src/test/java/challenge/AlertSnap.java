@@ -53,7 +53,7 @@ public class AlertSnap extends BaseTest {
 		ImageIO.write(image, "png", target);
 		driver.switchTo().alert().accept();
 		System.out.println("Saved " + target);
-		assertThat(target).isNotEmptyFile();
+		assertThat(target.toPath()).isNotEmptyFile();
 		assertThat(image.getWidth()).isPositive();
 	}
 }
