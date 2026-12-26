@@ -39,10 +39,9 @@ public class DropDownExamples extends BaseTest {
 		dropDown2.selectByVisibleText("Four");
 		assertThat(dropDown2.getFirstSelectedOption().getText()).isEqualTo("Four");
 
-		// SelectByValue
-		Select dropDown3 = new Select(driver.findElement(By.id("redirect")));
-		dropDown3.selectByValue("two");
-		assertThat(dropDown3.getFirstSelectedOption().getText()).isEqualTo("Two");
+		// SelectByValue: the value attribute, which can differ from the text shown
+		dropDown1.selectByValue("four");
+		assertThat(dropDown1.getFirstSelectedOption().getText()).isEqualTo("Four");
 
 		// Get size and print the available options
 		List<WebElement> options = new Select(driver.findElement(By.name("selectomatic"))).getOptions();

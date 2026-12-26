@@ -8,10 +8,9 @@
 <body>
   <!-- Local copy of www.selenium.dev/selenium/web/shadowRootPage.html (ShadowDomExamples):
        an input with no shadow root, and a custom element whose open shadow root holds a check
-       box. The check box written between the element's tags is not shown: the shadow root
-       replaces it on screen. Same markup and script as the live page. -->
+       box. Same markup and script as the live page. -->
   <div><input id="noShadowRoot"></div>
-  <div><custom-checkbox-element><div><input type="checkbox"></div></custom-checkbox-element></div>
+  <div><custom-checkbox-element></custom-checkbox-element></div>
   <script>
     customElements.define('custom-checkbox-element',
       class extends HTMLElement {

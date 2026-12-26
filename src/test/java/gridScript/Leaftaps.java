@@ -38,7 +38,7 @@ public class Leaftaps {
 		FirefoxOptions options = BrowserType.firefoxOptions(true);
 		RemoteWebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
 		try {
-			driver.get(Site.page("http://leaftaps.com/opentaps/control/main", "leaftaps/main.html"));
+			driver.get(Site.page("https://leaftaps.com/opentaps/control/main", "leaftaps/main.html"));
 			assertThat(new WebDriverWait(driver, Duration.ofSeconds(30))
 					.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).isDisplayed()).isTrue();
 			assertThat(driver.findElement(By.className("decorativeSubmit")).isDisplayed()).isTrue();

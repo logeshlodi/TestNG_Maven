@@ -32,6 +32,8 @@ public class ScreenshotOnFailureListener implements ITestListener {
 		}
 		try {
 			System.out.println("Failed on " + driver.getCurrentUrl() + " (title: \"" + driver.getTitle() + "\")");
+			String text = driver.findElement(org.openqa.selenium.By.tagName("body")).getText().replaceAll("\\s+", " ").trim();
+			System.out.println("Page text: " + (text.length() > 300 ? text.substring(0, 300) + "..." : text));
 		} catch (RuntimeException e) {
 			// An open alert or a closed window: the screenshot below says what it can.
 		}

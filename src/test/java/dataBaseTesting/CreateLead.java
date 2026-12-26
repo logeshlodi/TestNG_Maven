@@ -26,7 +26,7 @@ public class CreateLead extends BaseTest {
 	@Test(groups = "live")
 	public void createLead() {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-		driver.get("http://leaftaps.com/opentaps/control/main");
+		driver.get("https://leaftaps.com/opentaps/control/main");
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys("DemoSalesManager");
 		driver.findElement(By.id("password")).sendKeys("crmsfa");
 		driver.findElement(By.className("decorativeSubmit")).click();

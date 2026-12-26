@@ -16,7 +16,7 @@ if not os.path.exists(path):
     sys.exit(0)
 
 root = ET.parse(path).getroot()
-totals = {k: root.get(k, "0") for k in ("total", "passed", "failed", "skipped")}
+totals = {k: root.get(k, "0") for k in ("passed", "failed", "skipped", "ignored")}
 rows = []
 for cls in root.iter("class"):
     for method in cls.iter("test-method"):
@@ -28,7 +28,7 @@ for cls in root.iter("class"):
             reason = (message.text or "").strip().splitlines()[0] if message is not None and message.text else ""
             rows.append((status, f"{cls.get('name')}.{method.get('name')}", reason[:160]))
 
-line = f"{label}: total {totals['total']}, passed {totals['passed']}, failed {totals['failed']}, skipped {totals['skipped']}"
+line = f"{label}: passed {totals['passed']}, failed {totals['failed']}, skipped {totals['skipped']} (not selected in this suite: {totals['ignored']})"
 print(line)
 for status, name, reason in rows:
     print(f"  {status} {name}: {reason}")
@@ -36,8 +36,8 @@ for status, name, reason in rows:
 summary = os.environ.get("GITHUB_STEP_SUMMARY")
 if summary:
     with open(summary, "a", encoding="utf-8") as out:
-        out.write(f"### {label}\n\n| Total | Passed | Failed | Skipped |\n|---|---|---|---|\n")
-        out.write(f"| {totals['total']} | {totals['passed']} | {totals['failed']} | {totals['skipped']} |\n\n")
+        out.write(f"### {label}\n\n| Passed | Failed | Skipped |\n|---|---|---|\n")
+        out.write(f"| {totals['passed']} | {totals['failed']} | {totals['skipped']} |\n\n")
         if rows:
             out.write("| Result | Test | Reason |\n|---|---|---|\n")
             for status, name, reason in rows:
