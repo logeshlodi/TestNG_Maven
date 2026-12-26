@@ -158,6 +158,10 @@ Sites checked on 23 Dec 2026: Leaftaps login, jqueryui.com, leafground.com (new 
 `/pages/*.html` are gone), the-internet.herokuapp.com upload/download are up. letcode.in,
 files.fm, win-rar, the Telerik demo and toolsqa are no longer used.
 
+Update, 26 Dec 2026: the browser examples above ran only on this repository's own pages. They now
+open live practice sites by default and the local pages became copies of those sites; the live run
+passes every browser example. See [LIVE-SITES.md](LIVE-SITES.md).
+
 ## Compatibility report
 
 | Item | Supported |
@@ -176,7 +180,8 @@ files.fm, win-rar, the Telerik demo and toolsqa are no longer used.
   in git history. Rotate them; consider rewriting history.
 
 **Medium**
-- `live-sites.xml` depends on TestLeaf's public Leaftaps site and its demo login.
+- The live run depends on public practice sites (the-internet, LeafGround, selenium.dev, jQuery UI,
+  LetCode, Leaftaps, OrangeHRM's demo) and their demo logins; it does not block merges.
 - Surefire is pinned to 3.5.x; a future TestNG or Java change could force moving to the JUnit
   Platform runner, which needs a different way to select TestNG XML suites.
 - Third-party material: `SampleTest`, `DatePicker_KendoCalendar` and `SendEmailReport` look like

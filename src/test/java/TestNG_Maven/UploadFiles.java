@@ -14,13 +14,15 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
+import framework.BrowserType;
 import framework.DriverFactory;
-import support.LocalSite;
+import support.Site;
 
 /**
  * File upload three ways: local Chrome, local Firefox, and a remote browser on BrowserStack.
@@ -32,11 +34,17 @@ import support.LocalSite;
  * <p>What changed and why: {@code setHeadless(true)} was removed from Selenium 4, so headless is the
  * {@code --headless=new} argument; DesiredCapabilities became browser options plus a vendor block
  * ({@code bstack:options}); the copyrighted GIFs were replaced with small images made for this repo.
+ *
+ * <p>Dec 2026: the local runs now choose the file on the-internet.herokuapp.com/upload, the same
+ * public page the BrowserStack run uses, instead of a page that only existed in the local practice
+ * site. They check the file the input holds and do not press Upload, so nothing is sent to the
+ * site. The Firefox way was switched off ({@code enabled = false}); it now starts headless on CI
+ * like the others and runs in {@code firefox.xml}.
  */
 public class UploadFiles {
 
-	// BrowserStack browsers can't reach the practice site on your machine without a tunnel,
-	// so the cloud run uses a public upload page.
+	// BrowserStack browsers can't reach the local practice site on your machine without a tunnel,
+	// so the cloud run always uses the public upload page.
 	private static final String PUBLIC_UPLOAD_PAGE = "https://the-internet.herokuapp.com/upload";
 
 	@Test
@@ -47,6 +55,7 @@ public class UploadFiles {
 		ChromeOptions options = new ChromeOptions();
 		options.addArguments("--headless=new");
 		RemoteWebDriver driver = new ChromeDriver(options);
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
 		try {
 			uploadToPracticeSite(driver);
 		} finally {
@@ -54,9 +63,14 @@ public class UploadFiles {
 		}
 	}
 
-	@Test(enabled = false, description = "Same flow in Firefox; enable it when Firefox is installed")
+	@Test(description = "Same flow in Firefox (needs Firefox installed)")
 	public void uploadWithFirefox() {
-		RemoteWebDriver driver = new FirefoxDriver();
+		if (DriverFactory.remote()) {
+			throw new SkipException("Shows a local browser; the Grid run is covered by UploadFileUsingFileDetector");
+		}
+		FirefoxOptions options = BrowserType.firefoxOptions(DriverFactory.headless());
+		RemoteWebDriver driver = new FirefoxDriver(options);
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
 		try {
 			uploadToPracticeSite(driver);
 		} finally {
@@ -92,10 +106,11 @@ public class UploadFiles {
 	}
 
 	private void uploadToPracticeSite(RemoteWebDriver driver) {
-		driver.get(LocalSite.page("upload.html"));
+		driver.get(Site.page(PUBLIC_UPLOAD_PAGE, "theinternet/upload.html"));
 		WebElement input = driver.findElement(By.id("file-upload"));
 		input.sendKeys(sampleFile());
-		assertThat(driver.findElement(By.cssSelector("#uploaded-files li")).getText()).isEqualTo("sample-upload-1.png");
+		// Browsers show a chosen file as "C:\fakepath\<name>" so pages never see your folders.
+		assertThat(input.getDomProperty("value")).endsWith("sample-upload-1.png");
 	}
 
 	private String sampleFile() {

@@ -31,6 +31,7 @@
       <class name="TestNGBasics.TestNG_AssertionExamples"/>
       <class name="TestNGBasics.TestNG_ExcelDataProviderExamples"/>
       <class name="dataBaseTesting.DataBaseConnectionTest"/>
+      <class name="challenge.SendEmailReportTest"/>
       <class name="TestNGBasics.TestNG_threadPoolSize_TimeoutExamples">
         <methods><include name="finishesWithinTwoSeconds"/></methods>
       </class>

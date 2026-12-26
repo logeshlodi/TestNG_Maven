@@ -1,24 +1,42 @@
 name: Live sites and cloud
 
-# Public practice sites and cloud vendors change and go down, so these runs are kept out of the
-# pull-request checks. They run weekly and on demand. Cloud tests skip themselves when the
-# SAUCE_* or BROWSERSTACK_* secrets are not set in the repository settings.
+# Every browser example on its live practice site: the-internet.herokuapp.com, LeafGround,
+# Selenium's own test pages on selenium.dev, jQuery UI, LetCode, TestLeaf's Leaftaps login page and
+# OrangeHRM's demo. Public sites change and go down, so this workflow does not block merges: the "Build and test"
+# checks run the same tests on local copies of these pages (PRACTICE_SITE=local). It runs weekly, on
+# demand, and on pull requests that change tests, so a site that changed shows up before merging.
+# Cloud tests skip themselves when the SAUCE_* or BROWSERSTACK_* secrets are not set in the
+# repository settings.
 on:
   schedule:
     - cron: '0 3 * * 1'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'TestNG XML Folder/**'
+      - 'pom.xml'
+      - 'docker-compose.yml'
+      - '.github/workflows/live-sites.yml'
+      - '.github/scripts/**'
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
 env:
   SE_AVOID_STATS: "true"
   HEADLESS: "true"
+  PRACTICE_SITE: live
 
 jobs:
   live:
+    name: Live practice sites (Chrome, Firefox, desktop)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -26,8 +44,38 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Live practice sites
-        run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/live-sites.xml"
+      - name: Browser examples (browser.xml, Chrome; TestNG_Parameters.xml also in Firefox)
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/browser.xml"; rc=$?
+          python3 -I .github/scripts/testng-summary.py "browser.xml on live sites"
+          exit $rc
+      - name: Firefox examples (firefox.xml)
+        if: always()
+        env:
+          BROWSER: firefox
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/firefox.xml"; rc=$?
+          python3 -I .github/scripts/testng-summary.py "firefox.xml on live sites"
+          exit $rc
+      - name: Live-only examples (live-sites.xml, OrangeHRM demo)
+        if: always()
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/live-sites.xml"; rc=$?
+          python3 -I .github/scripts/testng-summary.py "live-sites.xml (OrangeHRM demo)"
+          exit $rc
+      - name: Desktop examples on a virtual screen (desktop.xml, visible Chrome)
+        if: always()
+        env:
+          HEADLESS: "false"
+        run: |
+          set +e
+          command -v xvfb-run >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q xvfb; }
+          xvfb-run -a --server-args="-screen 0 1366x768x24" ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/desktop.xml"; rc=$?
+          python3 -I .github/scripts/testng-summary.py "desktop.xml on live sites"
+          exit $rc
       - name: Cloud (Sauce Labs, BrowserStack)
         if: always()
         env:
@@ -35,7 +83,11 @@ jobs:
           SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
-        run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/cloud.xml"
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/cloud.xml"; rc=$?
+          python3 -I .github/scripts/testng-summary.py "cloud.xml (skips without your Sauce Labs / BrowserStack secrets)"
+          exit $rc
       - name: Upload reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -44,4 +96,43 @@ jobs:
           path: |
             target/surefire-reports
             target/screenshots
+          if-no-files-found: ignore
+
+  live-grid:
+    name: Live practice sites on Selenium Grid
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GRID_URL: http://localhost:4444
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Start Selenium Grid (hub, Chrome node, Firefox node)
+        run: |
+          docker compose up -d
+          for i in $(seq 1 60); do
+            if curl -fs http://localhost:4444/status | grep -q '"ready": *true'; then echo "Grid is ready"; exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Grid examples (grid.xml)
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/grid.xml"; rc=$?
+          python3 -I .github/scripts/testng-summary.py "grid.xml on live sites"
+          exit $rc
+      - name: Stop the Grid
+        if: always()
+        run: docker compose down
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testng-reports-live-grid
+          path: target/surefire-reports
           if-no-files-found: ignore

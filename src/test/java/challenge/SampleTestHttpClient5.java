@@ -15,7 +15,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import config.Settings;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Same Grid download as {@link SampleTest}, second approach: the node lookup goes through
@@ -27,6 +27,9 @@ import support.LocalSite;
  * options, a leafground download page and {@code Thread.sleep(10000)}. Here: {@code GRID_URL},
  * {@code FirefoxOptions} passed straight to {@link RemoteWebDriver}, the local practice site, and an
  * assertion on the node instead of a sleep.
+ *
+ * <p>Dec 2026: the download now comes from {@code www.selenium.dev/selenium/web/downloads/download.html}
+ * (Selenium's own download page) instead of a file that only existed in the local practice site.
  *
  * <p>Run: {@code docker compose up -d}, then
  * {@code GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"}.
@@ -71,8 +74,8 @@ public class SampleTestHttpClient5 {
 		assertThat(node.getNodeIp()).isNotBlank();
 		assertThat(node.getNodePort()).isPositive();
 
-		driver.get(LocalSite.page("download.html"));
-		driver.findElement(By.id("download-txt")).click();
+		driver.get(Site.page("https://www.selenium.dev/selenium/web/downloads/download.html", "seleniumdev/downloads/download.html"));
+		driver.findElement(By.linkText("File 1")).click();
 	}
 
 	@AfterClass(alwaysRun = true)

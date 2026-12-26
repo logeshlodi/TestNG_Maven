@@ -18,8 +18,16 @@ import config.Settings;
  *
  * <p>Why: public demo sites change or disappear (leafground's old pages, the Crystal Cruises
  * calendar and CrossBrowserTesting all went away), and then every example fails for a reason
- * that has nothing to do with Selenium. Local pages keep the examples about the technique and let
- * CI run them on every push. Enterprises do the same with test environments they control.
+ * that has nothing to do with Selenium. The pages here are small copies of the live practice
+ * pages the examples use (one folder per site, for example {@code theinternet/} for
+ * the-internet.herokuapp.com), so the fast CI checks can run every example offline with
+ * {@code PRACTICE_SITE=local} (see {@link Site}). Enterprises do the same with test environments
+ * they control.
+ *
+ * <p>Like most web servers, {@code /theinternet/windows/new} is answered with
+ * {@code windows/new.html} when there is no file without the extension, so links copied from the
+ * live pages keep working. Files in a {@code downloads} or {@code files} folder are sent as
+ * attachments, so the browser saves them.
  *
  * <p>It uses the JDK's built-in {@link HttpServer}, so no extra library is needed.
  *
@@ -33,7 +41,10 @@ public final class LocalSite {
 			"html", "text/html; charset=utf-8",
 			"css", "text/css; charset=utf-8",
 			"txt", "text/plain; charset=utf-8",
-			"pdf", "application/pdf");
+			"pdf", "application/pdf",
+			"svg", "image/svg+xml",
+			"jpg", "image/jpeg",
+			"png", "image/png");
 
 	private static HttpServer server;
 
@@ -74,13 +85,20 @@ public final class LocalSite {
 			send(exchange, 400, "text/plain", "Bad path".getBytes());
 			return;
 		}
+		if (path.endsWith("/")) {
+			path = path + "index.html";
+		}
+		if (!path.substring(path.lastIndexOf('/')).contains(".")
+				&& LocalSite.class.getResource("/site" + path + ".html") != null) {
+			path = path + ".html"; // "/theinternet/windows/new" -> "/theinternet/windows/new.html"
+		}
 		try (InputStream in = LocalSite.class.getResourceAsStream("/site" + path)) {
 			if (in == null) {
 				send(exchange, 404, "text/plain", ("Not found: " + path).getBytes());
 				return;
 			}
 			String extension = path.substring(path.lastIndexOf('.') + 1);
-			if (path.startsWith("/downloads/")) {
+			if ((path.contains("/downloads/") || path.contains("/files/")) && !extension.equals("html")) {
 				// Tells the browser to save the file instead of showing it.
 				exchange.getResponseHeaders().add("Content-Disposition",
 						"attachment; filename=\"" + path.substring(path.lastIndexOf('/') + 1) + "\"");

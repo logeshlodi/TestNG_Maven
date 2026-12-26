@@ -13,12 +13,17 @@ import support.BaseTest;
  * iframes: an element inside a frame can't be found until you switch into the frame. Switch by
  * index, name/id or WebElement; {@code defaultContent()} goes back to the top page and
  * {@code parentFrame()} goes up one level.
+ *
+ * <p>Dec 2026: back on jqueryui.com/draggable/, the page this lesson was written for (the demo sits
+ * in an iframe with the class {@code demo-frame}); it used to open a local copy only.
  */
 public class FrameExamples extends BaseTest {
 
+	static final String DRAGGABLE = "https://jqueryui.com/draggable/";
+
 	@Test
 	public void switchIntoFrameAndBack() {
-		driver.get(page("frames.html"));
+		driver.get(page(DRAGGABLE, "jqueryui/draggable.html"));
 
 		assertThat(driver.findElements(By.id("draggable"))).as("not visible from the top page").isEmpty();
 
@@ -32,7 +37,7 @@ public class FrameExamples extends BaseTest {
 
 	@Test(expectedExceptions = NoSuchElementException.class)
 	public void findingWithoutSwitchingFails() {
-		driver.get(page("frames.html"));
+		driver.get(page(DRAGGABLE, "jqueryui/draggable.html"));
 		driver.findElement(By.id("draggable"));
 	}
 }

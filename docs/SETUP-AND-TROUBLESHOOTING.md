@@ -49,8 +49,8 @@ GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/browser.xm
 docker compose down
 ```
 
-The compose file uses host networking so Grid browsers can open the practice site that runs inside
-the test JVM. That works on Linux. On Docker Desktop (Windows or Mac), remove the `network_mode: host`
+The compose file uses host networking so Grid browsers can open the local copies of the practice
+pages (`PRACTICE_SITE=local`) that run inside the test JVM. That works on Linux. On Docker Desktop (Windows or Mac), remove the `network_mode: host`
 lines, publish port 4444 on the hub, and run with `SITE_HOST=host.docker.internal`.
 
 ## 6. IDE setup
@@ -71,11 +71,14 @@ Open the `TestNG_Maven` folder. Run tests from the Testing view or with the term
 `.github/workflows/build.yml` runs on every push to `main` and every pull request:
 
 - offline suite on Ubuntu and Windows (Java 21) and Ubuntu (Java 25),
-- browser suite in headless Chrome and headless Firefox,
-- Grid suite against `docker compose`.
+- browser suite in headless Chrome and headless Firefox, and `desktop.xml` on a virtual screen,
+- Grid suite against `docker compose`,
 
-`.github/workflows/live-sites.yml` runs the public-site and cloud suites every Monday and on demand
-(Actions tab → "Live sites and cloud" → Run workflow). To include cloud runs, add repository secrets
+all on the local copies of the practice pages (`PRACTICE_SITE=local`).
+
+`.github/workflows/live-sites.yml` runs every browser suite on the live practice sites, and the
+cloud suite, on pull requests that change tests, every Monday and on demand (Actions tab → "Live
+sites and cloud" → Run workflow). It does not block merging. See [LIVE-SITES.md](LIVE-SITES.md). To include cloud runs, add repository secrets
 `SAUCE_USERNAME`, `SAUCE_ACCESS_KEY`, `BROWSERSTACK_USERNAME`, `BROWSERSTACK_ACCESS_KEY`.
 
 Jenkins or Azure DevOps: run the same commands (`./mvnw -B test -Dsuite=...`) and publish
@@ -94,6 +97,6 @@ Jenkins or Azure DevOps: run the same commands (`./mvnw -B test -Dsuite=...`) an
 | Grid browser shows "This site can't be reached" for localhost | The Grid can't reach your machine. Use host networking (Linux) or `SITE_HOST=host.docker.internal`. |
 | Chrome crashes in Docker | Give the container shared memory: `shm_size: 2gb` (already in `docker-compose.yml`). |
 | Cloud tests skipped | Set the `SAUCE_*` or `BROWSERSTACK_*` variables. |
-| `live-sites.xml` fails | The public site may be down or changed. That is why the main suites use the local practice site. |
+| A test fails on a live site but passes with `PRACTICE_SITE=local` | The public site is down, changed, or shows an advert over the element. The log prints the page's address, title and text; compare with the local copy in `src/test/resources/site`. |
 | Windows path with spaces | Quote it: `-Dsuite="TestNG XML Folder/browser.xml"`. |
 | Dependabot suggests Surefire 3.6+ | It's ignored on purpose: 3.6+ no longer reads TestNG XML suites. |

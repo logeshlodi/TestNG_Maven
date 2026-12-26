@@ -13,8 +13,11 @@ import support.BaseTest;
  *
  * <p>Modernized: {@code System.setProperty("webdriver.chrome.driver", "E:\\...")} pointed at one
  * laptop's driver file. Selenium Manager (built into Selenium 4.6+) finds or downloads the right
- * driver, so the line is gone. The browser now comes from {@link BaseTest}, and the page is the
- * practice site because toolsqa.com changed its title.
+ * driver, so the line is gone. The browser now comes from {@link BaseTest}.
+ *
+ * <p>Dec 2026: opens the home page of the-internet.herokuapp.com, a practice site kept by Sauce
+ * Labs, instead of a page that only existed in the local practice site (toolsqa.com, the original
+ * page, changed its title and now shows adverts).
  */
 public class SimpleTest extends BaseTest {
 
@@ -25,8 +28,8 @@ public class SimpleTest extends BaseTest {
 
 	@Test
 	public void f() {
-		driver.get(page("index.html"));
-		assertThat(driver.getTitle()).isEqualTo("Practice site");
+		driver.get(page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
+		assertThat(driver.getTitle()).isEqualTo("The Internet");
 	}
 
 	@AfterMethod

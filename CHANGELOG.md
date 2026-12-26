@@ -1,5 +1,20 @@
 # Changelog
 
+## Every example on a live practice site (December 2026)
+
+- Browser examples open the public practice page they were written for by default
+  (`support.Site`, `PRACTICE_SITE=live|local`); before, they only ever opened pages that existed
+  only in this repository. The local copies in `src/test/resources/site/<site>/` now mirror those
+  live pages, and the pull-request checks run on them (`PRACTICE_SITE=local`).
+- Targets: the-internet.herokuapp.com, LeafGround's new `*.xhtml` pages, selenium.dev's test pages,
+  jQuery UI, LetCode, the Leaftaps login page, OrangeHRM's demo. The Leaftaps create-lead lessons,
+  failing live, now add an employee on OrangeHRM's demo. Full list: `docs/LIVE-SITES.md`.
+- `live-sites.yml` runs every suite live (browser, Firefox, desktop on Xvfb, live-only, Grid, cloud),
+  also on pull requests that change tests, and prints each step's results in the log and summary.
+- Made runnable: `challenge.AlertSnap` (new `desktop.xml`, on a virtual screen), `gridScript.Leaftaps`
+  (was in no suite), `UploadFiles.uploadWithFirefox` (was switched off), and the e-mail lesson
+  (`SendEmailReportTest` builds the mail offline, no server).
+
 ## Laptop examples brought in (December 2026)
 
 - From the `laptop-files`/`laptop-filess` branches: `challenge/ActiveNodeDeterminer` and
