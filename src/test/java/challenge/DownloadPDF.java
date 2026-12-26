@@ -7,9 +7,15 @@ import java.nio.file.Path;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.firefox.FirefoxProfile;
 import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
@@ -26,7 +32,8 @@ import support.Site;
  * that matter today; the test checks the file.
  *
  * <p>Dec 2026: the PDF comes from the "Download PDF" button of letcode.in/file, a public practice
- * page, instead of a file that only existed in the local practice site.
+ * page, instead of a file that only existed in the local practice site. LetCode shows adverts, so
+ * the click scrolls the button clear of them first (see {@link #clickPastAdverts}).
  */
 public class DownloadPDF {
 
@@ -50,11 +57,29 @@ public class DownloadPDF {
 
 		var driver = DriverFactory.start(options);
 		driver.get(Site.page("https://letcode.in/file", "letcode/file.html"));
-		driver.findElement(By.id("pdf")).click();
+		clickPastAdverts(driver, driver.findElement(By.id("pdf")));
 
 		new FluentWait<>(expected).withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofMillis(250))
 				.until(file -> Files.exists(file) && file.toFile().length() > 0);
 		assertThat(Files.readAllBytes(expected)).startsWith("%PDF".getBytes());
+	}
+
+	/**
+	 * LetCode shows adverts, and one can sit over the button ({@code ElementClickInterceptedException}).
+	 * Scroll the button to the middle of the window and try again for a few seconds; as a last
+	 * resort click it with JavaScript, which skips the "is it covered?" check a real click makes.
+	 */
+	static void clickPastAdverts(WebDriver driver, WebElement element) {
+		try {
+			new WebDriverWait(driver, Duration.ofSeconds(10)).ignoring(ElementClickInterceptedException.class)
+					.until(d -> {
+						((JavascriptExecutor) d).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+						element.click();
+						return true;
+					});
+		} catch (TimeoutException stillCovered) {
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+		}
 	}
 
 	@AfterMethod(alwaysRun = true)

@@ -31,7 +31,12 @@ public class CreateLead extends BaseTest {
 		driver.findElement(By.id("password")).sendKeys("crmsfa");
 		driver.findElement(By.className("decorativeSubmit")).click();
 		wait.until(ExpectedConditions.elementToBeClickable(By.partialLinkText("CRM/SFA"))).click();
+		System.out.println("DIAG after CRM/SFA: " + driver.getCurrentUrl() + " windows=" + driver.getWindowHandles().size());
+		for (org.openqa.selenium.WebElement a : driver.findElements(By.xpath("//a[contains(.,'Lead')]"))) {
+			System.out.println("DIAG link '" + a.getText() + "' href=" + a.getDomAttribute("href") + " target=" + a.getDomAttribute("target") + " shown=" + a.isDisplayed());
+		}
 		wait.until(ExpectedConditions.elementToBeClickable(By.linkText("Create Lead"))).click();
+		System.out.println("DIAG after Create Lead: " + driver.getCurrentUrl() + " windows=" + driver.getWindowHandles().size() + " title=" + driver.getTitle());
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("createLeadForm_companyName"))).sendKeys("TestLeaf");
 		driver.findElement(By.id("createLeadForm_firstName")).sendKeys("Gopi");
 		driver.findElement(By.id("createLeadForm_lastName")).sendKeys("J");
