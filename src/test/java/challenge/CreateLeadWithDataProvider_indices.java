@@ -63,15 +63,15 @@ public class CreateLeadWithDataProvider_indices extends BaseTest {
 	}
 
 	/** The input after the "Employee Id" label, on the add form and on the saved record. */
-	static final By EMPLOYEE_ID = By.xpath("//label[text()='Employee Id']/../following-sibling::div//input");
+	public static final By EMPLOYEE_ID = By.xpath("//label[text()='Employee Id']/../following-sibling::div//input");
 
 	/** "TNG" and 7 random digits: 10 characters, OrangeHRM's limit, and very unlikely to be taken. */
-	static String uniqueEmployeeId() {
+	public static String uniqueEmployeeId() {
 		return "TNG" + ThreadLocalRandom.current().nextInt(1_000_000, 10_000_000);
 	}
 
 	/** Replaces a field's text. Select all and type, because the page's framework may not notice clear(). */
-	static void typeOver(WebElement field, String text) {
+	public static void typeOver(WebElement field, String text) {
 		field.sendKeys(Keys.chord(Keys.CONTROL, "a"), text);
 	}
 
