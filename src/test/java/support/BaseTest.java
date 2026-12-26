@@ -29,7 +29,11 @@ public abstract class BaseTest {
 		DriverFactory.quit();
 	}
 
-	protected static String page(String name) {
-		return LocalSite.page(name);
+	/**
+	 * The practice page for this example: {@code liveUrl} by default, {@code localCopy} (a file in
+	 * {@code src/test/resources/site}) when {@code PRACTICE_SITE=local}. See {@link Site}.
+	 */
+	protected static String page(String liveUrl, String localCopy) {
+		return Site.page(liveUrl, localCopy);
 	}
 }

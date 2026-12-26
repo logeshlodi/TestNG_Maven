@@ -2,7 +2,11 @@ package dataBaseTesting;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
 import support.BaseTest;
@@ -13,23 +17,27 @@ import support.BaseTest;
  *
  * <p>Live site: runs in {@code live-sites.xml}. {@code DataBaseConnectionTest} shows the database
  * half offline against an in-memory H2 database.
+ *
+ * <p>Dec 2026: the live run failed because the CRM's pages load slowly and the test looked for
+ * the next link or field before the page had it. Each step now waits for what it needs.
  */
 public class CreateLead extends BaseTest {
 
 	@Test(groups = "live")
 	public void createLead() {
-		driver.get("http://leaftaps.com/opentaps");
-		driver.findElement(By.id("username")).sendKeys("DemoSalesManager");
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		driver.get("http://leaftaps.com/opentaps/control/main");
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys("DemoSalesManager");
 		driver.findElement(By.id("password")).sendKeys("crmsfa");
 		driver.findElement(By.className("decorativeSubmit")).click();
-		driver.findElement(By.linkText("CRM/SFA")).click();
-		driver.findElement(By.linkText("Create Lead")).click();
-		driver.findElement(By.id("createLeadForm_companyName")).sendKeys("TestLeaf");
+		wait.until(ExpectedConditions.elementToBeClickable(By.partialLinkText("CRM/SFA"))).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.linkText("Create Lead"))).click();
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("createLeadForm_companyName"))).sendKeys("TestLeaf");
 		driver.findElement(By.id("createLeadForm_firstName")).sendKeys("Gopi");
 		driver.findElement(By.id("createLeadForm_lastName")).sendKeys("J");
 		driver.findElement(By.name("submitButton")).click();
 
-		String companyAndId = driver.findElement(By.id("viewLead_companyName_sp")).getText(); // "TestLeaf (10123)"
+		String companyAndId = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("viewLead_companyName_sp"))).getText(); // "TestLeaf (10123)"
 		String leadId = companyAndId.replaceAll("\\D", "");
 		System.out.println("Lead id: " + leadId);
 		assertThat(leadId).isNotEmpty();

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Draggable demo</title>
+  <style> #draggable { width: 150px; height: 150px; padding: .5em; border: 1px solid #999; background: #f6f6f6; position: relative; left: 0; top: 0; cursor: move; } </style>
+</head>
+<body>
+  <div id="draggable"><p>Drag me around</p></div>
+  <script>
+    const box = document.getElementById("draggable");
+    let start = null;
+    box.addEventListener("mousedown", e => {
+      start = { x: e.clientX, y: e.clientY, left: parseInt(box.style.left || 0), top: parseInt(box.style.top || 0) };
+      e.preventDefault();
+    });
+    document.addEventListener("mousemove", e => {
+      if (start) {
+        box.style.left = (start.left + e.clientX - start.x) + "px";
+        box.style.top = (start.top + e.clientY - start.y) + "px";
+      }
+    });
+    document.addEventListener("mouseup", () => { start = null; });
+  </script>
+</body>
+</html>

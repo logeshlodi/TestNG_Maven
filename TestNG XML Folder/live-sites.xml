@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
-  Examples against public practice sites (TestLeaf's Leaftaps CRM). These can fail when the site is
-  down or changes, which is exactly why the main suites use the local practice site.
+  Examples that only run on a live site: TestLeaf's Leaftaps CRM has no local copy (it is a whole CRM).
+  Every other browser suite (browser.xml, firefox.xml, desktop.xml, grid.xml) also runs on the live
+  practice sites by default; live-sites.yml runs them all. These can fail when a site is down or
+  changes, which is why the pull-request checks run the other suites on the local copies.
 -->
 <suite name="Live practice sites">
   <test name="Leaftaps">

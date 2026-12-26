@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Leaftaps - TestLeaf Automation Platform</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of the login form of TestLeaf's Leaftaps CRM, leaftaps.com/opentaps/control/main
+       (gridScript.Leaftaps checks the form is there). Same ids and button class; this copy does not
+       sign in. The CRM itself (challenge.CreateLeadWithDataProvider_indices,
+       dataBaseTesting.CreateLead) only runs live. -->
+  <h2>Leaftaps Login (local practice copy)</h2>
+  <form method="post" action="main" onsubmit="return false">
+    <p><label for="username">Username</label> <input id="username" type="text" name="USERNAME"></p>
+    <p><label for="password">Password</label> <input id="password" type="password" name="PASSWORD"></p>
+    <p><input class="decorativeSubmit" type="submit" value="Login"></p>
+  </form>
+</body>
+</html>

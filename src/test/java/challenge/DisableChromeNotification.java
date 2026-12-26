@@ -5,18 +5,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.time.Duration;
 import java.util.Map;
 
-import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
 import framework.BrowserType;
 import framework.DriverFactory;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Blocking "Show notifications?" pop-ups in Chrome.
@@ -24,6 +22,10 @@ import support.LocalSite;
  * <p>Options must be set before the browser starts. The old version changed them afterwards, so they
  * had no effect, and it never closed the browser. It was a {@code main} method; it is a test now,
  * and it checks the permission with and without the argument so you can see the difference.
+ *
+ * <p>Dec 2026: asks the browser for the permission with JavaScript on the-internet.herokuapp.com
+ * (any page served over https or from localhost can ask), instead of reading it from a page that
+ * only existed in the local practice site.
  */
 public class DisableChromeNotification {
 
@@ -48,11 +50,14 @@ public class DisableChromeNotification {
 			throw new SkipException("Chrome-only argument");
 		}
 		WebDriver driver = DriverFactory.start(options);
-		driver.get(LocalSite.page("notifications.html"));
-		By permission = By.id("permission");
-		new WebDriverWait(driver, Duration.ofSeconds(5))
-				.until(ExpectedConditions.not(ExpectedConditions.textToBe(permission, "checking")));
-		return driver.findElement(permission).getText();
+		driver.manage().timeouts().scriptTimeout(Duration.ofSeconds(10));
+		driver.get(Site.page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
+		// "prompt" means the site may ask; "denied" means the browser blocks the question.
+		// executeAsyncScript waits until the page calls the callback Selenium passes as the last argument.
+		return (String) ((JavascriptExecutor) driver).executeAsyncScript(
+				"const done = arguments[arguments.length - 1];"
+						+ "navigator.permissions.query({ name: 'notifications' })"
+						+ ".then(status => done(status.state), () => done('unsupported'));");
 	}
 
 	@AfterMethod(alwaysRun = true)

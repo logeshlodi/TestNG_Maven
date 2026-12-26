@@ -16,8 +16,11 @@ import support.BaseTest;
 /**
  * Zooming a page with JavaScript and taking screenshots before and after.
  *
- * <p>Modernized: screenshots go to {@code target/screenshots} (not committed), the practice site's
- * frame page replaces jqueryui.com, and the test checks both images were written.
+ * <p>Modernized: screenshots go to {@code target/screenshots} (not committed), and the test checks
+ * both images were written.
+ *
+ * <p>Dec 2026: back on jqueryui.com/draggable/, the page it was written for; it used to open a
+ * local copy only.
  */
 public class ZoomPage extends BaseTest {
 
@@ -25,7 +28,7 @@ public class ZoomPage extends BaseTest {
 
 	@Test
 	public void zoom() throws IOException {
-		driver.get(page("frames.html"));
+		driver.get(page("https://jqueryui.com/draggable/", "jqueryui/draggable.html"));
 		Path before = takeSnap();
 
 		driver.switchTo().frame(0);

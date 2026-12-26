@@ -16,14 +16,17 @@ import org.testng.annotations.Test;
 
 import framework.BrowserType;
 import framework.DriverFactory;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Saving a PDF with Firefox instead of opening it in the built-in viewer, using a Firefox profile.
  *
  * <p>Modernized: {@code options.setHeadless} was removed in Selenium 4; the long list of old
  * preferences (download manager windows, toolkit UI, typo'd "enabIedCache" keys) is cut to the four
- * that matter today; the PDF comes from the practice site; the test checks the file.
+ * that matter today; the test checks the file.
+ *
+ * <p>Dec 2026: the PDF comes from the "Download PDF" button of letcode.in/file, a public practice
+ * page, instead of a file that only existed in the local practice site.
  */
 public class DownloadPDF {
 
@@ -46,11 +49,11 @@ public class DownloadPDF {
 		options.setProfile(profile);
 
 		var driver = DriverFactory.start(options);
-		driver.get(LocalSite.page("download.html"));
-		driver.findElement(By.id("download-pdf")).click();
+		driver.get(Site.page("https://letcode.in/file", "letcode/file.html"));
+		driver.findElement(By.id("pdf")).click();
 
-		new FluentWait<>(expected).withTimeout(Duration.ofSeconds(15)).pollingEvery(Duration.ofMillis(250))
-				.until(Files::exists);
+		new FluentWait<>(expected).withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofMillis(250))
+				.until(file -> Files.exists(file) && file.toFile().length() > 0);
 		assertThat(Files.readAllBytes(expected)).startsWith("%PDF".getBytes());
 	}
 
