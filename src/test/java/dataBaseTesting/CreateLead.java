@@ -47,7 +47,16 @@ public class CreateLead extends BaseTest {
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("createLeadForm_companyName"))).sendKeys("TestLeaf");
 		driver.findElement(By.id("createLeadForm_firstName")).sendKeys("Gopi");
 		driver.findElement(By.id("createLeadForm_lastName")).sendKeys("J");
+		System.out.println("DIAG form action=" + driver.findElement(By.id("createLeadForm")).getDomAttribute("action") + " submitButtons=" + driver.findElements(By.name("submitButton")).size());
+		for (org.openqa.selenium.WebElement b : driver.findElements(By.name("submitButton"))) {
+			System.out.println("DIAG submit tag=" + b.getTagName() + " type=" + b.getDomAttribute("type") + " value=" + b.getDomAttribute("value") + " shown=" + b.isDisplayed() + " in form=" + b.findElement(By.xpath("ancestor::form")).getDomAttribute("id"));
+		}
 		driver.findElement(By.name("submitButton")).click();
+		try { Thread.sleep(8000); } catch (InterruptedException e) { }
+		System.out.println("DIAG after submit: " + driver.getCurrentUrl() + " title=" + driver.getTitle());
+		for (org.openqa.selenium.WebElement m : driver.findElements(By.cssSelector(".errorMessage, .messages, #errorMessage, .eventMessage, div[class*='rror'], span[class*='rror']"))) {
+			System.out.println("DIAG message: " + m.getText());
+		}
 
 		String companyAndId = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("viewLead_companyName_sp"))).getText(); // "TestLeaf (10123)"
 		String leadId = companyAndId.replaceAll("\\D", "");
