@@ -12,57 +12,48 @@ import org.testng.annotations.Test;
 import support.BaseTest;
 
 /**
- * UI plus database check: create a lead in the Leaftaps CRM, read its id from the page, then look
- * it up in the database ({@link DataBaseConnection}, which needs DB_URL, DB_USER and DB_PASSWORD).
+ * UI plus database check: create a record in a business application, read its id from the page,
+ * then look it up in the database ({@link DataBaseConnection}, which needs DB_URL, DB_USER and
+ * DB_PASSWORD, and only prints a hint without them).
  *
  * <p>Live site: runs in {@code live-sites.xml}. {@code DataBaseConnectionTest} shows the database
  * half offline against an in-memory H2 database.
  *
- * <p>Dec 2026: the live run failed because the CRM's pages load slowly and the test looked for
- * the next link or field before the page had it. Each step now waits for what it needs.
+ * <p>Dec 2026: this created a lead in TestLeaf's Leaftaps CRM. The live run failed there: the
+ * CRM's "Create Lead" link sends you back to "My Home", and its pages often took more than a
+ * minute to load in CI. It now adds an employee on OrangeHRM's public demo (demo login "Admin" /
+ * "admin123", printed on its login page) and reads the "Employee Id" the form fills in. The
+ * database half is unchanged: point DB_URL at your own application's database and adapt the
+ * query in {@link DataBaseConnection}; nobody can reach the demo's database.
  */
 public class CreateLead extends BaseTest {
 
 	@Test(groups = "live")
 	public void createLead() {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-		driver.get("https://leaftaps.com/opentaps/control/main");
-		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username"))).sendKeys("DemoSalesManager");
-		driver.findElement(By.id("password")).sendKeys("crmsfa");
-		driver.findElement(By.className("decorativeSubmit")).click();
-		wait.until(ExpectedConditions.elementToBeClickable(By.partialLinkText("CRM/SFA"))).click();
-		System.out.println("DIAG after CRM/SFA: " + driver.getCurrentUrl() + " windows=" + driver.getWindowHandles().size());
-		for (org.openqa.selenium.WebElement a : driver.findElements(By.xpath("//a[contains(.,'Lead')]"))) {
-			System.out.println("DIAG link '" + a.getText() + "' href=" + a.getDomAttribute("href") + " target=" + a.getDomAttribute("target") + " shown=" + a.isDisplayed());
-		}
-		wait.until(ExpectedConditions.elementToBeClickable(By.linkText("Create Lead"))).click();
-		System.out.println("DIAG after Create Lead: " + driver.getCurrentUrl() + " windows=" + driver.getWindowHandles().size() + " title=" + driver.getTitle());
-		driver.get("https://leaftaps.com/crmsfa/control/leadsMain");
-		System.out.println("DIAG leadsMain: " + driver.getCurrentUrl() + " title=" + driver.getTitle() + " text=" + driver.findElement(By.tagName("body")).getText().replaceAll("\\s+", " ").substring(0, 200));
-		driver.get("https://leaftaps.com/crmsfa/control/createLeadForm");
-		System.out.println("DIAG createLeadForm: " + driver.getCurrentUrl() + " title=" + driver.getTitle() + " forms=" + driver.findElements(By.tagName("form")).size() + " text=" + driver.findElement(By.tagName("body")).getText().replaceAll("\\s+", " ").substring(0, 300));
-		for (org.openqa.selenium.WebElement f : driver.findElements(By.cssSelector("form, input[id^='createLead']"))) {
-			System.out.println("DIAG el " + f.getTagName() + " id=" + f.getDomAttribute("id") + " name=" + f.getDomAttribute("name"));
-		}
-		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("createLeadForm_companyName"))).sendKeys("TestLeaf");
-		driver.findElement(By.id("createLeadForm_firstName")).sendKeys("Gopi");
-		driver.findElement(By.id("createLeadForm_lastName")).sendKeys("J");
-		System.out.println("DIAG form action=" + driver.findElement(By.id("createLeadForm")).getDomAttribute("action") + " submitButtons=" + driver.findElements(By.name("submitButton")).size());
-		for (org.openqa.selenium.WebElement b : driver.findElements(By.name("submitButton"))) {
-			System.out.println("DIAG submit tag=" + b.getTagName() + " type=" + b.getDomAttribute("type") + " value=" + b.getDomAttribute("value") + " shown=" + b.isDisplayed() + " in form=" + b.findElement(By.xpath("ancestor::form")).getDomAttribute("id"));
-		}
-		driver.findElement(By.name("submitButton")).click();
-		try { Thread.sleep(8000); } catch (InterruptedException e) { }
-		System.out.println("DIAG after submit: " + driver.getCurrentUrl() + " title=" + driver.getTitle());
-		for (org.openqa.selenium.WebElement m : driver.findElements(By.cssSelector(".errorMessage, .messages, #errorMessage, .eventMessage, div[class*='rror'], span[class*='rror']"))) {
-			System.out.println("DIAG message: " + m.getText());
-		}
+		driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("username"))).sendKeys("Admin");
+		driver.findElement(By.name("password")).sendKeys("admin123");
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[text()='PIM']"))).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[text()='Add Employee']"))).click();
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("firstName"))).sendKeys("Gopi");
+		driver.findElement(By.name("lastName")).sendKeys("J");
 
-		String companyAndId = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("viewLead_companyName_sp"))).getText(); // "TestLeaf (10123)"
-		String leadId = companyAndId.replaceAll("\\D", "");
-		System.out.println("Lead id: " + leadId);
-		assertThat(leadId).isNotEmpty();
+		// The form fills in the next free Employee Id; keep it to look the record up later.
+		By employeeIdField = By.xpath("//label[text()='Employee Id']/../following-sibling::div//input");
+		String employeeId = wait.until(d -> {
+			String value = d.findElement(employeeIdField).getDomProperty("value");
+			return value == null || value.isBlank() ? null : value;
+		});
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
 
-		new DataBaseConnection().database(leadId);
+		wait.until(ExpectedConditions.urlContains("/pim/viewPersonalDetails/empNumber/"));
+		wait.until(ExpectedConditions.attributeToBe(By.name("firstName"), "value", "Gopi"));
+		wait.until(d -> employeeId.equals(d.findElement(employeeIdField).getDomProperty("value")));
+		System.out.println("Employee id: " + employeeId);
+		assertThat(employeeId).isNotBlank();
+
+		new DataBaseConnection().database(employeeId);
 	}
 }

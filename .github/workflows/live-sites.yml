@@ -1,8 +1,8 @@
 name: Live sites and cloud
 
-# Every browser example on the live practice site it was written for: the-internet.herokuapp.com,
-# LeafGround, Selenium's own test pages on selenium.dev, jQuery UI, LetCode and TestLeaf's Leaftaps
-# CRM. Public sites change and go down, so this workflow does not block merges: the "Build and test"
+# Every browser example on its live practice site: the-internet.herokuapp.com, LeafGround,
+# Selenium's own test pages on selenium.dev, jQuery UI, LetCode, TestLeaf's Leaftaps login page and
+# OrangeHRM's demo. Public sites change and go down, so this workflow does not block merges: the "Build and test"
 # checks run the same tests on local copies of these pages (PRACTICE_SITE=local). It runs weekly, on
 # demand, and on pull requests that change tests, so a site that changed shows up before merging.
 # Cloud tests skip themselves when the SAUCE_* or BROWSERSTACK_* secrets are not set in the
@@ -59,12 +59,12 @@ jobs:
           ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/firefox.xml"; rc=$?
           python3 -I .github/scripts/testng-summary.py "firefox.xml on live sites"
           exit $rc
-      - name: Leaftaps CRM (live-sites.xml)
+      - name: Live-only examples (live-sites.xml, OrangeHRM demo)
         if: always()
         run: |
           set +e
           ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/live-sites.xml"; rc=$?
-          python3 -I .github/scripts/testng-summary.py "live-sites.xml (Leaftaps CRM)"
+          python3 -I .github/scripts/testng-summary.py "live-sites.xml (OrangeHRM demo)"
           exit $rc
       - name: Desktop examples on a virtual screen (desktop.xml, visible Chrome)
         if: always()

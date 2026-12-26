@@ -33,7 +33,8 @@ import support.Site;
  *
  * <p>Dec 2026: the PDF comes from the "Download PDF" button of letcode.in/file, a public practice
  * page, instead of a file that only existed in the local practice site. LetCode shows adverts, so
- * the click scrolls the button clear of them first (see {@link #clickPastAdverts}).
+ * the click scrolls the button clear of them first (see {@link #clickPastAdverts}), and clicks
+ * again when an advert took the click and no file came.
  */
 public class DownloadPDF {
 
@@ -56,19 +57,25 @@ public class DownloadPDF {
 		options.setProfile(profile);
 
 		var driver = DriverFactory.start(options);
-		driver.get(Site.page("https://letcode.in/file", "letcode/file.html"));
-		clickPastAdverts(driver, driver.findElement(By.id("pdf")));
-
-		System.out.println("DIAG after click: " + driver.getCurrentUrl() + " windows=" + driver.getWindowHandles().size());
-		try {
-			new FluentWait<>(expected).withTimeout(Duration.ofSeconds(20)).pollingEvery(Duration.ofMillis(500)).until(Files::exists);
-		} catch (org.openqa.selenium.TimeoutException e) {
-			try (var files = Files.list(folder)) { System.out.println("DIAG folder: " + files.toList()); }
-			try (var files = Files.list(Path.of(System.getProperty("user.home"), "Downloads"))) { System.out.println("DIAG home Downloads: " + files.toList()); } catch (Exception ignored) { }
+		// An advert can take the click (a full-page "vignette" advert opens instead of the download),
+		// so open the page again and click once more if no file came.
+		for (int attempt = 1; attempt <= 3 && !downloaded(expected); attempt++) {
+			driver.get(Site.page("https://letcode.in/file", "letcode/file.html"));
+			clickPastAdverts(driver, driver.findElement(By.id("pdf")));
+			try {
+				new FluentWait<>(expected).withTimeout(Duration.ofSeconds(15)).pollingEvery(Duration.ofMillis(250))
+						.until(DownloadPDF::downloaded);
+			} catch (TimeoutException noFileYet) {
+				System.out.println("No file after click " + attempt + " (on " + driver.getCurrentUrl() + "), trying again");
+			}
 		}
-		new FluentWait<>(expected).withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofMillis(250))
-				.until(file -> Files.exists(file) && file.toFile().length() > 0);
+		assertThat(expected).as("downloaded PDF").isNotEmptyFile();
 		assertThat(Files.readAllBytes(expected)).startsWith("%PDF".getBytes());
+	}
+
+	/** Firefox makes an empty file first and fills it when the download ends. */
+	private static boolean downloaded(Path file) {
+		return Files.exists(file) && file.toFile().length() > 0;
 	}
 
 	/**
@@ -85,7 +92,6 @@ public class DownloadPDF {
 						return true;
 					});
 		} catch (TimeoutException stillCovered) {
-			System.out.println("DIAG JS click");
 			((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
 		}
 	}

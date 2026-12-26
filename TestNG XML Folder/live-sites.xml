@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
-  Examples that only run on a live site: TestLeaf's Leaftaps CRM has no local copy (it is a whole CRM).
+  Examples that only run on a live site: they create records in OrangeHRM's public demo (demo login
+  Admin / admin123, printed on its login page), a whole application with no local copy.
   Every other browser suite (browser.xml, firefox.xml, desktop.xml, grid.xml) also runs on the live
   practice sites by default; live-sites.yml runs them all. These can fail when a site is down or
   changes, which is why the pull-request checks run the other suites on the local copies.
 -->
 <suite name="Live practice sites">
-  <test name="Leaftaps">
+  <test name="OrangeHRM demo: create records">
     <classes>
       <class name="challenge.CreateLeadWithDataProvider_indices"/>
       <class name="dataBaseTesting.CreateLead"/>

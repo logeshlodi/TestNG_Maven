@@ -54,7 +54,7 @@ test (src/test/java) ──► BaseTest ──► DriverFactory ──► Browse
 ```
 
 Browser examples open the public practice page they were written for (the-internet.herokuapp.com,
-LeafGround, Selenium's own test pages, jQuery UI, LetCode, TestLeaf's Leaftaps CRM). Each page also
+LeafGround, Selenium's own test pages, jQuery UI, LetCode, TestLeaf's Leaftaps, OrangeHRM's demo). Each page also
 has a small local copy in `src/test/resources/site`, served inside the test run, with the same ids
 and texts: `PRACTICE_SITE=local` runs the same tests offline, which is what the pull-request checks
 do so a demo site that is down can't block a merge. Which page each example uses:
@@ -105,7 +105,7 @@ docs/                            roadmap, interview prep, design, setup, moderni
 | `./mvnw test -Dsuite="TestNG XML Folder/firefox.xml"` | Firefox examples (profile download, upload) |
 | `HEADLESS=false ./mvnw test -Dsuite="TestNG XML Folder/desktop.xml"` | Robot screenshot with an alert open (needs a screen; `xvfb-run -a` on a Linux server) |
 | `./mvnw test -Dsuite="TestNG XML Folder/grid.xml"` | Grid examples (needs `GRID_URL`) |
-| `./mvnw test -Dsuite="TestNG XML Folder/live-sites.xml"` | TestLeaf's public Leaftaps CRM (live only) |
+| `./mvnw test -Dsuite="TestNG XML Folder/live-sites.xml"` | Create records in OrangeHRM's public demo (live only) |
 | `./mvnw test -Dsuite="TestNG XML Folder/cloud.xml"` | Sauce Labs, BrowserStack (your accounts) |
 | `./mvnw test -Dsuite="TestNG XML Folder/learning-failures.xml"` | Tests that fail on purpose, to read failure reports |
 
