@@ -3,8 +3,11 @@ package challenge;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.DataProvider;
@@ -25,6 +28,10 @@ import support.BaseTest;
  * minute to load in CI. The same lesson (sign in, open a menu, fill a create form, save, check the
  * saved record) now runs on OrangeHRM's public demo, adding an employee: company, first and last
  * name became first, middle and last name. The class keeps its name so the roadmap still finds it.
+ *
+ * <p>Many people use the demo at once, so the "next free" Employee Id the form suggests can be
+ * taken by someone else before you save ("Employee Id already exists"). The test types its own
+ * unique id instead ({@link #uniqueEmployeeId()}), the usual fix for shared test environments.
  */
 public class CreateLeadWithDataProvider_indices extends BaseTest {
 
@@ -44,12 +51,28 @@ public class CreateLeadWithDataProvider_indices extends BaseTest {
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("firstName"))).sendKeys(fName);
 		driver.findElement(By.name("middleName")).sendKeys(mName);
 		driver.findElement(By.name("lastName")).sendKeys(lName);
+		String employeeId = uniqueEmployeeId();
+		typeOver(driver.findElement(EMPLOYEE_ID), employeeId);
 		driver.findElement(By.cssSelector("button[type='submit']")).click();
 
 		// Saving opens the new employee's "Personal Details", which loads the name a moment later.
 		wait.until(ExpectedConditions.urlContains("/pim/viewPersonalDetails/empNumber/"));
 		wait.until(ExpectedConditions.attributeToBe(By.name("firstName"), "value", fName));
 		assertThat(driver.findElement(By.name("lastName")).getDomProperty("value")).isEqualTo(lName);
+		assertThat(driver.findElement(EMPLOYEE_ID).getDomProperty("value")).isEqualTo(employeeId);
+	}
+
+	/** The input after the "Employee Id" label, on the add form and on the saved record. */
+	static final By EMPLOYEE_ID = By.xpath("//label[text()='Employee Id']/../following-sibling::div//input");
+
+	/** "TNG" and 7 random digits: 10 characters, OrangeHRM's limit, and very unlikely to be taken. */
+	static String uniqueEmployeeId() {
+		return "TNG" + ThreadLocalRandom.current().nextInt(1_000_000, 10_000_000);
+	}
+
+	/** Replaces a field's text. Select all and type, because the page's framework may not notice clear(). */
+	static void typeOver(WebElement field, String text) {
+		field.sendKeys(Keys.chord(Keys.CONTROL, "a"), text);
 	}
 
 	@DataProvider(name = "fetchData", indices = { 0, 3 })
