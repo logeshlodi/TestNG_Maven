@@ -37,6 +37,13 @@ public class CreateLead extends BaseTest {
 		}
 		wait.until(ExpectedConditions.elementToBeClickable(By.linkText("Create Lead"))).click();
 		System.out.println("DIAG after Create Lead: " + driver.getCurrentUrl() + " windows=" + driver.getWindowHandles().size() + " title=" + driver.getTitle());
+		driver.get("https://leaftaps.com/crmsfa/control/leadsMain");
+		System.out.println("DIAG leadsMain: " + driver.getCurrentUrl() + " title=" + driver.getTitle() + " text=" + driver.findElement(By.tagName("body")).getText().replaceAll("\\s+", " ").substring(0, 200));
+		driver.get("https://leaftaps.com/crmsfa/control/createLeadForm");
+		System.out.println("DIAG createLeadForm: " + driver.getCurrentUrl() + " title=" + driver.getTitle() + " forms=" + driver.findElements(By.tagName("form")).size() + " text=" + driver.findElement(By.tagName("body")).getText().replaceAll("\\s+", " ").substring(0, 300));
+		for (org.openqa.selenium.WebElement f : driver.findElements(By.cssSelector("form, input[id^='createLead']"))) {
+			System.out.println("DIAG el " + f.getTagName() + " id=" + f.getDomAttribute("id") + " name=" + f.getDomAttribute("name"));
+		}
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("createLeadForm_companyName"))).sendKeys("TestLeaf");
 		driver.findElement(By.id("createLeadForm_firstName")).sendKeys("Gopi");
 		driver.findElement(By.id("createLeadForm_lastName")).sendKeys("J");

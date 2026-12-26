@@ -59,6 +59,13 @@ public class DownloadPDF {
 		driver.get(Site.page("https://letcode.in/file", "letcode/file.html"));
 		clickPastAdverts(driver, driver.findElement(By.id("pdf")));
 
+		System.out.println("DIAG after click: " + driver.getCurrentUrl() + " windows=" + driver.getWindowHandles().size());
+		try {
+			new FluentWait<>(expected).withTimeout(Duration.ofSeconds(20)).pollingEvery(Duration.ofMillis(500)).until(Files::exists);
+		} catch (org.openqa.selenium.TimeoutException e) {
+			try (var files = Files.list(folder)) { System.out.println("DIAG folder: " + files.toList()); }
+			try (var files = Files.list(Path.of(System.getProperty("user.home"), "Downloads"))) { System.out.println("DIAG home Downloads: " + files.toList()); } catch (Exception ignored) { }
+		}
 		new FluentWait<>(expected).withTimeout(Duration.ofSeconds(30)).pollingEvery(Duration.ofMillis(250))
 				.until(file -> Files.exists(file) && file.toFile().length() > 0);
 		assertThat(Files.readAllBytes(expected)).startsWith("%PDF".getBytes());
@@ -78,6 +85,7 @@ public class DownloadPDF {
 						return true;
 					});
 		} catch (TimeoutException stillCovered) {
+			System.out.println("DIAG JS click");
 			((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
 		}
 	}

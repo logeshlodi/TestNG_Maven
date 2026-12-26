@@ -37,7 +37,7 @@ runnable test that checks its result, and every topic ends with interview questi
 git clone https://github.com/logeshlodi/TestNG_Maven.git
 cd TestNG_Maven
 ./mvnw test                                            # offline TestNG basics, no browser needed
-./mvnw test -Dsuite="TestNG XML Folder/browser.xml"   # every Selenium example in Chrome
+./mvnw test -Dsuite="TestNG XML Folder/browser.xml"   # every Selenium example in Chrome, on live practice sites
 ```
 
 On Windows use `mvnw.cmd`. You need Java 21+; the wrapper downloads Maven. Reports land in
@@ -49,13 +49,16 @@ On Windows use `mvnw.cmd`. You need Java 21+; the wrapper downloads Maven. Repor
 test (src/test/java) ──► BaseTest ──► DriverFactory ──► BrowserType ──► Chrome / Firefox / Edge
        │                                   │                                 (local or Grid)
        │                                   └── Settings: BROWSER, HEADLESS, GRID_URL
-       ├──► page objects (framework/pages) ──► practice site (support/LocalSite)
+       ├──► page objects (framework/pages) ──► live practice site, or its local copy (support/Site, LocalSite)
        └──► listeners: screenshot on failure, retries
 ```
 
-Browser examples run against small practice pages served inside the test run
-(`src/test/resources/site`), so they work offline and never break because a public demo site
-changed. Details: [docs/FRAMEWORK-DESIGN.md](docs/FRAMEWORK-DESIGN.md).
+Browser examples open the public practice page they were written for (the-internet.herokuapp.com,
+LeafGround, Selenium's own test pages, jQuery UI, LetCode, TestLeaf's Leaftaps CRM). Each page also
+has a small local copy in `src/test/resources/site`, served inside the test run, with the same ids
+and texts: `PRACTICE_SITE=local` runs the same tests offline, which is what the pull-request checks
+do so a demo site that is down can't block a merge. Which page each example uses:
+[docs/LIVE-SITES.md](docs/LIVE-SITES.md). Design: [docs/FRAMEWORK-DESIGN.md](docs/FRAMEWORK-DESIGN.md).
 
 ## Folder structure
 
@@ -81,9 +84,9 @@ TestNG_Maven/                    repository root, the Maven project
         │   ├── interviewQuestions/      execution-order puzzle
         │   ├── myDriver/                wrapper example
         │   ├── TestNG_Maven/            first test, uploads, device emulation, BrowserStack
-        │   └── support/                 practice site server, BaseTest, screenshot listener
+        │   └── support/                 live or local site (Site), local server, BaseTest, screenshot listener
         └── resources/
-            ├── site/                    practice web pages
+            ├── site/                    local copies of the live practice pages, one folder per site
             └── testdata/                Excel data
 docs/                            roadmap, interview prep, design, setup, modernization report
 .github/                         CI workflows, Dependabot, templates
@@ -94,13 +97,15 @@ docs/                            roadmap, interview prep, design, setup, moderni
 | Command | Runs |
 |---------|------|
 | `./mvnw test` | `offline.xml`: TestNG basics, assertions, retries, Excel, JDBC (no browser) |
-| `./mvnw test -Dsuite="TestNG XML Folder/browser.xml"` | All browser examples |
+| `./mvnw test -Dsuite="TestNG XML Folder/browser.xml"` | All browser examples, on the live practice sites |
+| `./mvnw test -Dsuite="TestNG XML Folder/browser.xml" -DPRACTICE_SITE=local` | The same on the local copies (no internet) |
 | `./mvnw test -Dsuite="TestNG XML Folder/TestNG_Groups.xml"` | One topic suite |
 | `./mvnw test -Dtest=DropDownExamples` | One class |
 | `./mvnw test -Dtest=WaitExamples#fluentWait` | One method |
-| `./mvnw test -Dsuite="TestNG XML Folder/firefox.xml"` | Firefox profile example |
+| `./mvnw test -Dsuite="TestNG XML Folder/firefox.xml"` | Firefox examples (profile download, upload) |
+| `HEADLESS=false ./mvnw test -Dsuite="TestNG XML Folder/desktop.xml"` | Robot screenshot with an alert open (needs a screen; `xvfb-run -a` on a Linux server) |
 | `./mvnw test -Dsuite="TestNG XML Folder/grid.xml"` | Grid examples (needs `GRID_URL`) |
-| `./mvnw test -Dsuite="TestNG XML Folder/live-sites.xml"` | TestLeaf's public Leaftaps CRM (internet) |
+| `./mvnw test -Dsuite="TestNG XML Folder/live-sites.xml"` | TestLeaf's public Leaftaps CRM (live only) |
 | `./mvnw test -Dsuite="TestNG XML Folder/cloud.xml"` | Sauce Labs, BrowserStack (your accounts) |
 | `./mvnw test -Dsuite="TestNG XML Folder/learning-failures.xml"` | Tests that fail on purpose, to read failure reports |
 
@@ -113,7 +118,8 @@ Settings come from environment variables or `-D` properties with the same name (
 | `BROWSER` | `chrome` | `chrome`, `firefox` or `edge` |
 | `HEADLESS` | `true` on CI, `false` locally | Run without a visible window |
 | `GRID_URL` | not set | Run on a Selenium Grid, e.g. `http://localhost:4444` |
-| `SITE_HOST`, `SITE_PORT` | `localhost`, any free port | How browsers reach the practice site |
+| `PRACTICE_SITE` | `live` | `live`: the public practice sites; `local`: their copies in `src/test/resources/site` |
+| `SITE_HOST`, `SITE_PORT` | `localhost`, any free port | How browsers reach the local copies |
 
 Accounts, needed only by the examples that use them (they skip themselves otherwise):
 
@@ -152,6 +158,7 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 | [Framework design](docs/FRAMEWORK-DESIGN.md) | Why each piece exists, when not to use it, trade-offs |
 | [Setup and troubleshooting](docs/SETUP-AND-TROUBLESHOOTING.md) | Install, IDEs (IntelliJ, Eclipse, VS Code), Docker, CI, common errors |
 | [Modernization report](docs/MODERNIZATION-REPORT.md) | What changed in December 2026 and why, validation results, risks |
+| [Live practice sites](docs/LIVE-SITES.md) | Which public page each example opens, how CI runs them, what changed in December 2026 |
 | [More ways: laptop examples](docs/LAPTOP-EXAMPLES.md) | Earlier laptop examples kept as a second approach next to the modernized ones |
 
 ## Best practices shown here
@@ -160,7 +167,8 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 - One browser per test and per thread; always quit in `@AfterMethod(alwaysRun = true)`.
 - Explicit waits, never `Thread.sleep` or mixed implicit waits.
 - Page objects for the app, assertions in tests.
-- Tests you own: a local practice site in CI, live sites on a schedule.
+- Tests on real practice sites by default, local copies for the fast pull-request checks, and a
+  non-blocking live run on pull requests and every week.
 - Pinned dependency versions, Maven wrapper, Dependabot.
 
 ## Future enhancements
