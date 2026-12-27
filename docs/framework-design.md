@@ -4,7 +4,7 @@ How the pieces in this repo fit together, and for each one why enterprises use i
 and what it costs.
 
 ```
-TestNG_Maven/
+learn-testng/
 ├── src/main/java            reusable framework code (packages under io.github.logeshlodi.testng)
 │   ├── config/Settings      environment variable → -D property → default
 │   ├── framework/

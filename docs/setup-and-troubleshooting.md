@@ -13,8 +13,8 @@
 ## 2. Get the code and build
 
 ```bash
-git clone https://github.com/logeshlodi/TestNG_Maven.git
-cd TestNG_Maven
+git clone https://github.com/logeshlodi/learn-testng.git
+cd learn-testng
 ./mvnw test          # Windows: mvnw.cmd test
 ```
 
@@ -60,11 +60,11 @@ Java 21 (File → Project Structure). TestNG support is built in: right-click a 
 Run. Add settings under Run → Edit Configurations → Environment variables.
 
 **Eclipse:** install "TestNG for Eclipse" from the Marketplace. File → Import → Maven → Existing Maven
-Projects → select `TestNG_Maven`. Right-click a class or suite → Run As → TestNG Test. (The old
+Projects → select `learn-testng`. Right-click a class or suite → Run As → TestNG Test. (The old
 `.classpath`/`.project` files were removed; Eclipse recreates them from `pom.xml`.)
 
 **VS Code:** install "Extension Pack for Java" (includes Maven and the Test Runner, which runs TestNG).
-Open the `TestNG_Maven` folder. Run tests from the Testing view or with the terminal commands above.
+Open the `learn-testng` folder. Run tests from the Testing view or with the terminal commands above.
 
 ## 7. CI
 

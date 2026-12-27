@@ -10,7 +10,7 @@
 
 	<name>learn-testng</name>
 	<description>Learning repository for TestNG and Selenium WebDriver with Maven, from basics to enterprise patterns.</description>
-	<url>https://github.com/logeshlodi/TestNG_Maven</url>
+	<url>https://github.com/logeshlodi/learn-testng</url>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

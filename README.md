@@ -1,6 +1,6 @@
-# TestNG_Maven
+# learn-testng
 
-[![Build and test](https://github.com/logeshlodi/TestNG_Maven/actions/workflows/build.yml/badge.svg)](https://github.com/logeshlodi/TestNG_Maven/actions/workflows/build.yml)
+[![Build and test](https://github.com/logeshlodi/learn-testng/actions/workflows/build.yml/badge.svg)](https://github.com/logeshlodi/learn-testng/actions/workflows/build.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
@@ -34,8 +34,8 @@ runnable test that checks its result, and every topic ends with interview questi
 ## Quick start
 
 ```bash
-git clone https://github.com/logeshlodi/TestNG_Maven.git
-cd TestNG_Maven
+git clone https://github.com/logeshlodi/learn-testng.git
+cd learn-testng
 ./mvnw test                                            # offline TestNG basics, no browser needed
 ./mvnw test -Dsuite=suites/browser.xml                 # every Selenium example in Chrome, on live practice sites
 ```
@@ -63,7 +63,7 @@ do so a demo site that is down can't block a merge. Which page each example uses
 ## Folder structure
 
 ```
-TestNG_Maven/                    repository root, the Maven project
+learn-testng/                    repository root, the Maven project
 ├── pom.xml
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           Selenium Grid (hub, Chrome, Firefox)
