@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Naming convention (December 2026)
+
+- Every package moved under `io.github.logeshlodi.testng` with a lowercase topic name:
+  `TestNGBasics` → `basics`, `TestNG_SeleniumExamples` → `selenium`, `TestNG_Maven` → `browser`,
+  `myDriver` → `driver`, `challenge` → `challenges`, `dataBaseTesting` → `database`,
+  `gridScript` → `grid`, `interviewQuestions` → `interview`; `config`, `framework` and `support` kept
+  their names.
+- Classes end in their role, without underscores, for example `TestNG_PriorityExamples` →
+  `PriorityTest`, `AlertExamples` → `AlertTest`, `DownloadFiles2` → `GridDownloadTest`,
+  `SendEmailReport` → `SendEmailReportExample`, `Cred` → `BrowserStackConfig` (52 classes).
+- `TestNG XML Folder/` (a name with spaces) became `suites/`, with kebab-case suite names
+  (`TestNG_Priority.xml` → `suites/priority.xml`); the pom's default suite, CI and docs point there.
+- Unclear method and variable names became descriptive (`clickByid` → `clickById`, `d` → `browser`,
+  `el` → `finishElement`, `rs` → `resultSet`, `msg` → `reportMail`).
+- Docs renamed to lowercase kebab-case (`docs/LEARNING-ROADMAP.md` → `docs/learning-roadmap.md`,
+  `docs/LAPTOP-EXAMPLES.md` → `docs/laptop-files.md`); Maven `artifactId` is now `learn-testng`.
+- The same tests run in every suite; no URL, locator or assertion changed. Full old → new list:
+  `docs/migration-notes.md`. Entries below keep the names that were current at the time.
+
 ## Every example on a live practice site (December 2026)
 
 - Browser examples open the public practice page they were written for by default

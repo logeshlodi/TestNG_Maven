@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Every browser example, on the public practice site it was written for (the-internet.herokuapp.com,
+  LeafGround, selenium.dev's test pages, jQuery UI, LetCode). PRACTICE_SITE=local runs the same tests
+  on the local copies in src/test/resources/site instead (no internet needed; the PR checks do this).
+  Chrome by default; set BROWSER=firefox or BROWSER=edge, HEADLESS=true/false, or GRID_URL to run on a Grid.
+  challenges.AlertScreenshotTest needs a screen, so it has its own suite: desktop.xml.
+-->
+<suite name="Browser examples">
+  <test name="Selenium basics">
+    <classes>
+      <class name="io.github.logeshlodi.testng.browser.FirstBrowserTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.AlertTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.ButtonTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.DropdownTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.EditFieldsTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.WaitTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.FrameTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.WindowTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.WebTableTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.ShadowDomTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.JavaScriptExecutorTest"/>
+    </classes>
+  </test>
+  <test name="TestNG features with a browser">
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.DataProviderTest"/>
+      <class name="io.github.logeshlodi.testng.basics.InvocationCountTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ThreadPoolSizeTimeoutTest">
+        <methods>
+          <include name="dropDown"/>
+          <include name="dropDownOnFourThreads"/>
+          <include name="poolSizeLimitsTheThreads"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Challenges">
+    <classes>
+      <class name="io.github.logeshlodi.testng.challenges.DatePickerTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.ChromeDownloadTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.DisableChromeNotificationsTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.MultipleFileUploadTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.ZoomPageTest"/>
+      <class name="io.github.logeshlodi.testng.browser.DeviceEmulationTest"/>
+      <class name="io.github.logeshlodi.testng.browser.FileUploadTest">
+        <methods><include name="uploadWithHeadlessChrome"/></methods>
+      </class>
+    </classes>
+  </test>
+  <test name="Framework: page objects and wrapper">
+    <classes>
+      <class name="io.github.logeshlodi.testng.selenium.PageObjectTest"/>
+      <class name="io.github.logeshlodi.testng.driver.WrapperTest"/>
+    </classes>
+  </test>
+  <suite-files>
+    <suite-file path="parameters.xml"/>
+  </suite-files>
+</suite>

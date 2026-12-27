@@ -5,12 +5,12 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>io.github.logeshlodi</groupId>
-	<artifactId>testng-maven-learning</artifactId>
+	<artifactId>learn-testng</artifactId>
 	<version>1.0.0-SNAPSHOT</version>
 
-	<name>TestNG_Maven</name>
+	<name>learn-testng</name>
 	<description>Learning repository for TestNG and Selenium WebDriver with Maven, from basics to enterprise patterns.</description>
-	<url>https://github.com/logeshlodi/TestNG_Maven</url>
+	<url>https://github.com/logeshlodi/learn-testng</url>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -34,7 +34,7 @@
 		<maven-enforcer.version>3.8.0</maven-enforcer.version>
 
 		<!-- Which TestNG suite "mvn test" runs. Override with -Dsuite=path/to/suite.xml -->
-		<suite>TestNG XML Folder/offline.xml</suite>
+		<suite>suites/offline.xml</suite>
 	</properties>
 
 	<dependencies>
@@ -57,7 +57,7 @@
 		</dependency>
 
 
-		<!-- Jakarta Mail (the successor of javax.mail) for challenge.SendEmailReport -->
+		<!-- Jakarta Mail (the successor of javax.mail) for challenges.SendEmailReportExample -->
 		<dependency>
 			<groupId>org.eclipse.angus</groupId>
 			<artifactId>angus-mail</artifactId>
@@ -65,7 +65,7 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- JDBC driver for dataBaseTesting -->
+		<!-- JDBC driver for the database lessons -->
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
@@ -96,8 +96,8 @@
 			<version>${h2.version}</version>
 			<scope>test</scope>
 		</dependency>
-		<!-- Apache HttpClient 5 for challenge.ActiveNodeDeterminer, the second way to ask the Grid
-		     which node ran a session (challenge.SampleTest uses the JDK HttpClient) -->
+		<!-- Apache HttpClient 5 for challenges.ActiveNodeDeterminer, the second way to ask the Grid
+		     which node ran a session (challenges.GridNodeLookupTest uses the JDK HttpClient) -->
 		<dependency>
 			<groupId>org.apache.httpcomponents.client5</groupId>
 			<artifactId>httpclient5</artifactId>

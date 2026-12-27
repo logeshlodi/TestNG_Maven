@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Firefox-specific examples (Firefox profile downloads, the Firefox upload). -->
+<suite name="Firefox examples">
+  <test name="Firefox profile">
+    <classes>
+      <class name="io.github.logeshlodi.testng.challenges.FirefoxPdfDownloadTest"/>
+      <class name="io.github.logeshlodi.testng.browser.FileUploadTest">
+        <methods><include name="uploadWithFirefox"/></methods>
+      </class>
+    </classes>
+  </test>
+</suite>

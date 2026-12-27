@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Default suite for "mvn test" and CI: TestNG examples that need no browser and no network. -->
+<suite name="Offline TestNG basics">
+  <listeners>
+    <listener class-name="io.github.logeshlodi.testng.basics.LoggingTestListener"/>
+  </listeners>
+  <test name="Annotations, priority and dependencies">
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.AnnotationOrderTest"/>
+      <class name="io.github.logeshlodi.testng.basics.PriorityTest"/>
+      <class name="io.github.logeshlodi.testng.basics.WithoutPriorityTest"/>
+      <class name="io.github.logeshlodi.testng.basics.DependsOnMethodsTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ExpectedExceptionsTest"/>
+      <class name="io.github.logeshlodi.testng.interview.ExecutionOrderQuizTest"/>
+    </classes>
+  </test>
+  <test name="Groups">
+    <groups>
+      <run>
+        <exclude name="Regression"/>
+        <include name="Sanity"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.GroupsTest"/>
+    </classes>
+  </test>
+  <test name="Assertions, data and timeouts">
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.AssertionTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ExcelDataProviderTest"/>
+      <class name="io.github.logeshlodi.testng.database.InMemoryDatabaseTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.SendEmailReportTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ThreadPoolSizeTimeoutTest">
+        <methods><include name="finishesWithinTwoSeconds"/></methods>
+      </class>
+    </classes>
+  </test>
+  <suite-files>
+    <!-- Retries need a suite-level listener, so they have their own suite file. -->
+    <suite-file path="rerun-failed-tests.xml"/>
+  </suite-files>
+</suite>

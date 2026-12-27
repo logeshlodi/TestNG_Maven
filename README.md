@@ -1,6 +1,6 @@
-# TestNG_Maven
+# learn-testng
 
-[![Build and test](https://github.com/logeshlodi/TestNG_Maven/actions/workflows/build.yml/badge.svg)](https://github.com/logeshlodi/TestNG_Maven/actions/workflows/build.yml)
+[![Build and test](https://github.com/logeshlodi/learn-testng/actions/workflows/build.yml/badge.svg)](https://github.com/logeshlodi/learn-testng/actions/workflows/build.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
@@ -34,10 +34,10 @@ runnable test that checks its result, and every topic ends with interview questi
 ## Quick start
 
 ```bash
-git clone https://github.com/logeshlodi/TestNG_Maven.git
-cd TestNG_Maven
+git clone https://github.com/logeshlodi/learn-testng.git
+cd learn-testng
 ./mvnw test                                            # offline TestNG basics, no browser needed
-./mvnw test -Dsuite="TestNG XML Folder/browser.xml"   # every Selenium example in Chrome, on live practice sites
+./mvnw test -Dsuite=suites/browser.xml                 # every Selenium example in Chrome, on live practice sites
 ```
 
 On Windows use `mvnw.cmd`. You need Java 21+; the wrapper downloads Maven. Reports land in
@@ -58,33 +58,33 @@ LeafGround, Selenium's own test pages, jQuery UI, LetCode, TestLeaf's Leaftaps, 
 has a small local copy in `src/test/resources/site`, served inside the test run, with the same ids
 and texts: `PRACTICE_SITE=local` runs the same tests offline, which is what the pull-request checks
 do so a demo site that is down can't block a merge. Which page each example uses:
-[docs/LIVE-SITES.md](docs/LIVE-SITES.md). Design: [docs/FRAMEWORK-DESIGN.md](docs/FRAMEWORK-DESIGN.md).
+[docs/live-sites.md](docs/live-sites.md). Design: [docs/framework-design.md](docs/framework-design.md).
 
 ## Folder structure
 
 ```
-TestNG_Maven/                    repository root, the Maven project
+learn-testng/                    repository root, the Maven project
 ├── pom.xml
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           Selenium Grid (hub, Chrome, Firefox)
-├── TestNG XML Folder/           suites (offline, browser, grid, cloud, one per topic)
+├── suites/                      TestNG suites (offline, browser, grid, cloud, one per topic)
 ├── files/                       sample files for upload examples
 └── src/
-    ├── main/java/
+    ├── main/java/io/github/logeshlodi/testng/
     │   ├── config/              Settings: environment variables and -D properties
     │   ├── framework/           DriverFactory, BrowserType, pages/
-    │   └── myDriver/            keyword-style wrapper
+    │   └── driver/              keyword-style wrapper
     └── test/
-        ├── java/
-        │   ├── TestNGBasics/            annotations, priority, groups, asserts, data, retries, parallel
-        │   ├── TestNG_SeleniumExamples/ locators, dropdowns, alerts, waits, frames, windows, tables…
-        │   ├── challenge/               downloads, uploads, calendars, notifications, Grid
-        │   ├── dataBaseTesting/         JDBC with H2 and MySQL
-        │   ├── gridScript/              Selenium Grid and Sauce Labs
-        │   ├── interviewQuestions/      execution-order puzzle
-        │   ├── myDriver/                wrapper example
-        │   ├── TestNG_Maven/            first test, uploads, device emulation, BrowserStack
-        │   └── support/                 live or local site (Site), local server, BaseTest, screenshot listener
+        ├── java/io/github/logeshlodi/testng/
+        │   ├── basics/          annotations, priority, groups, asserts, data, retries, parallel
+        │   ├── selenium/        locators, dropdowns, alerts, waits, frames, windows, tables…
+        │   ├── challenges/      downloads, uploads, calendars, notifications, Grid
+        │   ├── database/        JDBC with H2 and MySQL
+        │   ├── grid/            Selenium Grid and Sauce Labs
+        │   ├── interview/       execution-order puzzle
+        │   ├── driver/          wrapper example
+        │   ├── browser/         first test, uploads, device emulation, BrowserStack
+        │   └── support/         live or local site (Site), local server, BaseTest, screenshot listener
         └── resources/
             ├── site/                    local copies of the live practice pages, one folder per site
             └── testdata/                Excel data
@@ -92,22 +92,28 @@ docs/                            roadmap, interview prep, design, setup, moderni
 .github/                         CI workflows, Dependabot, templates
 ```
 
+Every package sits under `io.github.logeshlodi.testng`; the docs shorten names to the part after
+it, for example `selenium.WaitTest`. Class names end in their role: `...Test` for a test class,
+`...Page` for a page object, `...Example` for a `main()` program, `...Listener`, `...Config`,
+`...Utils`. Suites are named for what they run (`suites/priority.xml`). Old names and their new
+ones: [docs/migration-notes.md](docs/migration-notes.md).
+
 ## Running tests
 
 | Command | Runs |
 |---------|------|
 | `./mvnw test` | `offline.xml`: TestNG basics, assertions, retries, Excel, JDBC (no browser) |
-| `./mvnw test -Dsuite="TestNG XML Folder/browser.xml"` | All browser examples, on the live practice sites |
-| `./mvnw test -Dsuite="TestNG XML Folder/browser.xml" -DPRACTICE_SITE=local` | The same on the local copies (no internet) |
-| `./mvnw test -Dsuite="TestNG XML Folder/TestNG_Groups.xml"` | One topic suite |
-| `./mvnw test -Dtest=DropDownExamples` | One class |
-| `./mvnw test -Dtest=WaitExamples#fluentWait` | One method |
-| `./mvnw test -Dsuite="TestNG XML Folder/firefox.xml"` | Firefox examples (profile download, upload) |
-| `HEADLESS=false ./mvnw test -Dsuite="TestNG XML Folder/desktop.xml"` | Robot screenshot with an alert open (needs a screen; `xvfb-run -a` on a Linux server) |
-| `./mvnw test -Dsuite="TestNG XML Folder/grid.xml"` | Grid examples (needs `GRID_URL`) |
-| `./mvnw test -Dsuite="TestNG XML Folder/live-sites.xml"` | Create records in OrangeHRM's public demo (live only) |
-| `./mvnw test -Dsuite="TestNG XML Folder/cloud.xml"` | Sauce Labs, BrowserStack (your accounts) |
-| `./mvnw test -Dsuite="TestNG XML Folder/learning-failures.xml"` | Tests that fail on purpose, to read failure reports |
+| `./mvnw test -Dsuite=suites/browser.xml` | All browser examples, on the live practice sites |
+| `./mvnw test -Dsuite=suites/browser.xml -DPRACTICE_SITE=local` | The same on the local copies (no internet) |
+| `./mvnw test -Dsuite=suites/groups.xml` | One topic suite |
+| `./mvnw test -Dtest=DropdownTest` | One class |
+| `./mvnw test -Dtest=WaitTest#fluentWait` | One method |
+| `./mvnw test -Dsuite=suites/firefox.xml` | Firefox examples (profile download, upload) |
+| `HEADLESS=false ./mvnw test -Dsuite=suites/desktop.xml` | Robot screenshot with an alert open (needs a screen; `xvfb-run -a` on a Linux server) |
+| `./mvnw test -Dsuite=suites/grid.xml` | Grid examples (needs `GRID_URL`) |
+| `./mvnw test -Dsuite=suites/live-sites.xml` | Create records in OrangeHRM's public demo (live only) |
+| `./mvnw test -Dsuite=suites/cloud.xml` | Sauce Labs, BrowserStack (your accounts) |
+| `./mvnw test -Dsuite=suites/learning-failures.xml` | Tests that fail on purpose, to read failure reports |
 
 ## Configuration
 
@@ -125,10 +131,10 @@ Accounts, needed only by the examples that use them (they skip themselves otherw
 
 | Example | Settings |
 |---------|----------|
-| `gridScript.JqueryUi` (Sauce Labs) | `SAUCE_USERNAME`, `SAUCE_ACCESS_KEY` |
-| `TestNG_Maven.UploadFiles` (BrowserStack) | `BROWSERSTACK_USERNAME`, `BROWSERSTACK_ACCESS_KEY` |
-| `challenge.SendEmailReport` | `SMTP_USER`, `SMTP_PASSWORD`, `REPORT_MAIL_TO`, optional `SMTP_HOST`, `SMTP_PORT`, `REPORT_PATH` |
-| `dataBaseTesting.DataBaseConnection` | `DB_URL`, `DB_USER`, `DB_PASSWORD` |
+| `grid.SauceLabsFrameTest` (Sauce Labs) | `SAUCE_USERNAME`, `SAUCE_ACCESS_KEY` |
+| `browser.FileUploadTest` (BrowserStack) | `BROWSERSTACK_USERNAME`, `BROWSERSTACK_ACCESS_KEY` |
+| `challenges.SendEmailReportExample` | `SMTP_USER`, `SMTP_PASSWORD`, `REPORT_MAIL_TO`, optional `SMTP_HOST`, `SMTP_PORT`, `REPORT_PATH` |
+| `database.DatabaseUtils` | `DB_URL`, `DB_USER`, `DB_PASSWORD` |
 
 No password or key lives in this repo. In CI, store them as repository secrets.
 
@@ -136,7 +142,7 @@ No password or key lives in this repo. In CI, store them as repository secrets.
 
 ```bash
 docker compose up -d                                   # UI at http://localhost:4444/ui
-GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"
+GRID_URL=http://localhost:4444 ./mvnw test -Dsuite=suites/grid.xml
 docker compose down
 ```
 
@@ -153,13 +159,14 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 
 | Guide | What's in it |
 |-------|--------------|
-| [Learning roadmap](docs/LEARNING-ROADMAP.md) | 37 steps from installation to CI, with the file and command for each |
-| [Interview preparation](docs/INTERVIEW-PREP.md) | Beginner to advanced questions with answers for 15 topics, scenarios |
-| [Framework design](docs/FRAMEWORK-DESIGN.md) | Why each piece exists, when not to use it, trade-offs |
-| [Setup and troubleshooting](docs/SETUP-AND-TROUBLESHOOTING.md) | Install, IDEs (IntelliJ, Eclipse, VS Code), Docker, CI, common errors |
-| [Modernization report](docs/MODERNIZATION-REPORT.md) | What changed in December 2026 and why, validation results, risks |
-| [Live practice sites](docs/LIVE-SITES.md) | Which public page each example opens, how CI runs them, what changed in December 2026 |
-| [More ways: laptop examples](docs/LAPTOP-EXAMPLES.md) | Earlier laptop examples kept as a second approach next to the modernized ones |
+| [Learning roadmap](docs/learning-roadmap.md) | 37 steps from installation to CI, with the file and command for each |
+| [Interview preparation](docs/interview-prep.md) | Beginner to advanced questions with answers for 15 topics, scenarios |
+| [Framework design](docs/framework-design.md) | Why each piece exists, when not to use it, trade-offs |
+| [Setup and troubleshooting](docs/setup-and-troubleshooting.md) | Install, IDEs (IntelliJ, Eclipse, VS Code), Docker, CI, common errors |
+| [Modernization report](docs/modernization-report.md) | What changed in December 2026 and why, validation results, risks |
+| [Live practice sites](docs/live-sites.md) | Which public page each example opens, how CI runs them, what changed in December 2026 |
+| [More ways: laptop examples](docs/laptop-files.md) | Earlier laptop examples kept as a second approach next to the modernized ones |
+| [Migration notes](docs/migration-notes.md) | Old and new names of every package, class, suite and doc after the December 2026 naming pass |
 
 ## Best practices shown here
 
@@ -175,7 +182,7 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 
 Per-environment properties files, Allure reports, Checkstyle and SpotBugs in CI, Testcontainers MySQL,
 relative locators and WebDriver BiDi lessons, accessibility checks. See the
-[modernization report](docs/MODERNIZATION-REPORT.md#future-improvements).
+[modernization report](docs/modernization-report.md#future-improvements).
 
 ## Contributing and security
 

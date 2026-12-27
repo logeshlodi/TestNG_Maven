@@ -69,17 +69,17 @@ jobs:
           java-version: '21'
           cache: maven
       - name: Run the browser suite
-        run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/browser.xml"
+        run: ./mvnw -B -ntp test -Dsuite=suites/browser.xml
       - name: Run the Firefox examples
         if: matrix.browser == 'firefox'
-        run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/firefox.xml"
+        run: ./mvnw -B -ntp test -Dsuite=suites/firefox.xml
       - name: Run the desktop example on a virtual screen
         if: matrix.browser == 'chrome'
         env:
           HEADLESS: "false"
         run: |
           command -v xvfb-run >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q xvfb; }
-          xvfb-run -a --server-args="-screen 0 1366x768x24" ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/desktop.xml"
+          xvfb-run -a --server-args="-screen 0 1366x768x24" ./mvnw -B -ntp test -Dsuite=suites/desktop.xml
       - name: Upload reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7
@@ -114,8 +114,8 @@ jobs:
           exit 1
       - name: Run the Grid suite and the browser suite on the Grid
         run: |
-          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/grid.xml"
-          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/browser.xml"
+          ./mvnw -B -ntp test -Dsuite=suites/grid.xml
+          ./mvnw -B -ntp test -Dsuite=suites/browser.xml
       - name: Stop the Grid
         if: always()
         run: docker compose down
