@@ -11,6 +11,8 @@ import java.time.Duration;
 
 import javax.imageio.ImageIO;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -28,8 +30,11 @@ import support.BaseTest;
  * level instead. That needs a real, visible browser on this machine, so the test skips itself in
  * headless runs, on a Grid and on CI servers without a display.
  *
- * <p>Modernized: the IRCTC agent-login page it used has changed; the practice site's alert page
- * shows the same behaviour.
+ * <p>Modernized: the IRCTC agent-login page it used has changed.
+ *
+ * <p>Dec 2026: opens the alert on the-internet.herokuapp.com/javascript_alerts instead of a page
+ * that only existed in the local practice site, and CI now really runs it: {@code desktop.xml} on
+ * a virtual screen (Xvfb) with a visible browser. Before, it was skipped in every CI run.
  */
 public class AlertSnap extends BaseTest {
 
@@ -38,9 +43,9 @@ public class AlertSnap extends BaseTest {
 		if (DriverFactory.headless() || DriverFactory.remote() || GraphicsEnvironment.isHeadless()) {
 			throw new SkipException("Needs a visible local browser and a screen (run with HEADLESS=false)");
 		}
-		driver.get(page("alert.html"));
-		driver.findElement(By.xpath("//*[text()='Alert Box']")).click();
-		new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.alertIsPresent());
+		driver.get(page("https://the-internet.herokuapp.com/javascript_alerts", "theinternet/javascript_alerts.html"));
+		driver.findElement(By.xpath("//button[text()='Click for JS Alert']")).click();
+		new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.alertIsPresent());
 
 		BufferedImage image = new Robot().createScreenCapture(new Rectangle(Toolkit.getDefaultToolkit().getScreenSize()));
 		File target = new File("target/screenshots/Alert.png");
@@ -48,5 +53,7 @@ public class AlertSnap extends BaseTest {
 		ImageIO.write(image, "png", target);
 		driver.switchTo().alert().accept();
 		System.out.println("Saved " + target);
+		assertThat(target.toPath()).isNotEmptyFile();
+		assertThat(image.getWidth()).isPositive();
 	}
 }

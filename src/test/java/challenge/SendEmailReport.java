@@ -39,6 +39,10 @@ import jakarta.mail.internet.MimeMultipart;
  * then run main() from the IDE after "mvn test" has written the report
  * </pre>
  *
+ * <p>Dec 2026: building the message is split from sending it, so {@code SendEmailReportTest} can
+ * check the subject, recipient and attachment in the offline suite without any mail server. The
+ * real send still only runs when you call {@code main()} yourself with your own settings.
+ *
  * <p>Enterprise note: CI servers (GitHub Actions, Jenkins, Azure DevOps) usually publish reports as
  * build artifacts or post to chat instead of e-mailing them, which avoids storing SMTP secrets at all.
  */
@@ -62,8 +66,17 @@ public class SendEmailReport {
 		};
 		Session session = Session.getInstance(properties, auth);
 
+		Transport.send(buildMessage(session, userName, toAddress, subject, message, attachFiles));
+	}
+
+	/**
+	 * Builds the e-mail without sending it: the body as HTML and each file as an attachment.
+	 * {@code SendEmailReportTest} checks this part offline, so no mail server or mailbox is needed.
+	 */
+	public static Message buildMessage(Session session, String from, String toAddress, String subject,
+			String message, String... attachFiles) throws MessagingException, IOException {
 		Message msg = new MimeMessage(session);
-		msg.setFrom(new InternetAddress(userName));
+		msg.setFrom(new InternetAddress(from));
 		msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toAddress));
 		msg.setSubject(subject);
 		msg.setSentDate(new Date());
@@ -81,7 +94,7 @@ public class SendEmailReport {
 		}
 
 		msg.setContent(multipart);
-		Transport.send(msg);
+		return msg;
 	}
 
 	public static void main(String[] args) throws Exception {

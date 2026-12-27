@@ -12,7 +12,7 @@ import org.testng.annotations.Test;
 
 import framework.BrowserType;
 import framework.DriverFactory;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Testing a mobile layout with Chrome's device emulation: a phone-sized screen, touch and a mobile
@@ -22,6 +22,8 @@ import support.LocalSite;
  * down, and crashed with a NullPointerException when its environment variables were missing.
  * Device emulation is free and runs anywhere Chrome runs. For real devices, use a device cloud
  * (BrowserStack, Sauce Labs) or Appium.
+ *
+ * <p>Dec 2026: opens the-internet.herokuapp.com instead of the local practice site.
  */
 public class SetDeviceMode {
 
@@ -36,7 +38,7 @@ public class SetDeviceMode {
 				"userAgent", "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile"));
 
 		var driver = DriverFactory.start(options);
-		driver.get(LocalSite.page("index.html"));
+		driver.get(Site.page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
 
 		long width = (Long) ((JavascriptExecutor) driver).executeScript("return window.innerWidth;");
 		String agent = (String) ((JavascriptExecutor) driver).executeScript("return navigator.userAgent;");

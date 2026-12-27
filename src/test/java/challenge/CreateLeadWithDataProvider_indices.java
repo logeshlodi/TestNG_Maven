@@ -2,47 +2,86 @@ package challenge;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Duration;
+import java.util.concurrent.ThreadLocalRandom;
+
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import support.BaseTest;
 
 /**
- * Creating leads in TestLeaf's public Leaftaps CRM with a data provider; {@code indices = {0, 3}}
- * runs only the first and last rows.
+ * Creating records in a business application with a data provider; {@code indices = {0, 3}} runs
+ * only the first and last rows.
  *
- * <p>Live site: runs in {@code live-sites.xml}, not in the offline CI suites. "DemoSalesManager"
- * with "crmsfa" is the public practice login TestLeaf publishes for this site.
+ * <p>Live site only: runs in {@code live-sites.xml}, not in the fast CI suites (a whole application
+ * has no local copy). "Admin" with "admin123" is the demo login OrangeHRM prints on its demo's
+ * login page for everyone; the demo is reset regularly.
+ *
+ * <p>Dec 2026: this created leads in TestLeaf's Leaftaps CRM (opentaps). The live run failed there:
+ * the CRM's "Create Lead" link sends you back to "My Home", and its pages often took more than a
+ * minute to load in CI. The same lesson (sign in, open a menu, fill a create form, save, check the
+ * saved record) now runs on OrangeHRM's public demo, adding an employee: company, first and last
+ * name became first, middle and last name. The class keeps its name so the roadmap still finds it.
+ *
+ * <p>Many people use the demo at once, so the "next free" Employee Id the form suggests can be
+ * taken by someone else before you save ("Employee Id already exists"). The test types its own
+ * unique id instead ({@link #uniqueEmployeeId()}), the usual fix for shared test environments.
  */
 public class CreateLeadWithDataProvider_indices extends BaseTest {
 
+	static final String ORANGEHRM_LOGIN = "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login";
+
 	@Test(dataProvider = "fetchData", groups = "live")
-	public void createLead(String cName, String fName, String lName) {
-		driver.get("http://leaftaps.com/opentaps");
-		driver.findElement(By.id("username")).sendKeys("DemoSalesManager");
-		driver.findElement(By.id("password")).sendKeys("crmsfa");
-		driver.findElement(By.className("decorativeSubmit")).click();
+	public void createLead(String fName, String mName, String lName) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+		driver.get(ORANGEHRM_LOGIN);
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("username"))).sendKeys("Admin");
+		driver.findElement(By.name("password")).sendKeys("admin123");
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
 
-		driver.findElement(By.linkText("CRM/SFA")).click();
-		driver.findElement(By.linkText("Leads")).click();
-		driver.findElement(By.linkText("Create Lead")).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[text()='PIM']"))).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[text()='Add Employee']"))).click();
 
-		driver.findElement(By.id("createLeadForm_companyName")).sendKeys(cName);
-		driver.findElement(By.id("createLeadForm_firstName")).sendKeys(fName);
-		driver.findElement(By.id("createLeadForm_lastName")).sendKeys(lName);
-		driver.findElement(By.name("submitButton")).click();
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.name("firstName"))).sendKeys(fName);
+		driver.findElement(By.name("middleName")).sendKeys(mName);
+		driver.findElement(By.name("lastName")).sendKeys(lName);
+		String employeeId = uniqueEmployeeId();
+		typeOver(driver.findElement(EMPLOYEE_ID), employeeId);
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
 
-		assertThat(driver.findElement(By.id("viewLead_firstName_sp")).getText()).isEqualTo(fName);
+		// Saving opens the new employee's "Personal Details", which loads the name a moment later.
+		wait.until(ExpectedConditions.urlContains("/pim/viewPersonalDetails/empNumber/"));
+		wait.until(ExpectedConditions.attributeToBe(By.name("firstName"), "value", fName));
+		assertThat(driver.findElement(By.name("lastName")).getDomProperty("value")).isEqualTo(lName);
+		assertThat(driver.findElement(EMPLOYEE_ID).getDomProperty("value")).isEqualTo(employeeId);
+	}
+
+	/** The input after the "Employee Id" label, on the add form and on the saved record. */
+	public static final By EMPLOYEE_ID = By.xpath("//label[text()='Employee Id']/../following-sibling::div//input");
+
+	/** "TNG" and 7 random digits: 10 characters, OrangeHRM's limit, and very unlikely to be taken. */
+	public static String uniqueEmployeeId() {
+		return "TNG" + ThreadLocalRandom.current().nextInt(1_000_000, 10_000_000);
+	}
+
+	/** Replaces a field's text. Select all and type, because the page's framework may not notice clear(). */
+	public static void typeOver(WebElement field, String text) {
+		field.sendKeys(Keys.chord(Keys.CONTROL, "a"), text);
 	}
 
 	@DataProvider(name = "fetchData", indices = { 0, 3 })
 	public Object[][] getData() {
 		return new Object[][] {
-				{ "TestLeaf", "Gopinath", "Jayakumar" },
-				{ "TestLeaf", "Sarath", "M" },
-				{ "TestLeaf", "Koushik", "M" },
-				{ "TestLeaf", "Gayathri", "M" },
+				{ "Gopinath", "TestLeaf", "Jayakumar" },
+				{ "Sarath", "TestLeaf", "M" },
+				{ "Koushik", "TestLeaf", "M" },
+				{ "Gayathri", "TestLeaf", "M" },
 		};
 	}
 }

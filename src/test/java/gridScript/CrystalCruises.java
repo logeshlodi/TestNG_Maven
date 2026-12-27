@@ -14,17 +14,18 @@ import org.testng.annotations.Test;
 
 import config.Settings;
 import framework.BrowserType;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Running a test on Selenium Grid with {@link RemoteWebDriver}: same WebDriver API, the browser runs
  * on a Grid node. Counts the links on a page.
  *
- * <p>Modernized: the Crystal Cruises "legacy" calendar page no longer exists, so this counts the
- * links on the practice site's home page; the Grid address comes from {@code GRID_URL};
- * DesiredCapabilities merged into options became plain ChromeOptions.
+ * <p>Modernized: the Crystal Cruises "legacy" calendar page no longer exists; the Grid address
+ * comes from {@code GRID_URL}; DesiredCapabilities merged into options became plain ChromeOptions.
  *
- * <p>The Grid must be able to reach this machine: run it with host networking (see
+ * <p>Dec 2026: counts the example links on the home page of the-internet.herokuapp.com, a public
+ * practice site, instead of the local practice site's home page. With {@code PRACTICE_SITE=local}
+ * the Grid must be able to reach this machine: run it with host networking (see
  * {@code docker-compose.yml}) or set {@code SITE_HOST} to an address the Grid can reach.
  */
 public class CrystalCruises {
@@ -38,8 +39,8 @@ public class CrystalCruises {
 		ChromeOptions options = BrowserType.chromeOptions(true);
 		RemoteWebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
 		try {
-			driver.get(LocalSite.url());
-			List<WebElement> links = driver.findElements(By.cssSelector("#pages a"));
+			driver.get(Site.page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
+			List<WebElement> links = driver.findElements(By.cssSelector("#content ul li a"));
 			System.out.println("Links: " + links.size() + " on " + driver.getCurrentUrl()
 					+ " (session " + driver.getSessionId() + ")");
 			assertThat(links).hasSizeGreaterThanOrEqualTo(10);

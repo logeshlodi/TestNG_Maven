@@ -15,34 +15,39 @@ import support.BaseTest;
 /**
  * Windows and tabs: every window has a handle. Remember the original handle, switch to the new one,
  * and switch back. Selenium 4 can also open a tab itself with {@code newWindow(WindowType.TAB)}.
+ *
+ * <p>Dec 2026: runs on the-internet.herokuapp.com/windows, whose "Click Here" link opens a tab
+ * titled "New Window", instead of a page that only existed in the local practice site.
  */
 public class WindowExamples extends BaseTest {
 
 	@Test
 	public void switchToTabOpenedByLink() {
-		driver.get(page("windows.html"));
+		driver.get(page("https://the-internet.herokuapp.com/windows", "theinternet/windows.html"));
 		String original = driver.getWindowHandle();
 
-		driver.findElement(By.id("new-tab")).click();
-		new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.numberOfWindowsToBe(2));
+		driver.findElement(By.linkText("Click Here")).click();
+		new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.numberOfWindowsToBe(2));
 
 		for (String handle : driver.getWindowHandles()) {
 			if (!handle.equals(original)) {
 				driver.switchTo().window(handle);
 			}
 		}
-		assertThat(driver.getTitle()).isEqualTo("Web table");
+		new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.titleIs("New Window"));
+		assertThat(driver.findElement(By.tagName("h3")).getText()).isEqualTo("New Window");
 
 		driver.close();                      // closes the tab, not the browser
 		driver.switchTo().window(original);  // the driver must be pointed at a window again
-		assertThat(driver.getTitle()).isEqualTo("Windows");
+		assertThat(driver.getTitle()).isEqualTo("The Internet");
 	}
 
 	@Test
 	public void openNewTabWithSelenium4() {
-		driver.get(page("index.html"));
-		driver.switchTo().newWindow(WindowType.TAB).get(page("table.html"));
+		driver.get(page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
+		driver.switchTo().newWindow(WindowType.TAB)
+				.get(page("https://the-internet.herokuapp.com/tables", "theinternet/tables.html"));
 		assertThat(driver.getWindowHandles()).hasSize(2);
-		assertThat(driver.getTitle()).isEqualTo("Web table");
+		assertThat(driver.findElement(By.tagName("h3")).getText()).startsWith("Data Tables");
 	}
 }

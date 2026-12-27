@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
-  Every browser example against the local practice site (no internet needed).
+  Every browser example, on the public practice site it was written for (the-internet.herokuapp.com,
+  LeafGround, selenium.dev's test pages, jQuery UI, LetCode). PRACTICE_SITE=local runs the same tests
+  on the local copies in src/test/resources/site instead (no internet needed; the PR checks do this).
   Chrome by default; set BROWSER=firefox or BROWSER=edge, HEADLESS=true/false, or GRID_URL to run on a Grid.
+  challenge.AlertSnap needs a screen, so it has its own suite: desktop.xml.
 -->
 <suite name="Browser examples">
   <test name="Selenium basics">
@@ -35,7 +38,6 @@
   </test>
   <test name="Challenges">
     <classes>
-      <class name="challenge.AlertSnap"/>
       <class name="challenge.DatePicker_KendoCalendar"/>
       <class name="challenge.DownloadFiles"/>
       <class name="challenge.DisableChromeNotification"/>

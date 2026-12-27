@@ -8,7 +8,7 @@ import org.testng.annotations.Test;
 
 import framework.DriverFactory;
 import framework.pages.LoginPage;
-import support.LocalSite;
+import support.Site;
 
 /**
  * {@code @DataProvider}: one test method, many rows of data.
@@ -21,6 +21,10 @@ import support.LocalSite;
  *   <li>Return {@code Object[][]}; TestNG also accepts {@code Iterator<Object[]>} for large or lazily
  *       read data (see {@code ExcelDataProviderExamples} for data from a spreadsheet).</li>
  * </ul>
+ *
+ * <p>Dec 2026: signs in on the-internet.herokuapp.com/login (see {@link LoginPage}) with its
+ * published demo login, {@code tomsmith} / {@code SuperSecretPassword!}, instead of a page that
+ * only existed in the local practice site.
  */
 public class TestNG_dataProviderExamples {
 
@@ -28,19 +32,19 @@ public class TestNG_dataProviderExamples {
 	// @DataProvider() also works: without a name, refer to it by the method name "getdata".
 	public Object[][] getdata() {
 		return new Object[][] {
-				{ "user1@example.com", "secret-demo", true },
-				{ "user2@example.com", "wrong-password", false },
-				{ "user3@example.com", "wrong-password", false },
+				{ "tomsmith", "SuperSecretPassword!", true },
+				{ "tomsmith", "wrong-password", false },
+				{ "learner", "wrong-password", false },
 		};
 	}
 
 	@Test(dataProvider = "login", dataProviderClass = TestNG_dataProviderExamples.class)
-	public void login(String emailID, String pass, boolean shouldSignIn) {
+	public void login(String username, String pass, boolean shouldSignIn) {
 		LoginPage login = new LoginPage(DriverFactory.start());
 
-		login.open(LocalSite.page("login.html")).signInAs(emailID, pass);
+		login.open(Site.page("https://the-internet.herokuapp.com/login", "theinternet/login.html")).signInAs(username, pass);
 
-		assertThat(login.isSignedIn()).as("signed in as %s", emailID).isEqualTo(shouldSignIn);
+		assertThat(login.isSignedIn()).as("signed in as %s", username).isEqualTo(shouldSignIn);
 	}
 
 	@AfterMethod(alwaysRun = true)

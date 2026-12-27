@@ -16,6 +16,9 @@ concurrency:
 env:
   # Stops Selenium Manager from sending anonymous usage statistics.
   SE_AVOID_STATS: "true"
+  # The browser examples open local copies of their practice pages here, so a public demo site that
+  # is down or changed can't block a pull request. live-sites.yml runs them on the live sites.
+  PRACTICE_SITE: local
 
 jobs:
   offline-suite:
@@ -67,9 +70,16 @@ jobs:
           cache: maven
       - name: Run the browser suite
         run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/browser.xml"
-      - name: Run the Firefox profile example
+      - name: Run the Firefox examples
         if: matrix.browser == 'firefox'
         run: ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/firefox.xml"
+      - name: Run the desktop example on a virtual screen
+        if: matrix.browser == 'chrome'
+        env:
+          HEADLESS: "false"
+        run: |
+          command -v xvfb-run >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q xvfb; }
+          xvfb-run -a --server-args="-screen 0 1366x768x24" ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/desktop.xml"
       - name: Upload reports and screenshots
         if: always()
         uses: actions/upload-artifact@v7

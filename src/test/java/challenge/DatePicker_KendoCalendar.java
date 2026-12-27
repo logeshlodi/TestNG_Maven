@@ -17,26 +17,31 @@ import support.BaseTest;
  * Picking a day in a table-based date picker, the way Kendo UI, jQuery UI and many other widget
  * libraries draw their calendars: open it, walk the cells, click the one whose text matches.
  *
- * <p>Modernized: the Telerik Kendo demo page changed its markup and is slow to load, so the practice
- * site's calendar (same idea, same {@code k-content} class) is used; {@code Thread.sleep} was
- * replaced by an explicit wait; the old loop searched every {@code //tr} on the page because the
- * XPath started with {@code //} instead of {@code .//}.
+ * <p>Modernized: {@code Thread.sleep} was replaced by an explicit wait; the old loop searched every
+ * {@code //tr} on the page because the XPath started with {@code //} instead of {@code .//}.
+ *
+ * <p>Dec 2026: the Telerik Kendo demo changed its markup and is slow to load, so the test uses
+ * jQuery UI's date picker demo ({@code jqueryui.com/resources/demos/datepicker/default.html}), the
+ * best-known table-based picker: click the field, and the calendar is a
+ * {@code table.ui-datepicker-calendar} with one link per day. It used to open a page that only
+ * existed in the local practice site. The class keeps its name so the roadmap still finds it.
  */
 public class DatePicker_KendoCalendar extends BaseTest {
 
 	@Test
 	public void selectDateFromCalendar() {
-		driver.get(page("calendar.html"));
-		driver.findElement(By.id("open")).click();
+		driver.get(page("https://jqueryui.com/resources/demos/datepicker/default.html", "jqueryui/datepicker-default.html"));
+		driver.findElement(By.id("datepicker")).click();
 
 		selectDay("11");
 
-		assertThat(driver.findElement(By.id("date")).getDomProperty("value")).isEqualTo("2026-01-11");
+		// jQuery UI writes the date as MM/DD/YYYY, in the current month
+		assertThat(driver.findElement(By.id("datepicker")).getDomProperty("value")).matches("\\d{2}/11/\\d{4}");
 	}
 
 	private void selectDay(String day) {
-		WebElement table = new WebDriverWait(driver, Duration.ofSeconds(5))
-				.until(ExpectedConditions.visibilityOfElementLocated(By.className("k-content")));
+		WebElement table = new WebDriverWait(driver, Duration.ofSeconds(10))
+				.until(ExpectedConditions.visibilityOfElementLocated(By.className("ui-datepicker-calendar")));
 
 		// ".//" searches inside this table; "//" would search the whole page.
 		List<WebElement> cells = table.findElements(By.xpath(".//td"));

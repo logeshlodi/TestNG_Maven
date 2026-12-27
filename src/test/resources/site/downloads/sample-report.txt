@@ -1,2 +1,0 @@
-Sample report
-Tests run: 21, Failures: 0

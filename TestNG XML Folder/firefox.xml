@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<!-- Firefox-specific examples (Firefox profile downloads). -->
+<!-- Firefox-specific examples (Firefox profile downloads, the Firefox upload). -->
 <suite name="Firefox examples">
   <test name="Firefox profile">
     <classes>
       <class name="challenge.DownloadPDF"/>
+      <class name="TestNG_Maven.UploadFiles">
+        <methods><include name="uploadWithFirefox"/></methods>
+      </class>
     </classes>
   </test>
 </suite>

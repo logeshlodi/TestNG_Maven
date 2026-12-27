@@ -11,8 +11,10 @@ This is a personal learning repository, but fixes and new examples are welcome.
 ## Adding an example
 
 1. Put the test in `src/test/java` in the package that matches the topic.
-2. Use the practice site (`support.LocalSite`) rather than a public demo site. Add a page under
-   `src/test/resources/site` if you need one.
+2. Use a well-known public practice page, and open it with `page(liveUrl, localCopy)`
+   (`support.Site`). Add a small copy of the parts you use under `src/test/resources/site/<site>/`,
+   with the same ids and texts, so the test also passes with `PRACTICE_SITE=local`. List it in
+   `docs/LIVE-SITES.md`.
 3. Extend `support.BaseTest` for browser tests, use explicit waits, and assert the outcome with AssertJ.
 4. Add a Javadoc comment that explains the concept and why it matters.
 5. Add the class to the right suite in `TestNG XML Folder/` (usually `offline.xml` or `browser.xml`).

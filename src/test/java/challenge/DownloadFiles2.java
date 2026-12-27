@@ -17,7 +17,7 @@ import org.testng.SkipException;
 import org.testng.annotations.Test;
 
 import config.Settings;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Downloading a file on a remote (Selenium Grid) browser.
@@ -27,7 +27,10 @@ import support.LocalSite;
  *
  * <p>What changed and why: DesiredCapabilities and {@code setVersion("ANY")} are gone in Selenium 4,
  * so ChromeOptions carries everything; the hub address comes from {@code GRID_URL} instead of a fixed
- * LAN IP; the download folder no longer points at one person's Windows profile.
+ * LAN IP; the download folder no longer points at one person's Windows profile. *
+ * <p>Dec 2026: downloads {@code file_1.txt} from {@code www.selenium.dev/selenium/web/downloads/download.html},
+ * the download page the Selenium project keeps for its documentation, instead of a file that only
+ * existed in the local practice site.
  */
 public class DownloadFiles2 {
 
@@ -46,18 +49,18 @@ public class DownloadFiles2 {
 
 		RemoteWebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
 		try {
-			driver.get(LocalSite.page("download.html"));
-			driver.findElement(By.id("download-txt")).click();
+			driver.get(Site.page("https://www.selenium.dev/selenium/web/downloads/download.html", "seleniumdev/downloads/download.html"));
+			driver.findElement(By.linkText("File 1")).click();
 
 			// Downloads finish in the background: poll the node until the file shows up.
 			new FluentWait<>(driver).withTimeout(Duration.ofSeconds(15)).pollingEvery(Duration.ofMillis(500))
-					.until(d -> driver.getDownloadedFiles().stream().anyMatch(f -> f.getName().equals("sample-report.txt")));
+					.until(d -> driver.getDownloadedFiles().stream().anyMatch(f -> f.getName().equals("file_1.txt")));
 
 			// Copy it from the node to this machine and check it.
 			Path folder = Files.createDirectories(Path.of("target", "downloads", "grid"));
-			Files.deleteIfExists(folder.resolve("sample-report.txt")); // downloadFile won't overwrite
-			driver.downloadFile("sample-report.txt", folder);
-			assertThat(folder.resolve("sample-report.txt")).content().contains("Tests run: 21");
+			Files.deleteIfExists(folder.resolve("file_1.txt")); // downloadFile won't overwrite
+			driver.downloadFile("file_1.txt", folder);
+			assertThat(folder.resolve("file_1.txt")).isNotEmptyFile();
 		} finally {
 			driver.quit();
 		}

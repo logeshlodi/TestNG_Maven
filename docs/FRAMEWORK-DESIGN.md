@@ -13,8 +13,8 @@ TestNG_Maven/
 │   │   └── pages/           BasePage, LoginPage, DropdownPage (Page Object Model)
 │   └── myDriver/            keyword-style wrapper (older style, kept for comparison)
 ├── src/test/java            lessons and tests, in learning order
-│   └── support/             LocalSite (practice web server), BaseTest, screenshot listener
-├── src/test/resources       practice site pages, Excel test data
+│   └── support/             Site (live or local), LocalSite (web server for the copies), BaseTest, screenshot listener
+├── src/test/resources       local copies of the live practice pages, Excel test data
 ├── TestNG XML Folder/       suites: offline, browser, grid, cloud, per topic
 └── docker-compose.yml       Selenium Grid 4 with Chrome and Firefox nodes
 ```
@@ -64,14 +64,19 @@ the test drives page objects → a listener saves a screenshot if it fails → `
 - **Lesson from the old version:** a static driver breaks parallel runs, and catching exceptions just to
   print them lets failed steps pass.
 
-## Local practice site (`support.LocalSite`)
+## Live practice sites and local copies (`support.Site`, `support.LocalSite`)
 
-- **Why:** tests must fail only when the code under test is wrong. Public demo sites change and
-  disappear; this repo lost five of them.
+- **Default: live.** Each browser example opens the public practice page it was written for
+  (`Site.page(liveUrl, localCopy)`), because the point is to drive a real site.
+- **Local copies:** `PRACTICE_SITE=local` opens small copies of those pages served inside the test
+  JVM. Pull-request checks use them: a check must fail only when the code under test is wrong, and
+  public demo sites change and disappear (this repo lost five of them).
+- **Both, always in step:** the copies mirror the live pages' ids and texts, and `live-sites.yml`
+  runs every suite on the live sites on pull requests that change tests and every week, so a
+  copy that drifts from its site shows up. In December 2026 the browser examples had run only on
+  pages that existed nowhere else; see [LIVE-SITES.md](LIVE-SITES.md).
 - **Enterprise equivalent:** dedicated test environments, service virtualisation (WireMock), and
-  containers started per run (Testcontainers).
-- **Trade-off:** local pages don't catch changes in the real site; keep a small live suite
-  (`live-sites.xml`) running on a schedule.
+  containers started per run (Testcontainers), plus a smoke run against the real environment.
 
 ## Assertions (AssertJ)
 

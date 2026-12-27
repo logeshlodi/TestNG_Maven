@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>We Leave From Here</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of the drop-downs on www.selenium.dev/selenium/web/formPage.html, a page the
+       Selenium project keeps for its own tests (DropDownExamples, DropdownPage,
+       TestNG_invocationCountExamples, TestNG_threadPoolSize_TimeoutExamples). Same names, ids,
+       values and texts; Eggs and Sausages start selected in #multi, as on the live page. -->
+  <h1>Drop-downs (local practice copy)</h1>
+  <form method="get" action="formPage.html" name="optional" style="display: block">
+    <select name="selectomatic">
+      <option selected="selected" id="non_multi_option" value="one">One</option>
+      <option value="two">Two</option>
+      <option value="four">Four</option>
+      <option value="still learning how to count, apparently">Still learning how to count, apparently</option>
+    </select>
+    <select name="multi" id="multi" multiple="multiple">
+      <option selected="selected" value="eggs">Eggs</option>
+      <option value="ham">Ham</option>
+      <option selected="selected" value="sausages">Sausages</option>
+      <option value="onion gravy">Onion gravy</option>
+    </select>
+    <select name="select-default">
+      <option>One</option>
+      <option>Two</option>
+      <option>Four</option>
+      <option>Still learning how to count, apparently</option>
+    </select>
+  </form>
+</body>
+</html>

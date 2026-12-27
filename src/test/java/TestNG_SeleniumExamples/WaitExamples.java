@@ -15,7 +15,7 @@ import org.testng.annotations.Test;
 import support.BaseTest;
 
 /**
- * Waits. The page shows "Hello World!" 1.5 seconds after you press Start.
+ * Waits. The page adds "Hello World!" about 5 seconds after you press Start.
  *
  * <ul>
  *   <li><b>Implicit wait</b> ({@code driver.manage().timeouts().implicitlyWait}) applies to every
@@ -26,15 +26,21 @@ import support.BaseTest;
  *       interval and which exceptions to ignore.</li>
  *   <li>{@code Thread.sleep} always waits the full time, slowing every run. Avoid it.</li>
  * </ul>
+ *
+ * <p>Dec 2026: runs on the-internet.herokuapp.com/dynamic_loading/2 ("Element rendered after the
+ * fact"), the public page the local copy was modelled on; the wait limit went from 5 to 15 seconds
+ * because the live page takes 5.
  */
 public class WaitExamples extends BaseTest {
 
+	private static final String DYNAMIC_LOADING = "https://the-internet.herokuapp.com/dynamic_loading/2";
+
 	@Test
 	public void explicitWait() {
-		driver.get(page("dynamic.html"));
-		driver.findElement(By.id("start")).click();
+		driver.get(page(DYNAMIC_LOADING, "theinternet/dynamic_loading/2.html"));
+		driver.findElement(By.cssSelector("#start button")).click();
 
-		WebElement finish = new WebDriverWait(driver, Duration.ofSeconds(5))
+		WebElement finish = new WebDriverWait(driver, Duration.ofSeconds(15))
 				.until(ExpectedConditions.visibilityOfElementLocated(By.id("finish")));
 
 		assertThat(finish.getText()).isEqualTo("Hello World!");
@@ -42,11 +48,11 @@ public class WaitExamples extends BaseTest {
 
 	@Test
 	public void fluentWait() {
-		driver.get(page("dynamic.html"));
-		driver.findElement(By.id("start")).click();
+		driver.get(page(DYNAMIC_LOADING, "theinternet/dynamic_loading/2.html"));
+		driver.findElement(By.cssSelector("#start button")).click();
 
 		String text = new FluentWait<>(driver)
-				.withTimeout(Duration.ofSeconds(5))
+				.withTimeout(Duration.ofSeconds(15))
 				.pollingEvery(Duration.ofMillis(200))
 				.ignoring(NoSuchElementException.class)
 				.until(d -> {

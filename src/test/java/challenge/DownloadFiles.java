@@ -18,7 +18,7 @@ import org.testng.annotations.Test;
 
 import framework.BrowserType;
 import framework.DriverFactory;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Downloading a file with Chrome into a folder you choose, then checking it arrived.
@@ -26,9 +26,12 @@ import support.LocalSite;
  * <p>Key points: Chrome preferences go in {@code prefs}; the folder must be an absolute path;
  * downloads finish in the background, so wait for the file instead of sleeping.
  *
- * <p>Modernized: downloads from the practice site instead of win-rar.com, into
- * {@code target/downloads} instead of one person's Windows profile, and checks the file.
- * For downloads on a Selenium Grid see {@link DownloadFiles2}.
+ * <p>Modernized: saves into {@code target/downloads} instead of one person's Windows profile, and
+ * checks the file. For downloads on a Selenium Grid see {@link DownloadFiles2}.
+ *
+ * <p>Dec 2026: downloads {@code file_1.txt} from Selenium's own download page,
+ * {@code www.selenium.dev/selenium/web/downloads/download.html}, instead of a file that only
+ * existed in the local practice site (the original win-rar.com download is not a practice page).
  */
 public class DownloadFiles {
 
@@ -38,7 +41,7 @@ public class DownloadFiles {
 			throw new SkipException("Local Chrome only; DownloadFiles2 shows downloads on a Grid");
 		}
 		Path folder = Files.createDirectories(Path.of("target", "downloads").toAbsolutePath());
-		Path expected = folder.resolve("sample-report.txt");
+		Path expected = folder.resolve("file_1.txt");
 		Files.deleteIfExists(expected);
 
 		ChromeOptions options = BrowserType.chromeOptions(DriverFactory.headless());
@@ -49,12 +52,12 @@ public class DownloadFiles {
 		options.setExperimentalOption("prefs", prefs);
 
 		var driver = DriverFactory.start(options);
-		driver.get(LocalSite.page("download.html"));
-		driver.findElement(By.id("download-txt")).click();
+		driver.get(Site.page("https://www.selenium.dev/selenium/web/downloads/download.html", "seleniumdev/downloads/download.html"));
+		driver.findElement(By.linkText("File 1")).click();
 
 		new FluentWait<>(expected).withTimeout(Duration.ofSeconds(15)).pollingEvery(Duration.ofMillis(250))
-				.until(Files::exists);
-		assertThat(Files.readString(expected)).contains("Tests run: 21");
+				.until(file -> Files.exists(file) && file.toFile().length() > 0);
+		assertThat(expected).isNotEmptyFile();
 	}
 
 	@AfterMethod(alwaysRun = true)

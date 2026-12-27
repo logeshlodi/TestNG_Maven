@@ -2,7 +2,6 @@ package TestNG_SeleniumExamples;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.testng.annotations.Test;
@@ -13,21 +12,24 @@ import support.BaseTest;
  * JavaScriptExecutor: run JavaScript in the page. Useful for reading values, scrolling and
  * highlighting. Clicking or typing through JavaScript skips the checks a real user would hit
  * (hidden or covered elements), so use it as a last resort for actions.
+ *
+ * <p>Dec 2026: runs on LeafGround's {@code input.xhtml} (see {@link EditFieldsExamples}); the title
+ * read through JavaScript is compared with {@code getTitle()} instead of a fixed text.
  */
 public class JavaScriptExecutorExamples extends BaseTest {
 
 	@Test
 	public void runJavaScript() {
-		driver.get(page("edit.html"));
+		driver.get(page(EditFieldsExamples.INPUT_PAGE, "leafground/input.html"));
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 
 		String title = (String) js.executeScript("return document.title;");
-		assertThat(title).isEqualTo("Edit fields");
+		assertThat(title).isNotBlank().isEqualTo(driver.getTitle());
 
-		WebElement email = driver.findElement(By.id("email"));
-		js.executeScript("arguments[0].scrollIntoView(true); arguments[0].style.border='3px solid red';", email);
-		js.executeScript("arguments[0].value = arguments[1];", email, "set-by-js@example.com");
+		WebElement name = driver.findElement(EditFieldsExamples.fieldAfter("Type your name"));
+		js.executeScript("arguments[0].scrollIntoView(true); arguments[0].style.border='3px solid red';", name);
+		js.executeScript("arguments[0].value = arguments[1];", name, "Set by JavaScript");
 
-		assertThat(email.getDomProperty("value")).isEqualTo("set-by-js@example.com");
+		assertThat(name.getDomProperty("value")).isEqualTo("Set by JavaScript");
 	}
 }

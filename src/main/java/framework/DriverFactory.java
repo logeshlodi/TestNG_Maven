@@ -60,7 +60,7 @@ public final class DriverFactory {
 			remote.setFileDetector(new LocalFileDetector());
 			driver = remote;
 		}
-		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
 		DRIVER.set(driver);
 		return driver;
 	}

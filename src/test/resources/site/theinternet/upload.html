@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Internet</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <!-- Local copy of the-internet.herokuapp.com/upload (TestNG_Maven.UploadFiles): the same
+       form, #file-upload and #file-submit. The example only chooses the file and does not
+       submit, so nothing is sent to the live site. -->
+  <div class="example">
+    <h3>File Uploader (local practice copy)</h3>
+    <p>Choose a file on your system and then click upload. Or, drag and drop a file into the area below.</p>
+    <form method="post" enctype="multipart/form-data" action="upload.html" onsubmit="return false">
+      <input id="file-upload" type="file" name="file">
+      <br>
+      <input class="button" id="file-submit" type="submit" value="Upload">
+    </form>
+  </div>
+</body>
+</html>

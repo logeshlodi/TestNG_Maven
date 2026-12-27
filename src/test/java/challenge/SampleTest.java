@@ -9,6 +9,8 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.firefox.FirefoxProfile;
@@ -21,7 +23,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import config.Settings;
-import support.LocalSite;
+import support.Site;
 
 /**
  * Runs a download on Selenium Grid 4 and prints which Grid node ran the session.
@@ -33,7 +35,10 @@ import support.LocalSite;
  *       Grid 4's GraphQL endpoint with the JDK's own {@link HttpClient} and Selenium's {@link Json}.</li>
  *   <li>The Grid address comes from {@code GRID_URL} instead of a fixed LAN IP address.</li>
  *   <li>DesiredCapabilities are replaced by browser options, the Selenium 4 way.</li>
- *   <li>The download comes from the practice site, which the Grid reaches through host networking.</li>
+ *   <li>Dec 2026: the download comes from Selenium's own download page,
+ *       {@code www.selenium.dev/selenium/web/downloads/download.html}, instead of a file that only
+ *       existed in the local practice site (which the Grid reaches through host networking with
+ *       {@code PRACTICE_SITE=local}).</li>
  * </ul>
  *
  * <p>Start a local Grid with Docker:
@@ -67,9 +72,11 @@ public class SampleTest {
 
 	@Test(groups = "grid")
 	public void test() throws Exception {
-		System.out.println("Session ran on node: " + nodeUriFor(driver.getSessionId()));
-		driver.get(LocalSite.page("download.html"));
-		driver.findElement(By.id("download-txt")).click();
+		String node = nodeUriFor(driver.getSessionId());
+		System.out.println("Session ran on node: " + node);
+		assertThat(node).startsWith("http");
+		driver.get(Site.page("https://www.selenium.dev/selenium/web/downloads/download.html", "seleniumdev/downloads/download.html"));
+		driver.findElement(By.linkText("File 1")).click();
 	}
 
 	/** Asks Grid 4's GraphQL API which node holds the session. */

@@ -26,7 +26,7 @@ Some topics have a second way to do the same thing, from earlier laptop examples
 | 14 | Buttons, element position, CSS values | `ButtonExamples` | `-Dtest=ButtonExamples` |
 | 15 | Dropdowns (`Select`) | `DropDownExamples` | `-Dtest=DropDownExamples` |
 | 16 | Waits: implicit, explicit, fluent | `WaitExamples` | `-Dtest=WaitExamples` |
-| 17 | Alerts | `AlertExamples`, `challenge/AlertSnap` | `-Dtest=AlertExamples` |
+| 17 | Alerts | `AlertExamples`, `challenge/AlertSnap` | `-Dtest=AlertExamples`, `desktop.xml` (needs a screen) |
 | 18 | Frames | `FrameExamples`, `challenge/ZoomPage` | `-Dtest=FrameExamples` |
 | 19 | Windows and tabs | `WindowExamples` | `-Dtest=WindowExamples` |
 | 20 | JavaScriptExecutor | `JavaScriptExecutorExamples` | `-Dtest=JavaScriptExecutorExamples` |
@@ -42,7 +42,7 @@ Some topics have a second way to do the same thing, from earlier laptop examples
 | 30 | Page Object Model, fluent pages | `src/main/java/framework/pages`, `PageObjectExamples` | `-Dtest=PageObjectExamples` |
 | 31 | Driver factory, ThreadLocal, configuration | `framework/DriverFactory`, `framework/BrowserType`, `config/Settings`, `support/BaseTest` | `BROWSER=firefox ./mvnw test -Dtest=PageObjectExamples` |
 | 32 | Parallel execution | `TestNG_invocationCountExamples`, `TestNG_threadPoolSize_TimeoutExamples` (`dropDown` on 2 threads, the laptop variant `dropDownOnFourThreads` on 4), `parallel.xml` vs `sequential.xml` | `parallel.xml` |
-| 33 | Reporting | `target/surefire-reports/index.html`, `emailable-report.html`, `challenge/SendEmailReport` | any suite |
+| 33 | Reporting | `target/surefire-reports/index.html`, `emailable-report.html`, `challenge/SendEmailReport`, `SendEmailReportTest` (offline) | any suite |
 | 34 | Docker and Selenium Grid | `docker-compose.yml`, `gridScript/CrystalCruises`, `challenge/SampleTest` (JDK HttpClient), `challenge/SampleTestHttpClient5` + `challenge/ActiveNodeDeterminer` (Apache HttpClient 5, second way), `challenge/DownloadFiles2` | `docker compose up -d`, then `GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"` |
 | 35 | Cloud runs | `gridScript/JqueryUi` (Sauce Labs), `TestNG_Maven/UploadFiles` (BrowserStack) | `cloud.xml` with your own account |
 | 36 | CI/CD | `.github/workflows/build.yml`, `live-sites.yml`, `.github/dependabot.yml` | push a branch |
@@ -51,7 +51,7 @@ Some topics have a second way to do the same thing, from earlier laptop examples
 ## Suggested pace
 
 - **Week 1:** steps 1 to 11. Everything runs offline in a few seconds.
-- **Week 2:** steps 12 to 25. One Selenium topic a day; change the practice page and watch the test fail.
+- **Week 2:** steps 12 to 25. One Selenium topic a day; change its local copy in `src/test/resources/site` and run with `-DPRACTICE_SITE=local` to watch the test fail.
 - **Week 3:** steps 26 to 33. Data, wrappers, page objects, parallel runs.
 - **Week 4:** steps 34 to 37. Grid, cloud, CI, then the interview questions out loud.
 

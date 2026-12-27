@@ -10,7 +10,7 @@ import org.testng.annotations.Test;
 
 import framework.DriverFactory;
 import framework.pages.DropdownPage;
-import support.LocalSite;
+import support.Site;
 
 /**
  * {@code threadPoolSize}: run the invocations of one test in parallel, here 3 runs on 2 threads
@@ -22,6 +22,9 @@ import support.LocalSite;
  * <p>Watch out: with {@code timeOut} TestNG runs the test body on a separate thread, so a ThreadLocal
  * browser started inside the test is invisible to {@code @AfterMethod}. That is why the timeout
  * example below has no browser.
+ *
+ * <p>Dec 2026: the drop-down is on Selenium's own form page (see {@link DropdownPage}); the third
+ * option there is "Four".
  */
 public class TestNG_threadPoolSize_TimeoutExamples {
 
@@ -33,7 +36,7 @@ public class TestNG_threadPoolSize_TimeoutExamples {
 	// Default: 3 runs on 2 threads, so the third run waits for a free thread.
 	@Test(invocationCount = 3, threadPoolSize = 2)
 	public void dropDown() {
-		chooseAppium(twoThreadPool);
+		chooseFour(twoThreadPool);
 	}
 
 	/**
@@ -42,7 +45,7 @@ public class TestNG_threadPoolSize_TimeoutExamples {
 	 */
 	@Test(invocationCount = 3, threadPoolSize = 4)
 	public void dropDownOnFourThreads() {
-		chooseAppium(fourThreadPool);
+		chooseFour(fourThreadPool);
 	}
 
 	/** The pool size is the most threads the runs can use: 2 for the default, 3 (one per run) for 4. */
@@ -53,14 +56,14 @@ public class TestNG_threadPoolSize_TimeoutExamples {
 		assertThat(fourThreadPool).hasSize(3);
 	}
 
-	private void chooseAppium(Set<String> threadsSeen) {
+	private void chooseFour(Set<String> threadsSeen) {
 		threadsSeen.add(Thread.currentThread().getName());
-		DropdownPage dropdowns = new DropdownPage(DriverFactory.start()).open(LocalSite.page("dropdown.html"));
+		DropdownPage dropdowns = new DropdownPage(DriverFactory.start()).open(Site.page("https://www.selenium.dev/selenium/web/formPage.html", "seleniumdev/formPage.html"));
 		System.out.println("Running on thread " + Thread.currentThread().getName());
 
 		dropdowns.chooseTrainingByIndex(2);
 
-		assertThat(dropdowns.selectedTraining()).isEqualTo("Appium");
+		assertThat(dropdowns.selectedTraining()).isEqualTo("Four");
 	}
 
 	@Test(timeOut = 2000)
