@@ -1,4 +1,4 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;
@@ -12,16 +12,16 @@ import org.testng.ITestResult;
  *
  * <p>TestNG creates one analyzer per test method, so the counter is per method.
  */
-public class TestNG_RetryAnalyzerExamples implements IRetryAnalyzer {
+public class RetryAnalyzer implements IRetryAnalyzer {
 
 	static final int MAX_RETRIES = 2;
-	private int retries = 0;
+	private int retryCount = 0;
 
 	@Override
 	public boolean retry(ITestResult result) {
-		if (retries < MAX_RETRIES) {
-			retries++;
-			System.out.println("Retrying " + result.getName() + " (retry " + retries + " of " + MAX_RETRIES + ")");
+		if (retryCount < MAX_RETRIES) {
+			retryCount++;
+			System.out.println("Retrying " + result.getName() + " (retry " + retryCount + " of " + MAX_RETRIES + ")");
 			return true;
 		}
 		return false;

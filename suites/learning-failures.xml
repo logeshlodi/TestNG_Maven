@@ -7,7 +7,7 @@
 <suite name="Intentional failures">
   <test name="alwaysRun and enabled">
     <classes>
-      <class name="TestNGBasics.TestNG_alwaysRunEnabledExamples"/>
+      <class name="io.github.logeshlodi.testng.basics.AlwaysRunEnabledTest"/>
     </classes>
   </test>
 </suite>

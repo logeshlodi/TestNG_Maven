@@ -1,4 +1,4 @@
-package framework;
+package io.github.logeshlodi.testng.framework;
 
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;

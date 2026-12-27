@@ -1,4 +1,4 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -25,18 +25,18 @@ import org.testng.asserts.SoftAssert;
  * so they can run in CI. {@code learning-failures.xml} has examples that really fail.
  */
 @SuppressWarnings("deprecation")
-public class TestNG_AssertionExamples {
+public class AssertionTest {
 
 	@Test(priority = 1)
 	public void softAssertCollectsEveryFailure() {
-		SoftAssert softAssertion = new SoftAssert();
-		softAssertion.assertEquals("Hello", "HELLO", "First soft assert failed");
-		softAssertion.assertTrue("Hello".equals("hello"), "Second soft assert failed");
-		softAssertion.assertTrue("Welcome".equals("Welcome"), "Third soft assert passed");
+		SoftAssert testngSoftAssert = new SoftAssert();
+		testngSoftAssert.assertEquals("Hello", "HELLO", "First soft assert failed");
+		testngSoftAssert.assertTrue("Hello".equals("hello"), "Second soft assert failed");
+		testngSoftAssert.assertTrue("Welcome".equals("Welcome"), "Third soft assert passed");
 		System.out.println("Still running after two failed soft asserts");
 
 		// assertAll() throws one AssertionError that lists both failures.
-		assertThatThrownBy(softAssertion::assertAll)
+		assertThatThrownBy(testngSoftAssert::assertAll)
 				.isInstanceOf(AssertionError.class)
 				.hasMessageContaining("First soft assert failed")
 				.hasMessageContaining("Second soft assert failed");
@@ -44,16 +44,16 @@ public class TestNG_AssertionExamples {
 
 	@Test(priority = 2)
 	public void hardAssertStopsAtFirstFailure() {
-		StringBuilder reached = new StringBuilder();
+		StringBuilder reachedSteps = new StringBuilder();
 
 		assertThatThrownBy(() -> {
 			Assert.assertEquals(5, 5, "First hard assert passed");
-			reached.append("after-first;");
+			reachedSteps.append("after-first;");
 			Assert.assertTrue("Hello".equals("hello"), "Second hard assert failed");
-			reached.append("after-second;"); // never runs
+			reachedSteps.append("after-second;"); // never runs
 		}).isInstanceOf(AssertionError.class).hasMessageContaining("Second hard assert failed");
 
-		assertThat(reached).hasToString("after-first;");
+		assertThat(reachedSteps).hasToString("after-first;");
 	}
 
 	@Test(priority = 3)
@@ -62,9 +62,9 @@ public class TestNG_AssertionExamples {
 		assertThat("Welcome").as("greeting").isEqualTo("Welcome").startsWith("Wel");
 
 		// Soft: collect failures, then check them all.
-		SoftAssertions softly = new SoftAssertions();
-		softly.assertThat("Hello").isEqualTo("HELLO");
-		softly.assertThat(10).isBetween(1, 5);
-		assertThat(softly.errorsCollected()).hasSize(2);
+		SoftAssertions assertjSoftAssertions = new SoftAssertions();
+		assertjSoftAssertions.assertThat("Hello").isEqualTo("HELLO");
+		assertjSoftAssertions.assertThat(10).isBetween(1, 5);
+		assertThat(assertjSoftAssertions.errorsCollected()).hasSize(2);
 	}
 }

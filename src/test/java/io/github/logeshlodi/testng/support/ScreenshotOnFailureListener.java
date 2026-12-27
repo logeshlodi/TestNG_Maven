@@ -1,4 +1,4 @@
-package support;
+package io.github.logeshlodi.testng.support;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,7 +10,7 @@ import org.openqa.selenium.WebDriver;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
-import framework.DriverFactory;
+import io.github.logeshlodi.testng.framework.DriverFactory;
 
 /**
  * Saves a screenshot to {@code target/screenshots} when a browser test fails.
@@ -32,17 +32,17 @@ public class ScreenshotOnFailureListener implements ITestListener {
 		}
 		try {
 			System.out.println("Failed on " + driver.getCurrentUrl() + " (title: \"" + driver.getTitle() + "\")");
-			String text = driver.findElement(org.openqa.selenium.By.tagName("body")).getText().replaceAll("\\s+", " ").trim();
-			System.out.println("Page text: " + (text.length() > 300 ? text.substring(0, 300) + "..." : text));
+			String pageText = driver.findElement(org.openqa.selenium.By.tagName("body")).getText().replaceAll("\\s+", " ").trim();
+			System.out.println("Page text: " + (pageText.length() > 300 ? pageText.substring(0, 300) + "..." : pageText));
 		} catch (RuntimeException e) {
 			// An open alert or a closed window: the screenshot below says what it can.
 		}
 		try {
 			Path folder = Files.createDirectories(Path.of("target", "screenshots"));
-			Path file = folder.resolve(result.getTestClass().getRealClass().getSimpleName() + "-"
+			Path screenshotFile = folder.resolve(result.getTestClass().getRealClass().getSimpleName() + "-"
 					+ result.getMethod().getMethodName() + "-" + System.currentTimeMillis() + ".png");
-			Files.write(file, ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
-			System.out.println("Screenshot saved: " + file);
+			Files.write(screenshotFile, ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
+			System.out.println("Screenshot saved: " + screenshotFile);
 		} catch (IOException | RuntimeException e) {
 			System.out.println("Could not save a screenshot: " + e.getMessage());
 		}

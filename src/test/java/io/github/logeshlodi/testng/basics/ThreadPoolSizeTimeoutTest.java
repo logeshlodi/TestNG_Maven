@@ -1,4 +1,4 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -8,9 +8,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
-import framework.DriverFactory;
-import framework.pages.DropdownPage;
-import support.Site;
+import io.github.logeshlodi.testng.framework.DriverFactory;
+import io.github.logeshlodi.testng.framework.pages.DropdownPage;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * {@code threadPoolSize}: run the invocations of one test in parallel, here 3 runs on 2 threads
@@ -26,7 +26,7 @@ import support.Site;
  * <p>Dec 2026: the drop-down is on Selenium's own form page (see {@link DropdownPage}); the third
  * option there is "Four".
  */
-public class TestNG_threadPoolSize_TimeoutExamples {
+public class ThreadPoolSizeTimeoutTest {
 
 	/** Thread names seen by each pool, checked by {@link #poolSizeLimitsTheThreads()}. */
 	private final Set<String> twoThreadPool = ConcurrentHashMap.newKeySet();
@@ -58,12 +58,12 @@ public class TestNG_threadPoolSize_TimeoutExamples {
 
 	private void chooseFour(Set<String> threadsSeen) {
 		threadsSeen.add(Thread.currentThread().getName());
-		DropdownPage dropdowns = new DropdownPage(DriverFactory.start()).open(Site.page("https://www.selenium.dev/selenium/web/formPage.html", "seleniumdev/formPage.html"));
+		DropdownPage dropdownPage = new DropdownPage(DriverFactory.start()).open(Site.page("https://www.selenium.dev/selenium/web/formPage.html", "seleniumdev/formPage.html"));
 		System.out.println("Running on thread " + Thread.currentThread().getName());
 
-		dropdowns.chooseTrainingByIndex(2);
+		dropdownPage.chooseTrainingByIndex(2);
 
-		assertThat(dropdowns.selectedTraining()).isEqualTo("Four");
+		assertThat(dropdownPage.selectedTraining()).isEqualTo("Four");
 	}
 
 	@Test(timeOut = 2000)

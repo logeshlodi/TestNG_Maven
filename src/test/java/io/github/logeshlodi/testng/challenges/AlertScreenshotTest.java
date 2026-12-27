@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
@@ -19,8 +19,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
-import framework.DriverFactory;
-import support.BaseTest;
+import io.github.logeshlodi.testng.framework.DriverFactory;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Interview puzzle: how do you take a screenshot while a JavaScript alert is open?
@@ -36,10 +36,10 @@ import support.BaseTest;
  * that only existed in the local practice site, and CI now really runs it: {@code desktop.xml} on
  * a virtual screen (Xvfb) with a visible browser. Before, it was skipped in every CI run.
  */
-public class AlertSnap extends BaseTest {
+public class AlertScreenshotTest extends BaseTest {
 
 	@Test
-	public void alertSnap() throws Exception {
+	public void screenshotWithAlertOpen() throws Exception {
 		if (DriverFactory.headless() || DriverFactory.remote() || GraphicsEnvironment.isHeadless()) {
 			throw new SkipException("Needs a visible local browser and a screen (run with HEADLESS=false)");
 		}
@@ -47,13 +47,13 @@ public class AlertSnap extends BaseTest {
 		driver.findElement(By.xpath("//button[text()='Click for JS Alert']")).click();
 		new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.alertIsPresent());
 
-		BufferedImage image = new Robot().createScreenCapture(new Rectangle(Toolkit.getDefaultToolkit().getScreenSize()));
-		File target = new File("target/screenshots/Alert.png");
-		Files.createDirectories(target.getParentFile().toPath());
-		ImageIO.write(image, "png", target);
+		BufferedImage screenImage = new Robot().createScreenCapture(new Rectangle(Toolkit.getDefaultToolkit().getScreenSize()));
+		File screenshotFile = new File("target/screenshots/Alert.png");
+		Files.createDirectories(screenshotFile.getParentFile().toPath());
+		ImageIO.write(screenImage, "png", screenshotFile);
 		driver.switchTo().alert().accept();
-		System.out.println("Saved " + target);
-		assertThat(target.toPath()).isNotEmptyFile();
-		assertThat(image.getWidth()).isPositive();
+		System.out.println("Saved " + screenshotFile);
+		assertThat(screenshotFile.toPath()).isNotEmptyFile();
+		assertThat(screenImage.getWidth()).isPositive();
 	}
 }

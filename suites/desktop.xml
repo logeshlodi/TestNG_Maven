@@ -2,13 +2,13 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
   Examples that need a screen and a visible browser (java.awt.Robot). Run with HEADLESS=false.
-  On a Linux server without a screen, give it a virtual one:  xvfb-run -a ./mvnw test -Dsuite="TestNG XML Folder/desktop.xml"
+  On a Linux server without a screen, give it a virtual one:  xvfb-run -a ./mvnw test -Dsuite=suites/desktop.xml
   The tests skip themselves when there is no screen.
 -->
 <suite name="Desktop examples">
   <test name="Robot screenshot while an alert is open">
     <classes>
-      <class name="challenge.AlertSnap"/>
+      <class name="io.github.logeshlodi.testng.challenges.AlertScreenshotTest"/>
     </classes>
   </test>
 </suite>

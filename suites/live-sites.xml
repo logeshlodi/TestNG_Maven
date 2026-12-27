@@ -10,8 +10,8 @@
 <suite name="Live practice sites">
   <test name="OrangeHRM demo: create records">
     <classes>
-      <class name="challenge.CreateLeadWithDataProvider_indices"/>
-      <class name="dataBaseTesting.CreateLead"/>
+      <class name="io.github.logeshlodi.testng.challenges.CreateEmployeeDataProviderTest"/>
+      <class name="io.github.logeshlodi.testng.database.CreateEmployeeDatabaseTest"/>
     </classes>
   </test>
 </suite>

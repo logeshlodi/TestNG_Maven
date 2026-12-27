@@ -4,9 +4,9 @@ This is a personal learning repository, but fixes and new examples are welcome.
 
 ## Before you start
 
-- Java 21+, and Chrome or Firefox for browser examples. See [docs/SETUP-AND-TROUBLESHOOTING.md](docs/SETUP-AND-TROUBLESHOOTING.md).
+- Java 21+, and Chrome or Firefox for browser examples. See [docs/setup-and-troubleshooting.md](docs/setup-and-troubleshooting.md).
 - Open an issue first for larger changes, so we can agree on where the example fits in the
-  [learning roadmap](docs/LEARNING-ROADMAP.md).
+  [learning roadmap](docs/learning-roadmap.md).
 
 ## Adding an example
 
@@ -14,11 +14,11 @@ This is a personal learning repository, but fixes and new examples are welcome.
 2. Use a well-known public practice page, and open it with `page(liveUrl, localCopy)`
    (`support.Site`). Add a small copy of the parts you use under `src/test/resources/site/<site>/`,
    with the same ids and texts, so the test also passes with `PRACTICE_SITE=local`. List it in
-   `docs/LIVE-SITES.md`.
+   `docs/live-sites.md`.
 3. Extend `support.BaseTest` for browser tests, use explicit waits, and assert the outcome with AssertJ.
 4. Add a Javadoc comment that explains the concept and why it matters.
-5. Add the class to the right suite in `TestNG XML Folder/` (usually `offline.xml` or `browser.xml`).
-6. Add interview questions to `docs/INTERVIEW-PREP.md` if the topic is new.
+5. Add the class to the right suite in `suites/` (usually `offline.xml` or `browser.xml`).
+6. Add interview questions to `docs/interview-prep.md` if the topic is new.
 
 ## Rules
 
@@ -31,7 +31,7 @@ This is a personal learning repository, but fixes and new examples are welcome.
 
 ```bash
 ./mvnw verify                                         # offline suite
-./mvnw test -Dsuite="TestNG XML Folder/browser.xml"  # browser suite
+./mvnw test -Dsuite=suites/browser.xml               # browser suite
 ```
 
 CI runs both, plus the Grid suite, on every pull request.

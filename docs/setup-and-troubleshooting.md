@@ -24,14 +24,14 @@ The first run downloads dependencies; later runs are fast.
 
 ```bash
 ./mvnw test                                                  # offline suite (default)
-./mvnw test -Dsuite="TestNG XML Folder/browser.xml"         # browser examples
-./mvnw test -Dsuite="TestNG XML Folder/TestNG_Groups.xml"   # one topic
-./mvnw test -Dtest=WaitExamples                              # one class
-./mvnw test -Dtest=WaitExamples#fluentWait                   # one method
-BROWSER=firefox HEADLESS=true ./mvnw test -Dsuite="TestNG XML Folder/browser.xml"
+./mvnw test -Dsuite=suites/browser.xml                       # browser examples
+./mvnw test -Dsuite=suites/groups.xml                        # one topic
+./mvnw test -Dtest=WaitTest                                  # one class
+./mvnw test -Dtest=WaitTest#fluentWait                       # one method
+BROWSER=firefox HEADLESS=true ./mvnw test -Dsuite=suites/browser.xml
 ```
 
-PowerShell sets variables differently: `$env:BROWSER="firefox"; .\mvnw.cmd test -Dsuite="TestNG XML Folder/browser.xml"`.
+PowerShell sets variables differently: `$env:BROWSER="firefox"; .\mvnw.cmd test "-Dsuite=suites/browser.xml"` (quote `-D` arguments in PowerShell).
 You can also pass any setting as a property: `-DBROWSER=firefox`.
 
 ## 4. Reports
@@ -44,8 +44,8 @@ After a run, open `target/surefire-reports/index.html` (full TestNG report) or
 ```bash
 docker compose up -d                       # hub + Chrome + Firefox nodes
 # Grid UI: http://localhost:4444/ui
-GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"
-GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/browser.xml"
+GRID_URL=http://localhost:4444 ./mvnw test -Dsuite=suites/grid.xml
+GRID_URL=http://localhost:4444 ./mvnw test -Dsuite=suites/browser.xml
 docker compose down
 ```
 
@@ -78,7 +78,7 @@ all on the local copies of the practice pages (`PRACTICE_SITE=local`).
 
 `.github/workflows/live-sites.yml` runs every browser suite on the live practice sites, and the
 cloud suite, on pull requests that change tests, every Monday and on demand (Actions tab → "Live
-sites and cloud" → Run workflow). It does not block merging. See [LIVE-SITES.md](LIVE-SITES.md). To include cloud runs, add repository secrets
+sites and cloud" → Run workflow). It does not block merging. See [live-sites.md](live-sites.md). To include cloud runs, add repository secrets
 `SAUCE_USERNAME`, `SAUCE_ACCESS_KEY`, `BROWSERSTACK_USERNAME`, `BROWSERSTACK_ACCESS_KEY`.
 
 Jenkins or Azure DevOps: run the same commands (`./mvnw -B test -Dsuite=...`) and publish
@@ -92,11 +92,11 @@ Jenkins or Azure DevOps: run the same commands (`./mvnw -B test -Dsuite=...`) an
 | `Detected Java version ... requires at least 21` | Install Java 21+ and point `JAVA_HOME` at it. |
 | `NoSuchDriverException` / Selenium Manager error | The browser isn't installed, or the network blocks driver downloads. Install the browser, or set `SE_OFFLINE=true` with a driver on `PATH`, or run on a Grid. |
 | Browser window doesn't appear | `HEADLESS` defaults to true when the `CI` variable is set. Run with `HEADLESS=false`. |
-| `AlertSnap` is skipped | It needs a visible local browser and a screen: `HEADLESS=false`, no `GRID_URL`. |
+| `AlertScreenshotTest` is skipped | It needs a visible local browser and a screen: `HEADLESS=false`, no `GRID_URL`. |
 | Grid tests skipped | Set `GRID_URL`. |
 | Grid browser shows "This site can't be reached" for localhost | The Grid can't reach your machine. Use host networking (Linux) or `SITE_HOST=host.docker.internal`. |
 | Chrome crashes in Docker | Give the container shared memory: `shm_size: 2gb` (already in `docker-compose.yml`). |
 | Cloud tests skipped | Set the `SAUCE_*` or `BROWSERSTACK_*` variables. |
 | A test fails on a live site but passes with `PRACTICE_SITE=local` | The public site is down, changed, or shows an advert over the element. The log prints the page's address, title and text; compare with the local copy in `src/test/resources/site`. |
-| Windows path with spaces | Quote it: `-Dsuite="TestNG XML Folder/browser.xml"`. |
+| Suite path with spaces | The suites in `suites/` have none; quote your own: `-Dsuite="my suites/smoke.xml"`. |
 | Dependabot suggests Surefire 3.6+ | It's ignored on purpose: 3.6+ no longer reads TestNG XML suites. |

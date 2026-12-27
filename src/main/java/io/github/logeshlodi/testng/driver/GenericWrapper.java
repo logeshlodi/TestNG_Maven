@@ -1,4 +1,4 @@
-package myDriver;
+package io.github.logeshlodi.testng.driver;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -10,7 +10,7 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import framework.DriverFactory;
+import io.github.logeshlodi.testng.framework.DriverFactory;
 
 /**
  * A "keyword" wrapper: one method per action, each logging and taking a screenshot. Many in-house
@@ -29,14 +29,14 @@ import framework.DriverFactory;
 public class GenericWrapper implements Wrapper {
 
 	protected WebDriver driver;
-	private int shot = 1;
+	private int screenshotNumber = 1;
 
 	@Override
 	public void launchBrowser(String url) throws IOException {
 		driver = DriverFactory.start();
 		driver.get(url);
 		System.out.println("Entered url is " + url);
-		takeSnap();
+		takeScreenshot();
 	}
 
 	public void quitBrowser() {
@@ -44,9 +44,9 @@ public class GenericWrapper implements Wrapper {
 	}
 
 	@Override
-	public void takeSnap() throws IOException {
+	public void takeScreenshot() throws IOException {
 		Path folder = Files.createDirectories(Path.of("target", "screenshots", "wrapper"));
-		Files.write(folder.resolve("img" + shot++ + ".png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
+		Files.write(folder.resolve("img" + screenshotNumber++ + ".png"), ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES));
 	}
 
 	@Override
@@ -81,7 +81,7 @@ public class GenericWrapper implements Wrapper {
 	}
 
 	@Override
-	public void clickByid(String id) throws IOException {
+	public void clickById(String id) throws IOException {
 		click(By.id(id));
 	}
 
@@ -96,13 +96,13 @@ public class GenericWrapper implements Wrapper {
 	}
 
 	@Override
-	public void clickByClass(String clas) throws IOException {
-		click(By.className(clas));
+	public void clickByClass(String className) throws IOException {
+		click(By.className(className));
 	}
 
 	@Override
-	public void clickBytag(String tag) throws IOException {
-		click(By.tagName(tag));
+	public void clickByTag(String tagName) throws IOException {
+		click(By.tagName(tagName));
 	}
 
 	private void enter(By locator, String value) throws IOException {
@@ -112,7 +112,7 @@ public class GenericWrapper implements Wrapper {
 			element.sendKeys(value);
 			System.out.println(locator + " was given the value " + value);
 		} finally {
-			takeSnap();
+			takeScreenshot();
 		}
 	}
 
@@ -121,7 +121,7 @@ public class GenericWrapper implements Wrapper {
 			driver.findElement(locator).click();
 			System.out.println(locator + " is clicked");
 		} finally {
-			takeSnap();
+			takeScreenshot();
 		}
 	}
 }

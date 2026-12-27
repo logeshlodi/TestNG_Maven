@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import java.net.URI;
 import java.net.URL;
@@ -22,8 +22,8 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import config.Settings;
-import support.Site;
+import io.github.logeshlodi.testng.config.Settings;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Runs a download on Selenium Grid 4 and prints which Grid node ran the session.
@@ -45,7 +45,7 @@ import support.Site;
  * {@code docker run -d -p 4444:4444 --shm-size=2g selenium/standalone-firefox}
  * then run with {@code -DGRID_URL=http://localhost:4444}.
  */
-public class SampleTest {
+public class GridNodeLookupTest {
 
 	private RemoteWebDriver driver;
 	private String gridUrl;
@@ -71,10 +71,10 @@ public class SampleTest {
 	}
 
 	@Test(groups = "grid")
-	public void test() throws Exception {
-		String node = nodeUriFor(driver.getSessionId());
-		System.out.println("Session ran on node: " + node);
-		assertThat(node).startsWith("http");
+	public void printNodeAndDownload() throws Exception {
+		String nodeUri = nodeUriFor(driver.getSessionId());
+		System.out.println("Session ran on node: " + nodeUri);
+		assertThat(nodeUri).startsWith("http");
 		driver.get(Site.page("https://www.selenium.dev/selenium/web/downloads/download.html", "seleniumdev/downloads/download.html"));
 		driver.findElement(By.linkText("File 1")).click();
 	}

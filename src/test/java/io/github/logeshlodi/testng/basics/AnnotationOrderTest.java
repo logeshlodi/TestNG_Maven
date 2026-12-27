@@ -1,4 +1,4 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterGroups;
@@ -12,10 +12,10 @@ import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
-public class TestNG_AnnotationOrderExamples {
+public class AnnotationOrderTest {
 	
 	@Test
-	public void test1() {
+	public void firstTest() {
 		System.out.println("Test-1");
 	}
 	
@@ -70,7 +70,7 @@ public class TestNG_AnnotationOrderExamples {
 	}
 	
 	@Test
-	public void test2() {
+	public void secondTest() {
 		System.out.println("Test-2");
 	}
 

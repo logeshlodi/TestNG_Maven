@@ -1,6 +1,6 @@
-package support;
+package io.github.logeshlodi.testng.support;
 
-import config.Settings;
+import io.github.logeshlodi.testng.config.Settings;
 
 /**
  * Where the browser examples go: the public practice site they were written for (the default), or

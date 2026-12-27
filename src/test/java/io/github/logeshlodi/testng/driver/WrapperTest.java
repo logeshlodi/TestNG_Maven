@@ -1,4 +1,4 @@
-package myDriver;
+package io.github.logeshlodi.testng.driver;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,7 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
-import support.Site;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Signing in with the keyword wrapper: every step is logged and screenshotted.
@@ -19,7 +19,7 @@ import support.Site;
  * ({@code tomsmith} / {@code SuperSecretPassword!}), instead of a page that only existed in the
  * local practice site.
  */
-public class WrapperExamples {
+public class WrapperTest {
 
 	private final GenericWrapper wrapper = new GenericWrapper();
 
@@ -30,9 +30,9 @@ public class WrapperExamples {
 		wrapper.enterByName("password", "SuperSecretPassword!");
 		wrapper.clickByXpath("//button[@type='submit']");
 
-		String message = new WebDriverWait(wrapper.driver, Duration.ofSeconds(10))
+		String flashMessage = new WebDriverWait(wrapper.driver, Duration.ofSeconds(10))
 				.until(ExpectedConditions.visibilityOfElementLocated(By.id("flash"))).getText();
-		assertThat(message).startsWith("You logged into a secure area!");
+		assertThat(flashMessage).startsWith("You logged into a secure area!");
 	}
 
 	@AfterMethod(alwaysRun = true)

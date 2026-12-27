@@ -1,11 +1,11 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Date;
 import java.util.Properties;
 
-import config.Settings;
+import io.github.logeshlodi.testng.config.Settings;
 import jakarta.mail.Authenticator;
 import jakarta.mail.Message;
 import jakarta.mail.MessagingException;
@@ -46,7 +46,7 @@ import jakarta.mail.internet.MimeMultipart;
  * <p>Enterprise note: CI servers (GitHub Actions, Jenkins, Azure DevOps) usually publish reports as
  * build artifacts or post to chat instead of e-mailing them, which avoids storing SMTP secrets at all.
  */
-public class SendEmailReport {
+public class SendEmailReportExample {
 
 	public static void sendEmailWithAttachments(String host, String port, final String userName,
 			final String password, String toAddress, String subject, String message, String... attachFiles)
@@ -58,13 +58,13 @@ public class SendEmailReport {
 		properties.put("mail.smtp.auth", "true");
 		properties.put("mail.smtp.starttls.enable", "true");
 
-		Authenticator auth = new Authenticator() {
+		Authenticator authenticator = new Authenticator() {
 			@Override
 			protected PasswordAuthentication getPasswordAuthentication() {
 				return new PasswordAuthentication(userName, password);
 			}
 		};
-		Session session = Session.getInstance(properties, auth);
+		Session session = Session.getInstance(properties, authenticator);
 
 		Transport.send(buildMessage(session, userName, toAddress, subject, message, attachFiles));
 	}
@@ -75,11 +75,11 @@ public class SendEmailReport {
 	 */
 	public static Message buildMessage(Session session, String from, String toAddress, String subject,
 			String message, String... attachFiles) throws MessagingException, IOException {
-		Message msg = new MimeMessage(session);
-		msg.setFrom(new InternetAddress(from));
-		msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toAddress));
-		msg.setSubject(subject);
-		msg.setSentDate(new Date());
+		Message email = new MimeMessage(session);
+		email.setFrom(new InternetAddress(from));
+		email.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toAddress));
+		email.setSubject(subject);
+		email.setSentDate(new Date());
 
 		MimeBodyPart body = new MimeBodyPart();
 		body.setContent(message, "text/html; charset=UTF-8");
@@ -93,8 +93,8 @@ public class SendEmailReport {
 			multipart.addBodyPart(attachment);
 		}
 
-		msg.setContent(multipart);
-		return msg;
+		email.setContent(multipart);
+		return email;
 	}
 
 	public static void main(String[] args) throws Exception {

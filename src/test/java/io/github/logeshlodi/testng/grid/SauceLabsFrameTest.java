@@ -1,4 +1,4 @@
-package gridScript;
+package io.github.logeshlodi.testng.grid;
 
 import java.net.URI;
 import java.net.MalformedURLException;
@@ -13,7 +13,7 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
-public class JqueryUi {
+public class SauceLabsFrameTest {
 	// Sauce Labs credentials come from the environment (or -D system properties),
 	// never from the code. Set SAUCE_USERNAME and SAUCE_ACCESS_KEY locally or as CI secrets.
 	private static final String SAUCE_URL = "https://ondemand.saucelabs.com:443/wd/hub";
@@ -29,7 +29,7 @@ public class JqueryUi {
 	
 
 	@Test(groups = "cloud")
-	public void frame() throws InterruptedException, MalformedURLException {
+	public void frameOnSauceLabs() throws InterruptedException, MalformedURLException {
 		String username = setting("SAUCE_USERNAME");
 		String accessKey = setting("SAUCE_ACCESS_KEY");
 		if (username == null || username.isEmpty() || accessKey == null || accessKey.isEmpty()) {
@@ -51,10 +51,10 @@ public class JqueryUi {
 		//Load the URL
 		driver.get("https://jqueryui.com/draggable/");
 		
-		WebElement demo = driver.findElement(By.className("demo-frame"));
+		WebElement demoFrame = driver.findElement(By.className("demo-frame"));
 		
 		// switch to the frame
-		driver.switchTo().frame(demo);
+		driver.switchTo().frame(demoFrame);
 		
 		// Get the text of the draggable
 		System.out.println(driver.findElement(By.id("draggable")).getText());

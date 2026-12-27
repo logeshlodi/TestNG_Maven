@@ -1,4 +1,4 @@
-package TestNG_SeleniumExamples;
+package io.github.logeshlodi.testng.selenium;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -14,7 +14,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * JavaScript alerts: accept, dismiss, type into a prompt, read a multi-line alert, and close a
@@ -29,7 +29,7 @@ import support.BaseTest;
  * /entry_ad, the practice site Sauce Labs keeps. That site has no multi-line alert, so the test
  * opens one with JavaScript, which also shows how.
  */
-public class AlertExamples extends BaseTest {
+public class AlertTest extends BaseTest {
 
 	@Test
 	public void alert() {
@@ -37,9 +37,9 @@ public class AlertExamples extends BaseTest {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
 		driver.findElement(By.xpath("//button[text()='Click for JS Alert']")).click();
-		Alert simple = wait.until(ExpectedConditions.alertIsPresent());
-		assertThat(simple.getText()).isEqualTo("I am a JS Alert");
-		simple.accept();
+		Alert simpleAlert = wait.until(ExpectedConditions.alertIsPresent());
+		assertThat(simpleAlert.getText()).isEqualTo("I am a JS Alert");
+		simpleAlert.accept();
 		assertThat(driver.findElement(By.id("result")).getText()).isEqualTo("You successfully clicked an alert");
 
 		driver.findElement(By.xpath("//button[text()='Click for JS Confirm']")).click();
@@ -47,16 +47,16 @@ public class AlertExamples extends BaseTest {
 		assertThat(driver.findElement(By.id("result")).getText()).isEqualTo("You clicked: Cancel");
 
 		driver.findElement(By.xpath("//button[text()='Click for JS Prompt']")).click();
-		Alert prompt = wait.until(ExpectedConditions.alertIsPresent());
-		prompt.sendKeys("Hi");
-		prompt.accept();
+		Alert promptAlert = wait.until(ExpectedConditions.alertIsPresent());
+		promptAlert.sendKeys("Hi");
+		promptAlert.accept();
 		assertThat(driver.findElement(By.id("result")).getText()).isEqualTo("You entered: Hi");
 
 		// setTimeout lets executeScript return before the alert blocks the page.
 		((JavascriptExecutor) driver).executeScript("setTimeout(() => alert('Hello\\nHow are you today?'), 0);");
-		Alert lineBreak = wait.until(ExpectedConditions.alertIsPresent());
-		assertThat(lineBreak.getText()).contains("\n");
-		lineBreak.accept();
+		Alert multiLineAlert = wait.until(ExpectedConditions.alertIsPresent());
+		assertThat(multiLineAlert.getText()).contains("\n");
+		multiLineAlert.accept();
 	}
 
 	@Test
@@ -69,11 +69,11 @@ public class AlertExamples extends BaseTest {
 
 		// The window grows in with an animation, so a click right away can miss "Close": try again
 		// until the window is gone.
-		By close = By.xpath("//div[@id='modal']//div[@class='modal-footer']/p[text()='Close']");
+		By closeLink = By.xpath("//div[@id='modal']//div[@class='modal-footer']/p[text()='Close']");
 		wait.ignoring(ElementClickInterceptedException.class).ignoring(ElementNotInteractableException.class)
-				.until(d -> {
+				.until(browser -> {
 					if (modal.isDisplayed()) {
-						d.findElement(close).click();
+						browser.findElement(closeLink).click();
 					}
 					return !modal.isDisplayed();
 				});

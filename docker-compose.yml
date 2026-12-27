@@ -1,7 +1,7 @@
 # Selenium Grid 4 with one Chrome and one Firefox node.
 #
 #   docker compose up -d          start (Grid UI: http://localhost:4444/ui)
-#   GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/browser.xml"
+#   GRID_URL=http://localhost:4444 ./mvnw test -Dsuite=suites/browser.xml
 #   docker compose down           stop
 #
 # network_mode: host lets the browsers reach the practice site that the tests start on this machine.

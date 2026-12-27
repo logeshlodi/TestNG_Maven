@@ -1,4 +1,4 @@
-package TestNG_Maven;
+package io.github.logeshlodi.testng.browser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,9 +10,9 @@ import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
-import framework.BrowserType;
-import framework.DriverFactory;
-import support.Site;
+import io.github.logeshlodi.testng.framework.BrowserType;
+import io.github.logeshlodi.testng.framework.DriverFactory;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Testing a mobile layout with Chrome's device emulation: a phone-sized screen, touch and a mobile
@@ -25,7 +25,7 @@ import support.Site;
  *
  * <p>Dec 2026: opens the-internet.herokuapp.com instead of the local practice site.
  */
-public class SetDeviceMode {
+public class DeviceEmulationTest {
 
 	@Test
 	public void phoneSizedViewport() {
@@ -40,10 +40,10 @@ public class SetDeviceMode {
 		var driver = DriverFactory.start(options);
 		driver.get(Site.page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
 
-		long width = (Long) ((JavascriptExecutor) driver).executeScript("return window.innerWidth;");
-		String agent = (String) ((JavascriptExecutor) driver).executeScript("return navigator.userAgent;");
-		assertThat(width).isEqualTo(390L);
-		assertThat(agent).contains("iPhone");
+		long viewportWidth = (Long) ((JavascriptExecutor) driver).executeScript("return window.innerWidth;");
+		String userAgent = (String) ((JavascriptExecutor) driver).executeScript("return navigator.userAgent;");
+		assertThat(viewportWidth).isEqualTo(390L);
+		assertThat(userAgent).contains("iPhone");
 	}
 
 	@AfterMethod(alwaysRun = true)

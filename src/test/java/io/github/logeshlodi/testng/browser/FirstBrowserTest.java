@@ -1,4 +1,4 @@
-package TestNG_Maven;
+package io.github.logeshlodi.testng.browser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -6,7 +6,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * The smallest browser test: open a page and check its title.
@@ -19,7 +19,7 @@ import support.BaseTest;
  * Labs, instead of a page that only existed in the local practice site (toolsqa.com, the original
  * page, changed its title and now shows adverts).
  */
-public class SimpleTest extends BaseTest {
+public class FirstBrowserTest extends BaseTest {
 
 	@BeforeMethod
 	public void beforeMethod() {
@@ -27,7 +27,7 @@ public class SimpleTest extends BaseTest {
 	}
 
 	@Test
-	public void f() {
+	public void homePageTitle() {
 		driver.get(page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
 		assertThat(driver.getTitle()).isEqualTo("The Internet");
 	}

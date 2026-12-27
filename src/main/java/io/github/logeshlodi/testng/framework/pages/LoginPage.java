@@ -1,4 +1,4 @@
-package framework.pages;
+package io.github.logeshlodi.testng.framework.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -15,10 +15,10 @@ import org.openqa.selenium.WebDriver;
  */
 public class LoginPage extends BasePage {
 
-	private static final By USERNAME = By.id("username");
-	private static final By PASSWORD = By.id("password");
-	private static final By LOGIN = By.cssSelector("#login button[type='submit']");
-	private static final By MESSAGE = By.id("flash");
+	private static final By USERNAME_FIELD = By.id("username");
+	private static final By PASSWORD_FIELD = By.id("password");
+	private static final By LOGIN_BUTTON = By.cssSelector("#login button[type='submit']");
+	private static final By FLASH_MESSAGE = By.id("flash");
 
 	public LoginPage(WebDriver driver) {
 		super(driver);
@@ -26,20 +26,20 @@ public class LoginPage extends BasePage {
 
 	public LoginPage open(String url) {
 		driver.get(url);
-		visible(USERNAME);
+		visible(USERNAME_FIELD);
 		return this;
 	}
 
 	public LoginPage signInAs(String username, String password) {
-		type(USERNAME, username);
-		type(PASSWORD, password);
-		click(LOGIN);
+		type(USERNAME_FIELD, username);
+		type(PASSWORD_FIELD, password);
+		click(LOGIN_BUTTON);
 		return this;
 	}
 
 	/** The message the site shows after a sign-in, without the "×" close link at its end. */
 	public String message() {
-		return visible(MESSAGE).getText().replace("×", "").trim();
+		return visible(FLASH_MESSAGE).getText().replace("×", "").trim();
 	}
 
 	public boolean isSignedIn() {

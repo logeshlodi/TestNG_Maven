@@ -1,4 +1,4 @@
-package TestNG_SeleniumExamples;
+package io.github.logeshlodi.testng.selenium;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -10,7 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Windows and tabs: every window has a handle. Remember the original handle, switch to the new one,
@@ -19,18 +19,18 @@ import support.BaseTest;
  * <p>Dec 2026: runs on the-internet.herokuapp.com/windows, whose "Click Here" link opens a tab
  * titled "New Window", instead of a page that only existed in the local practice site.
  */
-public class WindowExamples extends BaseTest {
+public class WindowTest extends BaseTest {
 
 	@Test
 	public void switchToTabOpenedByLink() {
 		driver.get(page("https://the-internet.herokuapp.com/windows", "theinternet/windows.html"));
-		String original = driver.getWindowHandle();
+		String originalWindow = driver.getWindowHandle();
 
 		driver.findElement(By.linkText("Click Here")).click();
 		new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.numberOfWindowsToBe(2));
 
 		for (String handle : driver.getWindowHandles()) {
-			if (!handle.equals(original)) {
+			if (!handle.equals(originalWindow)) {
 				driver.switchTo().window(handle);
 			}
 		}
@@ -38,7 +38,7 @@ public class WindowExamples extends BaseTest {
 		assertThat(driver.findElement(By.tagName("h3")).getText()).isEqualTo("New Window");
 
 		driver.close();                      // closes the tab, not the browser
-		driver.switchTo().window(original);  // the driver must be pointed at a window again
+		driver.switchTo().window(originalWindow);  // the driver must be pointed at a window again
 		assertThat(driver.getTitle()).isEqualTo("The Internet");
 	}
 

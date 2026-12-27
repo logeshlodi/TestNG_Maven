@@ -1,4 +1,4 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -22,14 +22,14 @@ import org.testng.annotations.Test;
  * read back as "1.0". Teams often prefer CSV or JSON for test data because it diffs well in git;
  * Excel helps when testers outside the team maintain the data.
  */
-public class TestNG_ExcelDataProviderExamples {
+public class ExcelDataProviderTest {
 
 	@DataProvider(name = "excelLogins")
 	public Object[][] excelLogins() throws Exception {
 		List<Object[]> rows = new ArrayList<>();
 		DataFormatter formatter = new DataFormatter();
-		try (InputStream in = getClass().getResourceAsStream("/testdata/logins.xlsx");
-				Workbook workbook = new XSSFWorkbook(in)) {
+		try (InputStream excelFile = getClass().getResourceAsStream("/testdata/logins.xlsx");
+				Workbook workbook = new XSSFWorkbook(excelFile)) {
 			Sheet sheet = workbook.getSheet("logins");
 			for (Row row : sheet) {
 				if (row.getRowNum() == 0) {

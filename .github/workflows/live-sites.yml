@@ -14,7 +14,7 @@ on:
   pull_request:
     paths:
       - 'src/**'
-      - 'TestNG XML Folder/**'
+      - 'suites/**'
       - 'pom.xml'
       - 'docker-compose.yml'
       - '.github/workflows/live-sites.yml'
@@ -44,10 +44,10 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Browser examples (browser.xml, Chrome; TestNG_Parameters.xml also in Firefox)
+      - name: Browser examples (browser.xml, Chrome; parameters.xml also in Firefox)
         run: |
           set +e
-          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/browser.xml"; rc=$?
+          ./mvnw -B -ntp test -Dsuite=suites/browser.xml; rc=$?
           python3 -I .github/scripts/testng-summary.py "browser.xml on live sites"
           exit $rc
       - name: Firefox examples (firefox.xml)
@@ -56,14 +56,14 @@ jobs:
           BROWSER: firefox
         run: |
           set +e
-          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/firefox.xml"; rc=$?
+          ./mvnw -B -ntp test -Dsuite=suites/firefox.xml; rc=$?
           python3 -I .github/scripts/testng-summary.py "firefox.xml on live sites"
           exit $rc
       - name: Live-only examples (live-sites.xml, OrangeHRM demo)
         if: always()
         run: |
           set +e
-          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/live-sites.xml"; rc=$?
+          ./mvnw -B -ntp test -Dsuite=suites/live-sites.xml; rc=$?
           python3 -I .github/scripts/testng-summary.py "live-sites.xml (OrangeHRM demo)"
           exit $rc
       - name: Desktop examples on a virtual screen (desktop.xml, visible Chrome)
@@ -73,7 +73,7 @@ jobs:
         run: |
           set +e
           command -v xvfb-run >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q xvfb; }
-          xvfb-run -a --server-args="-screen 0 1366x768x24" ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/desktop.xml"; rc=$?
+          xvfb-run -a --server-args="-screen 0 1366x768x24" ./mvnw -B -ntp test -Dsuite=suites/desktop.xml; rc=$?
           python3 -I .github/scripts/testng-summary.py "desktop.xml on live sites"
           exit $rc
       - name: Cloud (Sauce Labs, BrowserStack)
@@ -85,7 +85,7 @@ jobs:
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
         run: |
           set +e
-          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/cloud.xml"; rc=$?
+          ./mvnw -B -ntp test -Dsuite=suites/cloud.xml; rc=$?
           python3 -I .github/scripts/testng-summary.py "cloud.xml (skips without your Sauce Labs / BrowserStack secrets)"
           exit $rc
       - name: Upload reports and screenshots
@@ -123,7 +123,7 @@ jobs:
       - name: Grid examples (grid.xml)
         run: |
           set +e
-          ./mvnw -B -ntp test -Dsuite="TestNG XML Folder/grid.xml"; rc=$?
+          ./mvnw -B -ntp test -Dsuite=suites/grid.xml; rc=$?
           python3 -I .github/scripts/testng-summary.py "grid.xml on live sites"
           exit $rc
       - name: Stop the Grid

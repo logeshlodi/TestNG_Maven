@@ -1,4 +1,4 @@
-package framework;
+package io.github.logeshlodi.testng.framework;
 
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -9,7 +9,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
-import config.Settings;
+import io.github.logeshlodi.testng.config.Settings;
 
 /**
  * Starts and stops browsers for tests.
@@ -55,10 +55,10 @@ public final class DriverFactory {
 		if (gridUrl == null) {
 			driver = browser.local(options);
 		} else {
-			RemoteWebDriver remote = new RemoteWebDriver(toUrl(gridUrl), options);
+			RemoteWebDriver remoteDriver = new RemoteWebDriver(toUrl(gridUrl), options);
 			// Lets sendKeys upload files from this machine to the Grid node.
-			remote.setFileDetector(new LocalFileDetector());
-			driver = remote;
+			remoteDriver.setFileDetector(new LocalFileDetector());
+			driver = remoteDriver;
 		}
 		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
 		DRIVER.set(driver);

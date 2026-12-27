@@ -3,7 +3,7 @@
 <suite name="Suite">
   <test thread-count="5" name="Test">
     <classes>
-      <class name="TestNGBasics.TestNG_ExpectedExceptionsExamples"/>
+      <class name="io.github.logeshlodi.testng.basics.ExpectedExceptionsTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

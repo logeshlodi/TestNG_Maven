@@ -3,7 +3,7 @@
 <suite name="Suite">
   <test thread-count="5" name="Test">
     <classes>
-      <class name="TestNGBasics.TestNG_AssertionExamples"/>
+      <class name="io.github.logeshlodi.testng.basics.AssertionTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

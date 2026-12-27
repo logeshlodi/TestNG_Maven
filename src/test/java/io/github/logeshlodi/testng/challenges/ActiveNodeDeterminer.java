@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,7 +19,7 @@ import org.openqa.selenium.remote.SessionId;
 /**
  * Finds the Grid node that runs a session, with Apache HttpClient 5 (classic API).
  *
- * <p>Second approach to the same question {@link SampleTest} answers. {@code SampleTest} uses the
+ * <p>Second approach to the same question {@link GridNodeLookupTest} answers. {@code GridNodeLookupTest} uses the
  * JDK's own {@code java.net.http.HttpClient}; this class keeps the shape of the laptop version
  * (an {@code ActiveNodeDeterminer} that returns a {@link GridNode} POJO, built on Apache
  * HttpClient 5 with try-with-resources), so you can compare the two clients side by side.
@@ -63,11 +63,11 @@ public class ActiveNodeDeterminer {
 		request.setEntity(new StringEntity(new Json().toJson(Map.of("query", query)), ContentType.APPLICATION_JSON));
 
 		try (CloseableHttpClient client = HttpClients.createDefault()) {
-			String response = client.execute(request, r -> {
-				if (r.getCode() >= 300) {
-					throw new IOException("Grid answered HTTP " + r.getCode() + " " + r.getReasonPhrase());
+			String response = client.execute(request, httpResponse -> {
+				if (httpResponse.getCode() >= 300) {
+					throw new IOException("Grid answered HTTP " + httpResponse.getCode() + " " + httpResponse.getReasonPhrase());
 				}
-				try (InputStream body = r.getEntity().getContent()) {
+				try (InputStream body = httpResponse.getEntity().getContent()) {
 					return new String(body.readAllBytes(), StandardCharsets.UTF_8);
 				}
 			});

@@ -6,7 +6,7 @@ body:
     id: example
     attributes:
       label: Example
-      description: Class or suite, for example TestNG_SeleniumExamples.DropDownExamples
+      description: Class or suite, for example selenium.DropdownTest
     validations:
       required: true
   - type: textarea

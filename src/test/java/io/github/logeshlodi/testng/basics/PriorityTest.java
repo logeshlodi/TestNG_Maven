@@ -1,8 +1,8 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import org.testng.annotations.Test;
 
-public class TestNG_PriorityExamples {
+public class PriorityTest {
 	
 	@Test(priority = 1)
 	public void login() {

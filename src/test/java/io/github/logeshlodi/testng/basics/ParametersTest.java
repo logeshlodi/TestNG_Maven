@@ -1,4 +1,4 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -7,13 +7,13 @@ import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
-import framework.BrowserType;
-import framework.DriverFactory;
-import framework.pages.LoginPage;
-import support.Site;
+import io.github.logeshlodi.testng.framework.BrowserType;
+import io.github.logeshlodi.testng.framework.DriverFactory;
+import io.github.logeshlodi.testng.framework.pages.LoginPage;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
- * {@code @Parameters}: values come from the suite XML ({@code TestNG_Parameters.xml}), so the same
+ * {@code @Parameters}: values come from the suite XML ({@code parameters.xml}), so the same
  * test runs once per {@code <test>} block, here once in Chrome and once in Firefox.
  *
  * <p>{@code @Optional} supplies a default when the test runs without the XML (for example from the
@@ -24,19 +24,19 @@ import support.Site;
  * for everyone ({@code tomsmith} / {@code SuperSecretPassword!}); the parameter {@code emailId}
  * became {@code username}. It used to open a page that only existed in the local practice site.
  */
-public class TestNG_ParametersExamples {
+public class ParametersTest {
 
 	@Parameters({ "username", "password", "browser" })
 	@Test
-	public void params(@Optional("tomsmith") String username, @Optional("SuperSecretPassword!") String pass,
+	public void signInWithSuiteParameters(@Optional("tomsmith") String username, @Optional("SuperSecretPassword!") String password,
 			@Optional("chrome") String browser) {
 
-		BrowserType type = BrowserType.from(browser);
-		LoginPage login = new LoginPage(DriverFactory.start(type.options(DriverFactory.headless())));
+		BrowserType browserType = BrowserType.from(browser);
+		LoginPage loginPage = new LoginPage(DriverFactory.start(browserType.options(DriverFactory.headless())));
 
-		login.open(Site.page("https://the-internet.herokuapp.com/login", "theinternet/login.html")).signInAs(username, pass);
+		loginPage.open(Site.page("https://the-internet.herokuapp.com/login", "theinternet/login.html")).signInAs(username, password);
 
-		assertThat(login.message()).isEqualTo("You logged into a secure area!");
+		assertThat(loginPage.message()).isEqualTo("You logged into a secure area!");
 	}
 
 	@AfterMethod(alwaysRun = true)

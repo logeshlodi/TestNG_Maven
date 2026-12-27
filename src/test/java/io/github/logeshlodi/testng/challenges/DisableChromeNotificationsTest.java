@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,9 +12,9 @@ import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
-import framework.BrowserType;
-import framework.DriverFactory;
-import support.Site;
+import io.github.logeshlodi.testng.framework.BrowserType;
+import io.github.logeshlodi.testng.framework.DriverFactory;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Blocking "Show notifications?" pop-ups in Chrome.
@@ -27,7 +27,7 @@ import support.Site;
  * (any page served over https or from localhost can ask), instead of reading it from a page that
  * only existed in the local practice site.
  */
-public class DisableChromeNotification {
+public class DisableChromeNotificationsTest {
 
 	@Test
 	public void sitesMayAskByDefault() {

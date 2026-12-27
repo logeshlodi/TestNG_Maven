@@ -1,4 +1,4 @@
-package framework.pages;
+package io.github.logeshlodi.testng.framework.pages;
 
 import java.util.List;
 
@@ -19,8 +19,8 @@ import org.openqa.selenium.support.ui.Select;
  */
 public class DropdownPage extends BasePage {
 
-	private static final By BY_INDEX = By.name("selectomatic");
-	private static final By MULTI = By.id("multi");
+	private static final By TRAINING_DROPDOWN = By.name("selectomatic");
+	private static final By PROGRAMS_MULTI_SELECT = By.id("multi");
 
 	public DropdownPage(WebDriver driver) {
 		super(driver);
@@ -28,30 +28,30 @@ public class DropdownPage extends BasePage {
 
 	public DropdownPage open(String url) {
 		driver.get(url);
-		visible(BY_INDEX);
+		visible(TRAINING_DROPDOWN);
 		return this;
 	}
 
 	public DropdownPage chooseTrainingByIndex(int index) {
-		new Select(visible(BY_INDEX)).selectByIndex(index);
+		new Select(visible(TRAINING_DROPDOWN)).selectByIndex(index);
 		return this;
 	}
 
 	public String selectedTraining() {
-		return new Select(visible(BY_INDEX)).getFirstSelectedOption().getText();
+		return new Select(visible(TRAINING_DROPDOWN)).getFirstSelectedOption().getText();
 	}
 
 	/** Chooses exactly these options in the multi-select. */
 	public DropdownPage choosePrograms(String... names) {
-		Select select = new Select(visible(MULTI));
-		select.deselectAll();
+		Select programs = new Select(visible(PROGRAMS_MULTI_SELECT));
+		programs.deselectAll();
 		for (String name : names) {
-			select.selectByVisibleText(name);
+			programs.selectByVisibleText(name);
 		}
 		return this;
 	}
 
 	public List<String> selectedPrograms() {
-		return new Select(visible(MULTI)).getAllSelectedOptions().stream().map(WebElement::getText).toList();
+		return new Select(visible(PROGRAMS_MULTI_SELECT)).getAllSelectedOptions().stream().map(WebElement::getText).toList();
 	}
 }

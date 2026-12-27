@@ -1,4 +1,4 @@
-package TestNG_SeleniumExamples;
+package io.github.logeshlodi.testng.selenium;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,7 +11,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Reading a button's position, colour and size, whether it is enabled, and clicking a button that
@@ -23,7 +23,7 @@ import support.BaseTest;
  * fixed values (light green, 120 pixels wide) belonged to the old page; the test now checks that
  * the values make sense, and Selenium 4's {@code getRect()} against them.
  */
-public class ButtonExamples extends BaseTest {
+public class ButtonTest extends BaseTest {
 
 	/** The first button after the {@code <h5>} heading that starts with the given words. */
 	private static By buttonAfter(String heading) {
@@ -45,11 +45,11 @@ public class ButtonExamples extends BaseTest {
 		assertThat(color).matches("rgba?\\(.*\\)");
 
 		// Get Size, and getRect(), which gives position and size together
-		WebElement sized = driver.findElement(buttonAfter("Find the height and width of this button"));
-		Dimension size = sized.getSize();
+		WebElement sizedButton = driver.findElement(buttonAfter("Find the height and width of this button"));
+		Dimension size = sizedButton.getSize();
 		System.out.printf("Height is : %d  Width is : %d%n", size.getHeight(), size.getWidth());
 		assertThat(size.getWidth()).isPositive();
-		assertThat(sized.getRect().getDimension()).isEqualTo(size);
+		assertThat(sizedButton.getRect().getDimension()).isEqualTo(size);
 
 		// Enabled or not
 		assertThat(driver.findElement(buttonAfter("Confirm if the button is disabled")).isEnabled()).isFalse();
@@ -57,7 +57,7 @@ public class ButtonExamples extends BaseTest {
 		// Click Button: it opens LeafGround's dashboard, so the title changes
 		String titleBefore = driver.getTitle();
 		driver.findElement(buttonAfter("Click and Confirm title")).click();
-		new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> !titleBefore.equals(d.getTitle()));
+		new WebDriverWait(driver, Duration.ofSeconds(10)).until(browser -> !titleBefore.equals(browser.getTitle()));
 		System.out.println("Title after the click : " + driver.getTitle());
 		assertThat(driver.getTitle()).isNotEqualTo(titleBefore);
 	}

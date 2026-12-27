@@ -1,4 +1,4 @@
-package TestNG_SeleniumExamples;
+package io.github.logeshlodi.testng.selenium;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -9,7 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Every way to work with a {@code <select>}: by index, visible text and value, counting options,
@@ -21,7 +21,7 @@ import support.BaseTest;
  * tests, which has several real {@code <select>} elements and a multi-select. Its multi-select starts
  * with Eggs and Sausages chosen, so the test checks that first and clears it.
  */
-public class DropDownExamples extends BaseTest {
+public class DropdownTest extends BaseTest {
 
 	static final String FORM_PAGE = "https://www.selenium.dev/selenium/web/formPage.html";
 
@@ -30,18 +30,18 @@ public class DropDownExamples extends BaseTest {
 		driver.get(page(FORM_PAGE, "seleniumdev/formPage.html"));
 
 		// SelectByIndex: indexes start at zero, so 1 is the second option
-		Select dropDown1 = new Select(driver.findElement(By.name("selectomatic")));
-		dropDown1.selectByIndex(1);
-		assertThat(dropDown1.getFirstSelectedOption().getText()).isEqualTo("Two");
+		Select numberDropdown = new Select(driver.findElement(By.name("selectomatic")));
+		numberDropdown.selectByIndex(1);
+		assertThat(numberDropdown.getFirstSelectedOption().getText()).isEqualTo("Two");
 
 		// SelectByVisibleText
-		Select dropDown2 = new Select(driver.findElement(By.name("select-default")));
-		dropDown2.selectByVisibleText("Four");
-		assertThat(dropDown2.getFirstSelectedOption().getText()).isEqualTo("Four");
+		Select defaultDropdown = new Select(driver.findElement(By.name("select-default")));
+		defaultDropdown.selectByVisibleText("Four");
+		assertThat(defaultDropdown.getFirstSelectedOption().getText()).isEqualTo("Four");
 
 		// SelectByValue: the value attribute, which can differ from the text shown
-		dropDown1.selectByValue("four");
-		assertThat(dropDown1.getFirstSelectedOption().getText()).isEqualTo("Four");
+		numberDropdown.selectByValue("four");
+		assertThat(numberDropdown.getFirstSelectedOption().getText()).isEqualTo("Four");
 
 		// Get size and print the available options
 		List<WebElement> options = new Select(driver.findElement(By.name("selectomatic"))).getOptions();
@@ -50,29 +50,29 @@ public class DropDownExamples extends BaseTest {
 		assertThat(options).hasSize(4);
 
 		// Select an option using sendKeys (types the start of the option text)
-		WebElement dropDown4 = driver.findElement(By.name("select-default"));
-		dropDown4.sendKeys("Still");
-		assertThat(new Select(dropDown4).getFirstSelectedOption().getText()).startsWith("Still learning");
+		WebElement defaultDropdownElement = driver.findElement(By.name("select-default"));
+		defaultDropdownElement.sendKeys("Still");
+		assertThat(new Select(defaultDropdownElement).getFirstSelectedOption().getText()).startsWith("Still learning");
 
 		// Multi-select: locate the select through one of its options
-		Select select = new Select(driver.findElement(By.xpath("//option[text()='Onion gravy']/parent::select")));
-		assertThat(select.isMultiple()).isTrue();
-		assertThat(select.getAllSelectedOptions()).extracting(WebElement::getText)
+		Select breakfastMultiSelect = new Select(driver.findElement(By.xpath("//option[text()='Onion gravy']/parent::select")));
+		assertThat(breakfastMultiSelect.isMultiple()).isTrue();
+		assertThat(breakfastMultiSelect.getAllSelectedOptions()).extracting(WebElement::getText)
 				.as("chosen when the page opens").containsExactly("Eggs", "Sausages");
-		select.deselectAll();
+		breakfastMultiSelect.deselectAll();
 
-		select.selectByIndex(1);              // Ham
-		select.selectByValue("sausages");     // Sausages
-		select.selectByVisibleText("Onion gravy");
-		System.out.println("First Selected Option is : " + select.getFirstSelectedOption().getText());
-		assertThat(select.getAllSelectedOptions()).extracting(WebElement::getText)
+		breakfastMultiSelect.selectByIndex(1);              // Ham
+		breakfastMultiSelect.selectByValue("sausages");     // Sausages
+		breakfastMultiSelect.selectByVisibleText("Onion gravy");
+		System.out.println("First Selected Option is : " + breakfastMultiSelect.getFirstSelectedOption().getText());
+		assertThat(breakfastMultiSelect.getAllSelectedOptions()).extracting(WebElement::getText)
 				.containsExactly("Ham", "Sausages", "Onion gravy");
 
-		select.deselectByIndex(2);            // Sausages
-		select.deselectByVisibleText("Ham");
-		assertThat(select.getAllSelectedOptions()).extracting(WebElement::getText).containsExactly("Onion gravy");
+		breakfastMultiSelect.deselectByIndex(2);            // Sausages
+		breakfastMultiSelect.deselectByVisibleText("Ham");
+		assertThat(breakfastMultiSelect.getAllSelectedOptions()).extracting(WebElement::getText).containsExactly("Onion gravy");
 
-		select.deselectAll();
-		assertThat(select.getAllSelectedOptions()).isEmpty();
+		breakfastMultiSelect.deselectAll();
+		assertThat(breakfastMultiSelect.getAllSelectedOptions()).isEmpty();
 	}
 }

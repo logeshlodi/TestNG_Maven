@@ -1,4 +1,4 @@
-package framework.pages;
+package io.github.logeshlodi.testng.framework.pages;
 
 import java.time.Duration;
 

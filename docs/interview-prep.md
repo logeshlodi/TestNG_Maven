@@ -24,14 +24,14 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 ## 1. TestNG annotations and execution order
 
 **Beginner**
-- *What is TestNG and why use it over JUnit 4?* A test framework for Java with suites in XML, groups, dependencies, data providers, parameters, parallel runs and listeners built in. JUnit 5 has caught up on many of these; TestNG is still common in Selenium frameworks. (`TestNG_AnnotationOrderExamples`)
+- *What is TestNG and why use it over JUnit 4?* A test framework for Java with suites in XML, groups, dependencies, data providers, parameters, parallel runs and listeners built in. JUnit 5 has caught up on many of these; TestNG is still common in Selenium frameworks. (`AnnotationOrderTest`)
 - *Order of the configuration annotations?* `@BeforeSuite` → `@BeforeTest` → `@BeforeClass` → `@BeforeMethod` → `@Test` → `@AfterMethod` → `@AfterClass` → `@AfterTest` → `@AfterSuite`. `@BeforeGroups`/`@AfterGroups` wrap the first and last test of a group.
 - *What is a `<test>` in testng.xml?* A block of classes inside a suite. `@BeforeTest` runs once per `<test>` block, not per method.
 
 **Intermediate**
-- *In what order do tests without priority run?* Alphabetically by method name, not in source order. (`TestNG_withoutPriorityExamples`)
+- *In what order do tests without priority run?* Alphabetically by method name, not in source order. (`WithoutPriorityTest`)
 - *Default priority?* 0. Lower runs first; negative values are allowed.
-- *Static block, constructor, `@BeforeSuite`, `@Test`: which prints first?* Static block (class loading), constructor (TestNG creates the instance), `@BeforeSuite`, then the test. (`interviewQuestions/Guess`)
+- *Static block, constructor, `@BeforeSuite`, `@Test`: which prints first?* Static block (class loading), constructor (TestNG creates the instance), `@BeforeSuite`, then the test. (`interview/ExecutionOrderQuizTest`)
 
 **Advanced**
 - *How does TestNG create test class instances?* One instance per class per `<test>` by default, shared by all its methods. Use `@Factory` to create several instances with different data.
@@ -44,11 +44,11 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 ## 2. Dependencies, groups and test selection
 
 **Beginner**
-- *`dependsOnMethods`?* Runs a test only after the named tests pass; if one fails, the dependent is skipped. (`TestNG_DependOnMethodExamples`)
-- *How do you run only smoke tests?* Put `groups = "Smoke"` on tests and `<include name="Smoke"/>` in the suite, or `-Dgroups=Smoke`. (`TestNG_GroupsExamples`, `TestNG_Groups.xml`)
+- *`dependsOnMethods`?* Runs a test only after the named tests pass; if one fails, the dependent is skipped. (`DependsOnMethodsTest`)
+- *How do you run only smoke tests?* Put `groups = "Smoke"` on tests and `<include name="Smoke"/>` in the suite, or `-Dgroups=Smoke`. (`GroupsTest`, `groups.xml`)
 
 **Intermediate**
-- *`alwaysRun = true`?* On a dependent test it runs even if the dependency failed; on `@After*` methods it runs even when tests failed or were skipped. (`TestNG_alwaysRunEnabledExamples`)
+- *`alwaysRun = true`?* On a dependent test it runs even if the dependency failed; on `@After*` methods it runs even when tests failed or were skipped. (`AlwaysRunEnabledTest`)
 - *`enabled = false` vs exclude in XML?* `enabled = false` switches it off everywhere; XML exclusion is per suite.
 - *Priority vs dependency?* Dependencies win: a dependent test waits for its dependency whatever its priority.
 
@@ -61,7 +61,7 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 ## 3. Assertions
 
 **Beginner**
-- *Hard vs soft assertion?* A hard assertion stops the test at the first failure. A soft assertion collects failures and reports them all at `assertAll()`. (`TestNG_AssertionExamples`)
+- *Hard vs soft assertion?* A hard assertion stops the test at the first failure. A soft assertion collects failures and reports them all at `assertAll()`. (`AssertionTest`)
 - *What happens if you forget `assertAll()`?* The test passes even though assertions failed.
 
 **Intermediate**
@@ -70,12 +70,12 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 
 **Advanced**
 - *Is a `SoftAssert` thread-safe?* Create one per test method, never share it as a field across parallel tests.
-- *How do you assert that code throws?* `assertThatThrownBy(() -> ...)` or `@Test(expectedExceptions = ...)`. (`TestNG_ExpectedExceptionsExamples`)
+- *How do you assert that code throws?* `assertThatThrownBy(() -> ...)` or `@Test(expectedExceptions = ...)`. (`ExpectedExceptionsTest`)
 
 ## 4. Data-driven testing
 
 **Beginner**
-- *`@DataProvider` vs `@Parameters`?* A data provider feeds many rows from code (or a file) into one test, running it once per row. `@Parameters` reads single values from testng.xml. (`TestNG_dataProviderExamples`, `TestNG_ParametersExamples`)
+- *`@DataProvider` vs `@Parameters`?* A data provider feeds many rows from code (or a file) into one test, running it once per row. `@Parameters` reads single values from testng.xml. (`DataProviderTest`, `ParametersTest`)
 - *Return type of a data provider?* `Object[][]` or `Iterator<Object[]>`.
 
 **Intermediate**
@@ -85,7 +85,7 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 - *Data provider in another class?* `dataProviderClass = X.class`; the method must be static unless TestNG can create the class.
 
 **Advanced**
-- *Reading Excel?* Apache POI (`XSSFWorkbook`), with `DataFormatter` so numbers come back as shown. (`TestNG_ExcelDataProviderExamples`)
+- *Reading Excel?* Apache POI (`XSSFWorkbook`), with `DataFormatter` so numbers come back as shown. (`ExcelDataProviderTest`)
 - *Excel vs CSV vs JSON?* CSV and JSON diff well in git and need no library; Excel suits data maintained by non-developers. Large data sets: stream rows with an `Iterator`.
 
 **Mistake:** real credentials in data providers or suite XML. They end up in git history. Use environment variables (`config.Settings`).
@@ -93,11 +93,11 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 ## 5. Listeners and retries
 
 **Beginner**
-- *What is a listener?* A class TestNG calls on events such as test start, pass, fail or skip. (`TestNG_ITestListenersExamples`)
+- *What is a listener?* A class TestNG calls on events such as test start, pass, fail or skip. (`LoggingTestListener`)
 - *How do you register one?* `<listeners>` in testng.xml, `@Listeners` on a class, or the `ServiceLoader` file.
 
 **Intermediate**
-- *How do you rerun failed tests?* `IRetryAnalyzer` on a test, an `IAnnotationTransformer` that adds it to every test, or run `testng-failed.xml` after the run. (`TestNG_RerunFailedTestCasesExamples`)
+- *How do you rerun failed tests?* `IRetryAnalyzer` on a test, an `IAnnotationTransformer` that adds it to every test, or run `testng-failed.xml` after the run. (`RerunFailedTest`)
 - *How are retried attempts reported?* Earlier attempts are skipped; only the last counts as pass or fail.
 
 **Advanced**
@@ -111,7 +111,7 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 - *How do you run tests in parallel?* `parallel="methods|classes|tests|instances"` and `thread-count` on `<suite>` or `<test>`. (`parallel.xml`)
 
 **Intermediate**
-- *`invocationCount` and `threadPoolSize`?* Run one test N times, optionally on several threads. (`TestNG_invocationCountExamples`, `TestNG_threadPoolSize_TimeoutExamples`)
+- *`invocationCount` and `threadPoolSize`?* Run one test N times, optionally on several threads. (`InvocationCountTest`, `ThreadPoolSizeTimeoutTest`)
 - *`timeOut` vs `invocationTimeOut`?* `timeOut` limits one run; `invocationTimeOut` limits all invocations together.
 
 **Advanced**
@@ -127,19 +127,19 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 - *`close()` vs `quit()`?* `close` closes the current window; `quit` ends the session and all windows.
 
 **Intermediate**
-- *CSS vs XPath?* CSS is shorter and usually faster; XPath can go up the tree and match text (`following-sibling`, `parent::`). (`WebTableExamples`)
-- *`//` vs `.//` inside an element?* `//` searches the whole page even from an element; `.//` searches inside it. (`DatePicker_KendoCalendar`)
-- *`getAttribute` in Selenium 4?* Deprecated. Use `getDomAttribute` for the HTML attribute or `getDomProperty` for the live value. (`EditFieldsExamples`)
+- *CSS vs XPath?* CSS is shorter and usually faster; XPath can go up the tree and match text (`following-sibling`, `parent::`). (`WebTableTest`)
+- *`//` vs `.//` inside an element?* `//` searches the whole page even from an element; `.//` searches inside it. (`DatePickerTest`)
+- *`getAttribute` in Selenium 4?* Deprecated. Use `getDomAttribute` for the HTML attribute or `getDomProperty` for the live value. (`EditFieldsTest`)
 
 **Advanced**
-- *Selenium Manager?* Built into Selenium 4.6+; finds or downloads the matching driver (and browser), so WebDriverManager and `System.setProperty("webdriver.chrome.driver")` are not needed. (`SimpleTest`)
+- *Selenium Manager?* Built into Selenium 4.6+; finds or downloads the matching driver (and browser), so WebDriverManager and `System.setProperty("webdriver.chrome.driver")` are not needed. (`FirstBrowserTest`)
 - *W3C WebDriver vs BiDi?* W3C is the classic request/response protocol; WebDriver BiDi adds two-way events (console logs, network) and is replacing CDP-only features.
 - *`DesiredCapabilities`?* Replaced by browser options (`ChromeOptions`) plus vendor blocks like `sauce:options`.
 
 ## 8. Waits and synchronisation
 
 **Beginner**
-- *Implicit vs explicit wait?* Implicit applies to every `findElement`; explicit waits for one condition. (`WaitExamples`)
+- *Implicit vs explicit wait?* Implicit applies to every `findElement`; explicit waits for one condition. (`WaitTest`)
 - *Why avoid `Thread.sleep`?* It always waits the full time and still fails when the app is slower.
 
 **Intermediate**
@@ -152,42 +152,42 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 
 ## 9. Alerts, frames, windows, shadow DOM, JavaScript
 
-- *Handle an alert?* `driver.switchTo().alert()`, then `accept`, `dismiss`, `getText`, `sendKeys`. Wait with `alertIsPresent()`. (`AlertExamples`)
+- *Handle an alert?* `driver.switchTo().alert()`, then `accept`, `dismiss`, `getText`, `sendKeys`. Wait with `alertIsPresent()`. (`AlertTest`)
 - *A "sweet alert"?* Plain HTML; find it like any element. `switchTo().alert()` throws `NoAlertPresentException`.
-- *Screenshot with an alert open?* WebDriver throws `UnhandledAlertException`; `java.awt.Robot` captures the whole screen. (`AlertSnap`)
-- *Frames?* Switch by index, name/id or element; `defaultContent()` for the top, `parentFrame()` one level up. (`FrameExamples`)
-- *Windows?* Save `getWindowHandle()`, loop `getWindowHandles()`, switch, `close()`, switch back. Selenium 4: `switchTo().newWindow(WindowType.TAB)`. (`WindowExamples`)
-- *Shadow DOM?* `element.getShadowRoot()` then CSS selectors; XPath is not supported inside a shadow root. (`ShadowDomExamples`)
-- *JavaScriptExecutor?* `executeScript` for reading values, scrolling, highlighting. Avoid JS clicks except as a last resort: they bypass what a real user would hit. (`JavaScriptExecutorExamples`)
+- *Screenshot with an alert open?* WebDriver throws `UnhandledAlertException`; `java.awt.Robot` captures the whole screen. (`AlertScreenshotTest`)
+- *Frames?* Switch by index, name/id or element; `defaultContent()` for the top, `parentFrame()` one level up. (`FrameTest`)
+- *Windows?* Save `getWindowHandle()`, loop `getWindowHandles()`, switch, `close()`, switch back. Selenium 4: `switchTo().newWindow(WindowType.TAB)`. (`WindowTest`)
+- *Shadow DOM?* `element.getShadowRoot()` then CSS selectors; XPath is not supported inside a shadow root. (`ShadowDomTest`)
+- *JavaScriptExecutor?* `executeScript` for reading values, scrolling, highlighting. Avoid JS clicks except as a last resort: they bypass what a real user would hit. (`JavaScriptExecutorTest`)
 
 ## 10. Files, browser options and screenshots
 
-- *Upload a file?* `sendKeys(absolutePath)` on `<input type="file">`; several files joined by `\n`. On a Grid add `LocalFileDetector`. (`UploadFileUsingFileDetector`, `UploadFiles`)
-- *Download a file?* Chrome `prefs` (`download.default_directory`) or a Firefox profile; wait for the file, don't sleep. On a Grid: `setEnableDownloads(true)` then `getDownloadedFiles()` and `downloadFile()`. (`DownloadFiles`, `DownloadPDF`, `DownloadFiles2`)
+- *Upload a file?* `sendKeys(absolutePath)` on `<input type="file">`; several files joined by `\n`. On a Grid add `LocalFileDetector`. (`MultipleFileUploadTest`, `FileUploadTest`)
+- *Download a file?* Chrome `prefs` (`download.default_directory`) or a Firefox profile; wait for the file, don't sleep. On a Grid: `setEnableDownloads(true)` then `getDownloadedFiles()` and `downloadFile()`. (`ChromeDownloadTest`, `FirefoxPdfDownloadTest`, `GridDownloadTest`)
 - *Headless?* `--headless=new` (Chrome, Edge) or `-headless` (Firefox). `setHeadless()` was removed.
-- *Block notifications?* `--disable-notifications` only hides the bubble; the content-setting preference really blocks it. (`DisableChromeNotification`)
-- *Test a mobile layout?* Chrome `mobileEmulation`; the page needs a viewport meta tag or it lays out at 980px. (`SetDeviceMode`)
+- *Block notifications?* `--disable-notifications` only hides the bubble; the content-setting preference really blocks it. (`DisableChromeNotificationsTest`)
+- *Test a mobile layout?* Chrome `mobileEmulation`; the page needs a viewport meta tag or it lays out at 980px. (`DeviceEmulationTest`)
 
 ## 11. Framework design
 
 **Intermediate**
-- *Page Object Model?* One class per page with locators and business actions; tests read like steps and locator changes live in one place. (`framework/pages`, `PageObjectExamples`)
+- *Page Object Model?* One class per page with locators and business actions; tests read like steps and locator changes live in one place. (`framework/pages`, `PageObjectTest`)
 - *Fluent page objects?* Methods return a page, so calls chain: `login.open(url).signInAs(u, p)`.
 - *Page Factory (`@FindBy`)?* Still works but is discouraged by the Selenium team (stale proxies, hidden waits). Plain `By` fields are clearer.
 
 **Advanced**
 - *Patterns in this framework?* Factory (`DriverFactory`), Strategy (`BrowserType`), Template Method (`BaseTest` hooks), Observer (listeners), Singleton-style lazy server (`LocalSite`), configuration over code (`Settings`).
 - *Where should secrets live?* Environment variables or a secret manager, injected by CI. Never in code, XML or properties in git. (`config/Settings`)
-- *Wrapper/keyword frameworks vs page objects?* Wrappers centralise logging and screenshots per action but lead to long procedural tests; page objects model the app. Many frameworks combine both. (`myDriver/GenericWrapper`)
+- *Wrapper/keyword frameworks vs page objects?* Wrappers centralise logging and screenshots per action but lead to long procedural tests; page objects model the app. Many frameworks combine both. (`driver/GenericWrapper`)
 - *What made the old wrapper fragile?* A static shared driver (breaks parallel runs) and catch-and-print blocks (failed steps passed).
 
 ## 12. Selenium Grid, Docker and cloud
 
-- *What is Selenium Grid 4?* A router, distributor, session map and nodes; the hub mode bundles them. Tests use `RemoteWebDriver` with the Grid URL. (`gridScript/CrystalCruises`)
+- *What is Selenium Grid 4?* A router, distributor, session map and nodes; the hub mode bundles them. Tests use `RemoteWebDriver` with the Grid URL. (`grid/GridLinkCountTest`)
 - *How do you start one locally?* `docker compose up -d` with `docker-compose.yml` (hub plus Chrome and Firefox nodes).
-- *Which node ran my session?* Grid 4's GraphQL endpoint: `{ session(id: "...") { nodeUri } }`. The Grid 3 `/grid/api/testsession` endpoint is gone. (`challenge/SampleTest`)
+- *Which node ran my session?* Grid 4's GraphQL endpoint: `{ session(id: "...") { nodeUri } }`. The Grid 3 `/grid/api/testsession` endpoint is gone. (`challenges/GridNodeLookupTest`)
 - *Why `--shm-size=2g`?* Chrome crashes with Docker's default 64 MB shared memory.
-- *Cloud providers?* Sauce Labs, BrowserStack, LambdaTest: same RemoteWebDriver, a vendor capability block, credentials from secrets. (`gridScript/JqueryUi`)
+- *Cloud providers?* Sauce Labs, BrowserStack, LambdaTest: same RemoteWebDriver, a vendor capability block, credentials from secrets. (`grid/SauceLabsFrameTest`)
 - *Grid vs cloud trade-off?* Grid is free and fast on your network but you maintain it; cloud gives many browser/OS/device combinations, videos and logs, at a cost and with network latency.
 
 ## 13. Maven, CI/CD and reporting
@@ -201,8 +201,8 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 
 ## 14. Database testing
 
-- *Why check the database after a UI action?* To prove the data was stored correctly, not just shown. (`dataBaseTesting/CreateLead`)
-- *`Statement` vs `PreparedStatement`?* `PreparedStatement` binds values, preventing SQL injection and allowing query plan reuse. (`DataBaseConnectionTest`)
+- *Why check the database after a UI action?* To prove the data was stored correctly, not just shown. (`database/CreateEmployeeDatabaseTest`)
+- *`Statement` vs `PreparedStatement`?* `PreparedStatement` binds values, preventing SQL injection and allowing query plan reuse. (`InMemoryDatabaseTest`)
 - *Database tests without a shared server?* In-memory H2 for logic; Testcontainers for a real MySQL in Docker.
 - *Closing connections?* try-with-resources.
 

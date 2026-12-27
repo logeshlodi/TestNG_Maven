@@ -1,4 +1,4 @@
-package gridScript;
+package io.github.logeshlodi.testng.grid;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,9 +12,9 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
-import config.Settings;
-import framework.BrowserType;
-import support.Site;
+import io.github.logeshlodi.testng.config.Settings;
+import io.github.logeshlodi.testng.framework.BrowserType;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Running a test on Selenium Grid with {@link RemoteWebDriver}: same WebDriver API, the browser runs
@@ -28,7 +28,7 @@ import support.Site;
  * the Grid must be able to reach this machine: run it with host networking (see
  * {@code docker-compose.yml}) or set {@code SITE_HOST} to an address the Grid can reach.
  */
-public class CrystalCruises {
+public class GridLinkCountTest {
 
 	@Test(groups = "grid")
 	public void countLinksOnGrid() throws Exception {
@@ -40,10 +40,10 @@ public class CrystalCruises {
 		RemoteWebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
 		try {
 			driver.get(Site.page("https://the-internet.herokuapp.com/", "theinternet/index.html"));
-			List<WebElement> links = driver.findElements(By.cssSelector("#content ul li a"));
-			System.out.println("Links: " + links.size() + " on " + driver.getCurrentUrl()
+			List<WebElement> exampleLinks = driver.findElements(By.cssSelector("#content ul li a"));
+			System.out.println("Links: " + exampleLinks.size() + " on " + driver.getCurrentUrl()
 					+ " (session " + driver.getSessionId() + ")");
-			assertThat(links).hasSizeGreaterThanOrEqualTo(10);
+			assertThat(exampleLinks).hasSizeGreaterThanOrEqualTo(10);
 		} finally {
 			driver.quit();
 		}

@@ -1,4 +1,4 @@
-package config;
+package io.github.logeshlodi.testng.config;
 
 /**
  * One place to read settings and secrets.

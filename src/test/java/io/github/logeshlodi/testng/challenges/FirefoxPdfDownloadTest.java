@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -20,9 +20,9 @@ import org.testng.SkipException;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.Test;
 
-import framework.BrowserType;
-import framework.DriverFactory;
-import support.Site;
+import io.github.logeshlodi.testng.framework.BrowserType;
+import io.github.logeshlodi.testng.framework.DriverFactory;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Saving a PDF with Firefox instead of opening it in the built-in viewer, using a Firefox profile.
@@ -36,20 +36,20 @@ import support.Site;
  * the click scrolls the button clear of them first (see {@link #clickPastAdverts}), and clicks
  * again when an advert took the click and no file came.
  */
-public class DownloadPDF {
+public class FirefoxPdfDownloadTest {
 
 	@Test
-	public void downloadPDF() throws Exception {
+	public void downloadPdfWithFirefoxProfile() throws Exception {
 		if (DriverFactory.remote()) {
 			throw new SkipException("Local Firefox only: the file lands on the machine that runs the browser");
 		}
-		Path folder = Files.createDirectories(Path.of("target", "downloads", "firefox").toAbsolutePath());
-		Path expected = folder.resolve("sample.pdf");
-		Files.deleteIfExists(expected);
+		Path downloadFolder = Files.createDirectories(Path.of("target", "downloads", "firefox").toAbsolutePath());
+		Path expectedFile = downloadFolder.resolve("sample.pdf");
+		Files.deleteIfExists(expectedFile);
 
 		FirefoxProfile profile = new FirefoxProfile();
 		profile.setPreference("browser.download.folderList", 2);        // 2 = use the folder below
-		profile.setPreference("browser.download.dir", folder.toString());
+		profile.setPreference("browser.download.dir", downloadFolder.toString());
 		profile.setPreference("browser.helperApps.neverAsk.saveToDisk", "application/pdf");
 		profile.setPreference("pdfjs.disabled", true);                  // don't open PDFs in the browser
 
@@ -59,18 +59,18 @@ public class DownloadPDF {
 		var driver = DriverFactory.start(options);
 		// An advert can take the click (a full-page "vignette" advert opens instead of the download),
 		// so open the page again and click once more if no file came.
-		for (int attempt = 1; attempt <= 3 && !downloaded(expected); attempt++) {
+		for (int attempt = 1; attempt <= 3 && !downloaded(expectedFile); attempt++) {
 			driver.get(Site.page("https://letcode.in/file", "letcode/file.html"));
 			clickPastAdverts(driver, driver.findElement(By.id("pdf")));
 			try {
-				new FluentWait<>(expected).withTimeout(Duration.ofSeconds(15)).pollingEvery(Duration.ofMillis(250))
-						.until(DownloadPDF::downloaded);
+				new FluentWait<>(expectedFile).withTimeout(Duration.ofSeconds(15)).pollingEvery(Duration.ofMillis(250))
+						.until(FirefoxPdfDownloadTest::downloaded);
 			} catch (TimeoutException noFileYet) {
 				System.out.println("No file after click " + attempt + " (on " + driver.getCurrentUrl() + "), trying again");
 			}
 		}
-		assertThat(expected).as("downloaded PDF").isNotEmptyFile();
-		assertThat(Files.readAllBytes(expected)).startsWith("%PDF".getBytes());
+		assertThat(expectedFile).as("downloaded PDF").isNotEmptyFile();
+		assertThat(Files.readAllBytes(expectedFile)).startsWith("%PDF".getBytes());
 	}
 
 	/** Firefox makes an empty file first and fills it when the download ends. */
@@ -83,16 +83,16 @@ public class DownloadPDF {
 	 * Scroll the button to the middle of the window and try again for a few seconds; as a last
 	 * resort click it with JavaScript, which skips the "is it covered?" check a real click makes.
 	 */
-	static void clickPastAdverts(WebDriver driver, WebElement element) {
+	static void clickPastAdverts(WebDriver driver, WebElement button) {
 		try {
 			new WebDriverWait(driver, Duration.ofSeconds(10)).ignoring(ElementClickInterceptedException.class)
-					.until(d -> {
-						((JavascriptExecutor) d).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
-						element.click();
+					.until(browser -> {
+						((JavascriptExecutor) browser).executeScript("arguments[0].scrollIntoView({block: 'center'});", button);
+						button.click();
 						return true;
 					});
 		} catch (TimeoutException stillCovered) {
-			((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+			((JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
 		}
 	}
 

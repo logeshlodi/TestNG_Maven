@@ -5,29 +5,29 @@
   LeafGround, selenium.dev's test pages, jQuery UI, LetCode). PRACTICE_SITE=local runs the same tests
   on the local copies in src/test/resources/site instead (no internet needed; the PR checks do this).
   Chrome by default; set BROWSER=firefox or BROWSER=edge, HEADLESS=true/false, or GRID_URL to run on a Grid.
-  challenge.AlertSnap needs a screen, so it has its own suite: desktop.xml.
+  challenges.AlertScreenshotTest needs a screen, so it has its own suite: desktop.xml.
 -->
 <suite name="Browser examples">
   <test name="Selenium basics">
     <classes>
-      <class name="TestNG_Maven.SimpleTest"/>
-      <class name="TestNG_SeleniumExamples.AlertExamples"/>
-      <class name="TestNG_SeleniumExamples.ButtonExamples"/>
-      <class name="TestNG_SeleniumExamples.DropDownExamples"/>
-      <class name="TestNG_SeleniumExamples.EditFieldsExamples"/>
-      <class name="TestNG_SeleniumExamples.WaitExamples"/>
-      <class name="TestNG_SeleniumExamples.FrameExamples"/>
-      <class name="TestNG_SeleniumExamples.WindowExamples"/>
-      <class name="TestNG_SeleniumExamples.WebTableExamples"/>
-      <class name="TestNG_SeleniumExamples.ShadowDomExamples"/>
-      <class name="TestNG_SeleniumExamples.JavaScriptExecutorExamples"/>
+      <class name="io.github.logeshlodi.testng.browser.FirstBrowserTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.AlertTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.ButtonTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.DropdownTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.EditFieldsTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.WaitTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.FrameTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.WindowTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.WebTableTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.ShadowDomTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.JavaScriptExecutorTest"/>
     </classes>
   </test>
   <test name="TestNG features with a browser">
     <classes>
-      <class name="TestNGBasics.TestNG_dataProviderExamples"/>
-      <class name="TestNGBasics.TestNG_invocationCountExamples"/>
-      <class name="TestNGBasics.TestNG_threadPoolSize_TimeoutExamples">
+      <class name="io.github.logeshlodi.testng.basics.DataProviderTest"/>
+      <class name="io.github.logeshlodi.testng.basics.InvocationCountTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ThreadPoolSizeTimeoutTest">
         <methods>
           <include name="dropDown"/>
           <include name="dropDownOnFourThreads"/>
@@ -38,24 +38,24 @@
   </test>
   <test name="Challenges">
     <classes>
-      <class name="challenge.DatePicker_KendoCalendar"/>
-      <class name="challenge.DownloadFiles"/>
-      <class name="challenge.DisableChromeNotification"/>
-      <class name="challenge.UploadFileUsingFileDetector"/>
-      <class name="challenge.ZoomPage"/>
-      <class name="TestNG_Maven.SetDeviceMode"/>
-      <class name="TestNG_Maven.UploadFiles">
+      <class name="io.github.logeshlodi.testng.challenges.DatePickerTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.ChromeDownloadTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.DisableChromeNotificationsTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.MultipleFileUploadTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.ZoomPageTest"/>
+      <class name="io.github.logeshlodi.testng.browser.DeviceEmulationTest"/>
+      <class name="io.github.logeshlodi.testng.browser.FileUploadTest">
         <methods><include name="uploadWithHeadlessChrome"/></methods>
       </class>
     </classes>
   </test>
   <test name="Framework: page objects and wrapper">
     <classes>
-      <class name="TestNG_SeleniumExamples.PageObjectExamples"/>
-      <class name="myDriver.WrapperExamples"/>
+      <class name="io.github.logeshlodi.testng.selenium.PageObjectTest"/>
+      <class name="io.github.logeshlodi.testng.driver.WrapperTest"/>
     </classes>
   </test>
   <suite-files>
-    <suite-file path="TestNG_Parameters.xml"/>
+    <suite-file path="parameters.xml"/>
   </suite-files>
 </suite>

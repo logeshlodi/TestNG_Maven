@@ -4,8 +4,8 @@
 <suite name="Firefox examples">
   <test name="Firefox profile">
     <classes>
-      <class name="challenge.DownloadPDF"/>
-      <class name="TestNG_Maven.UploadFiles">
+      <class name="io.github.logeshlodi.testng.challenges.FirefoxPdfDownloadTest"/>
+      <class name="io.github.logeshlodi.testng.browser.FileUploadTest">
         <methods><include name="uploadWithFirefox"/></methods>
       </class>
     </classes>

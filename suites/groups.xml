@@ -9,7 +9,7 @@
 			</run>
 		</groups>
 		<classes>
-			<class name="TestNGBasics.TestNG_GroupsExamples" />
+			<class name="io.github.logeshlodi.testng.basics.GroupsTest" />
 		</classes>
 	</test> <!-- Test -->
 </suite> <!-- Suite -->

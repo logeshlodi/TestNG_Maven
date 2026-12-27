@@ -7,11 +7,11 @@
 <suite name="Selenium Grid" parallel="classes" thread-count="2">
   <test name="Grid">
     <classes>
-      <class name="gridScript.CrystalCruises"/>
-      <class name="gridScript.Leaftaps"/>
-      <class name="challenge.DownloadFiles2"/>
-      <class name="challenge.SampleTest"/>
-      <class name="challenge.SampleTestHttpClient5"/>
+      <class name="io.github.logeshlodi.testng.grid.GridLinkCountTest"/>
+      <class name="io.github.logeshlodi.testng.grid.GridFirefoxLoginTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.GridDownloadTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.GridNodeLookupTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.GridNodeLookupHttpClient5Test"/>
     </classes>
   </test>
 </suite>

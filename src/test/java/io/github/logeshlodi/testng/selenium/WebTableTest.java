@@ -1,4 +1,4 @@
-package TestNG_SeleniumExamples;
+package io.github.logeshlodi.testng.selenium;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -8,7 +8,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Reading a web table: count rows, read a column, and find a cell by the text in another cell.
@@ -17,7 +17,7 @@ import support.BaseTest;
  * Email, Due, Web Site, Action), a public practice table, instead of a course table that only
  * existed in the local practice site. The sum is now of the "Due" amounts.
  */
-public class WebTableExamples extends BaseTest {
+public class WebTableTest extends BaseTest {
 
 	@Test
 	public void readTable() {
@@ -31,12 +31,12 @@ public class WebTableExamples extends BaseTest {
 		assertThat(lastNames).contains("Doe");
 
 		// XPath axes: the Due cell (3 cells on) in the row whose first cell is "Bach"
-		String due = driver.findElement(
+		String bachDue = driver.findElement(
 				By.xpath("//table[@id='table1']//td[text()='Bach']/following-sibling::td[3]")).getText();
-		assertThat(due).isEqualTo("$51.00");
+		assertThat(bachDue).isEqualTo("$51.00");
 
 		double totalDue = driver.findElements(By.cssSelector("#table1 tbody td:nth-child(4)"))
-				.stream().mapToDouble(td -> Double.parseDouble(td.getText().replace("$", ""))).sum();
+				.stream().mapToDouble(dueCell -> Double.parseDouble(dueCell.getText().replace("$", ""))).sum();
 		assertThat(totalDue).isEqualTo(251.0);
 	}
 }

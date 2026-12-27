@@ -5,17 +5,17 @@ and what it costs.
 
 ```
 TestNG_Maven/
-├── src/main/java            reusable framework code
+├── src/main/java            reusable framework code (packages under io.github.logeshlodi.testng)
 │   ├── config/Settings      environment variable → -D property → default
 │   ├── framework/
 │   │   ├── BrowserType      Chrome / Firefox / Edge options (Strategy)
 │   │   ├── DriverFactory    one WebDriver per thread, local or Grid (Factory + ThreadLocal)
 │   │   └── pages/           BasePage, LoginPage, DropdownPage (Page Object Model)
-│   └── myDriver/            keyword-style wrapper (older style, kept for comparison)
+│   └── driver/              keyword-style wrapper (older style, kept for comparison)
 ├── src/test/java            lessons and tests, in learning order
 │   └── support/             Site (live or local), LocalSite (web server for the copies), BaseTest, screenshot listener
 ├── src/test/resources       local copies of the live practice pages, Excel test data
-├── TestNG XML Folder/       suites: offline, browser, grid, cloud, per topic
+├── suites/                  suites: offline, browser, grid, cloud, per topic
 └── docker-compose.yml       Selenium Grid 4 with Chrome and Firefox nodes
 ```
 
@@ -57,7 +57,7 @@ the test drives page objects → a listener saves a screenshot if it fails → `
   Split large pages into components (header, search box).
 - **Maintainability:** keep assertions in tests, not in page objects, so pages stay reusable.
 
-## Keyword wrapper (`myDriver.GenericWrapper`)
+## Keyword wrapper (`driver.GenericWrapper`)
 
 - **Why it exists:** many teams start with one method per action that logs and screenshots every step.
 - **When not to:** as the only layer in a large suite: tests become long lists of locators.
@@ -74,7 +74,7 @@ the test drives page objects → a listener saves a screenshot if it fails → `
 - **Both, always in step:** the copies mirror the live pages' ids and texts, and `live-sites.yml`
   runs every suite on the live sites on pull requests that change tests and every week, so a
   copy that drifts from its site shows up. In December 2026 the browser examples had run only on
-  pages that existed nowhere else; see [LIVE-SITES.md](LIVE-SITES.md).
+  pages that existed nowhere else; see [live-sites.md](live-sites.md).
 - **Enterprise equivalent:** dedicated test environments, service virtualisation (WireMock), and
   containers started per run (Testcontainers), plus a smoke run against the real environment.
 

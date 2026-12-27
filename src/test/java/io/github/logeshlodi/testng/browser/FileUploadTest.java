@@ -1,4 +1,4 @@
-package TestNG_Maven;
+package io.github.logeshlodi.testng.browser;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -20,9 +20,9 @@ import org.openqa.selenium.remote.RemoteWebDriver;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
-import framework.BrowserType;
-import framework.DriverFactory;
-import support.Site;
+import io.github.logeshlodi.testng.framework.BrowserType;
+import io.github.logeshlodi.testng.framework.DriverFactory;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * File upload three ways: local Chrome, local Firefox, and a remote browser on BrowserStack.
@@ -41,7 +41,7 @@ import support.Site;
  * site. The Firefox way was switched off ({@code enabled = false}); it now starts headless on CI
  * like the others and runs in {@code firefox.xml}.
  */
-public class UploadFiles {
+public class FileUploadTest {
 
 	// BrowserStack browsers can't reach the local practice site on your machine without a tunnel,
 	// so the cloud run always uses the public upload page.
@@ -50,7 +50,7 @@ public class UploadFiles {
 	@Test
 	public void uploadWithHeadlessChrome() {
 		if (DriverFactory.remote()) {
-			throw new SkipException("Shows a local browser; the Grid run is covered by UploadFileUsingFileDetector");
+			throw new SkipException("Shows a local browser; the Grid run is covered by MultipleFileUploadTest");
 		}
 		ChromeOptions options = new ChromeOptions();
 		options.addArguments("--headless=new");
@@ -66,7 +66,7 @@ public class UploadFiles {
 	@Test(description = "Same flow in Firefox (needs Firefox installed)")
 	public void uploadWithFirefox() {
 		if (DriverFactory.remote()) {
-			throw new SkipException("Shows a local browser; the Grid run is covered by UploadFileUsingFileDetector");
+			throw new SkipException("Shows a local browser; the Grid run is covered by MultipleFileUploadTest");
 		}
 		FirefoxOptions options = BrowserType.firefoxOptions(DriverFactory.headless());
 		RemoteWebDriver driver = new FirefoxDriver(options);
@@ -80,19 +80,19 @@ public class UploadFiles {
 
 	@Test(groups = "cloud")
 	public void uploadOnBrowserStack() throws Exception {
-		if (!Cred.available()) {
+		if (!BrowserStackConfig.available()) {
 			throw new SkipException("Set BROWSERSTACK_USERNAME and BROWSERSTACK_ACCESS_KEY to run on BrowserStack");
 		}
 		ChromeOptions options = new ChromeOptions();
-		Map<String, Object> bstack = new HashMap<>();
-		bstack.put("os", "Windows");
-		bstack.put("osVersion", "11");
-		bstack.put("userName", Cred.username());
-		bstack.put("accessKey", Cred.accessKey());
-		bstack.put("sessionName", "TestNG_Maven file upload");
-		options.setCapability("bstack:options", bstack);
+		Map<String, Object> browserStackOptions = new HashMap<>();
+		browserStackOptions.put("os", "Windows");
+		browserStackOptions.put("osVersion", "11");
+		browserStackOptions.put("userName", BrowserStackConfig.username());
+		browserStackOptions.put("accessKey", BrowserStackConfig.accessKey());
+		browserStackOptions.put("sessionName", "TestNG_Maven file upload");
+		options.setCapability("bstack:options", browserStackOptions);
 
-		RemoteWebDriver driver = new RemoteWebDriver(URI.create(Cred.HUB).toURL(), options);
+		RemoteWebDriver driver = new RemoteWebDriver(URI.create(BrowserStackConfig.HUB).toURL(), options);
 		driver.setFileDetector(new LocalFileDetector());
 		try {
 			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -107,10 +107,10 @@ public class UploadFiles {
 
 	private void uploadToPracticeSite(RemoteWebDriver driver) {
 		driver.get(Site.page(PUBLIC_UPLOAD_PAGE, "theinternet/upload.html"));
-		WebElement input = driver.findElement(By.id("file-upload"));
-		input.sendKeys(sampleFile());
+		WebElement fileInput = driver.findElement(By.id("file-upload"));
+		fileInput.sendKeys(sampleFile());
 		// Browsers show a chosen file as "C:\fakepath\<name>" so pages never see your folders.
-		assertThat(input.getDomProperty("value")).endsWith("sample-upload-1.png");
+		assertThat(fileInput.getDomProperty("value")).endsWith("sample-upload-1.png");
 	}
 
 	private String sampleFile() {

@@ -3,10 +3,10 @@
 <suite name="Suite">
   <test thread-count="5" name="Test">
     <classes>
-      <class name="TestNG_SeleniumExamples.AlertExamples"/>
-      <class name="TestNG_SeleniumExamples.EditFieldsExamples"/>
-      <class name="TestNG_SeleniumExamples.DropDownExamples"/>
-      <class name="TestNG_SeleniumExamples.ButtonExamples"/>
+      <class name="io.github.logeshlodi.testng.selenium.AlertTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.EditFieldsTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.DropdownTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.ButtonTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

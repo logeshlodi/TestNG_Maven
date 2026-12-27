@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,7 +11,7 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Uploading several files at once: join the absolute paths with a newline in one {@code sendKeys}.
@@ -24,20 +24,20 @@ import support.BaseTest;
  * names of the chosen files from the input's {@code files} list and does not press "Go!", so
  * nothing is sent to the site. It used to open a page that only existed in the local practice site.
  */
-public class UploadFileUsingFileDetector extends BaseTest {
+public class MultipleFileUploadTest extends BaseTest {
 
 	@Test
-	public void upload() {
+	public void uploadTwoFiles() {
 		driver.get(page("https://www.selenium.dev/selenium/web/upload.html", "seleniumdev/upload.html"));
-		WebElement input = driver.findElement(By.id("upload"));
+		WebElement fileInput = driver.findElement(By.id("upload"));
 
-		String first = new File("files/sample-upload-1.png").getAbsolutePath();
-		String second = new File("files/sample-upload-2.png").getAbsolutePath();
-		input.sendKeys(first + "\n" + second);
+		String firstFile = new File("files/sample-upload-1.png").getAbsolutePath();
+		String secondFile = new File("files/sample-upload-2.png").getAbsolutePath();
+		fileInput.sendKeys(firstFile + "\n" + secondFile);
 
 		@SuppressWarnings("unchecked")
-		List<String> chosen = (List<String>) ((JavascriptExecutor) driver)
-				.executeScript("return Array.from(arguments[0].files).map(f => f.name);", input);
-		assertThat(chosen).containsExactly("sample-upload-1.png", "sample-upload-2.png");
+		List<String> chosenFileNames = (List<String>) ((JavascriptExecutor) driver)
+				.executeScript("return Array.from(arguments[0].files).map(f => f.name);", fileInput);
+		assertThat(chosenFileNames).containsExactly("sample-upload-1.png", "sample-upload-2.png");
 	}
 }

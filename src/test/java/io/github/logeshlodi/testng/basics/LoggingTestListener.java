@@ -1,4 +1,4 @@
-package TestNGBasics;
+package io.github.logeshlodi.testng.basics;
 
 import org.testng.ITestContext;
 import org.testng.ITestListener;
@@ -10,7 +10,7 @@ import org.testng.ITestResult;
  * {@code META-INF/services/org.testng.ITestNGListener}. Real uses: screenshots on failure, logging,
  * reporting to a dashboard. See {@code support.ScreenshotOnFailureListener}.
  */
-public class TestNG_ITestListenersExamples implements ITestListener {
+public class LoggingTestListener implements ITestListener {
 
 	@Override
 	public void onTestStart(ITestResult result) {

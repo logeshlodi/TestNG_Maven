@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,7 +11,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Picking a day in a table-based date picker, the way Kendo UI, jQuery UI and many other widget
@@ -24,9 +24,10 @@ import support.BaseTest;
  * jQuery UI's date picker demo ({@code jqueryui.com/resources/demos/datepicker/default.html}), the
  * best-known table-based picker: click the field, and the calendar is a
  * {@code table.ui-datepicker-calendar} with one link per day. It used to open a page that only
- * existed in the local practice site. The class keeps its name so the roadmap still finds it.
+ * existed in the local practice site. Dec 2026 naming pass: the class, once
+ * {@code DatePicker_KendoCalendar}, is now named for the topic.
  */
-public class DatePicker_KendoCalendar extends BaseTest {
+public class DatePickerTest extends BaseTest {
 
 	@Test
 	public void selectDateFromCalendar() {
@@ -40,11 +41,11 @@ public class DatePicker_KendoCalendar extends BaseTest {
 	}
 
 	private void selectDay(String day) {
-		WebElement table = new WebDriverWait(driver, Duration.ofSeconds(10))
+		WebElement calendar = new WebDriverWait(driver, Duration.ofSeconds(10))
 				.until(ExpectedConditions.visibilityOfElementLocated(By.className("ui-datepicker-calendar")));
 
 		// ".//" searches inside this table; "//" would search the whole page.
-		List<WebElement> cells = table.findElements(By.xpath(".//td"));
+		List<WebElement> cells = calendar.findElements(By.xpath(".//td"));
 		for (WebElement cell : cells) {
 			if (cell.getText().equals(day)) {
 				cell.findElement(By.tagName("a")).click();

@@ -1,4 +1,4 @@
-package TestNG_SeleniumExamples;
+package io.github.logeshlodi.testng.selenium;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -12,7 +12,7 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Waits. The page adds "Hello World!" about 5 seconds after you press Start.
@@ -31,7 +31,7 @@ import support.BaseTest;
  * fact"), the public page the local copy was modelled on; the wait limit went from 5 to 15 seconds
  * because the live page takes 5.
  */
-public class WaitExamples extends BaseTest {
+public class WaitTest extends BaseTest {
 
 	private static final String DYNAMIC_LOADING = "https://the-internet.herokuapp.com/dynamic_loading/2";
 
@@ -40,10 +40,10 @@ public class WaitExamples extends BaseTest {
 		driver.get(page(DYNAMIC_LOADING, "theinternet/dynamic_loading/2.html"));
 		driver.findElement(By.cssSelector("#start button")).click();
 
-		WebElement finish = new WebDriverWait(driver, Duration.ofSeconds(15))
+		WebElement finishMessage = new WebDriverWait(driver, Duration.ofSeconds(15))
 				.until(ExpectedConditions.visibilityOfElementLocated(By.id("finish")));
 
-		assertThat(finish.getText()).isEqualTo("Hello World!");
+		assertThat(finishMessage.getText()).isEqualTo("Hello World!");
 	}
 
 	@Test
@@ -51,15 +51,15 @@ public class WaitExamples extends BaseTest {
 		driver.get(page(DYNAMIC_LOADING, "theinternet/dynamic_loading/2.html"));
 		driver.findElement(By.cssSelector("#start button")).click();
 
-		String text = new FluentWait<>(driver)
+		String finishText = new FluentWait<>(driver)
 				.withTimeout(Duration.ofSeconds(15))
 				.pollingEvery(Duration.ofMillis(200))
 				.ignoring(NoSuchElementException.class)
-				.until(d -> {
-					WebElement el = d.findElement(By.id("finish"));
-					return el.isDisplayed() ? el.getText() : null;
+				.until(browser -> {
+					WebElement finishElement = browser.findElement(By.id("finish"));
+					return finishElement.isDisplayed() ? finishElement.getText() : null;
 				});
 
-		assertThat(text).isEqualTo("Hello World!");
+		assertThat(finishText).isEqualTo("Hello World!");
 	}
 }

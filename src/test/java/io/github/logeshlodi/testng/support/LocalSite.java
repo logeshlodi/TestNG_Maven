@@ -1,4 +1,4 @@
-package support;
+package io.github.logeshlodi.testng.support;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,7 +10,7 @@ import java.util.Map;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
-import config.Settings;
+import io.github.logeshlodi.testng.config.Settings;
 
 /**
  * A tiny web server, started inside the test JVM, that serves the practice pages in
@@ -37,7 +37,7 @@ import config.Settings;
  */
 public final class LocalSite {
 
-	private static final Map<String, String> TYPES = Map.of(
+	private static final Map<String, String> CONTENT_TYPES = Map.of(
 			"html", "text/html; charset=utf-8",
 			"css", "text/css; charset=utf-8",
 			"txt", "text/plain; charset=utf-8",
@@ -92,8 +92,8 @@ public final class LocalSite {
 				&& LocalSite.class.getResource("/site" + path + ".html") != null) {
 			path = path + ".html"; // "/theinternet/windows/new" -> "/theinternet/windows/new.html"
 		}
-		try (InputStream in = LocalSite.class.getResourceAsStream("/site" + path)) {
-			if (in == null) {
+		try (InputStream pageStream = LocalSite.class.getResourceAsStream("/site" + path)) {
+			if (pageStream == null) {
 				send(exchange, 404, "text/plain", ("Not found: " + path).getBytes());
 				return;
 			}
@@ -103,15 +103,15 @@ public final class LocalSite {
 				exchange.getResponseHeaders().add("Content-Disposition",
 						"attachment; filename=\"" + path.substring(path.lastIndexOf('/') + 1) + "\"");
 			}
-			send(exchange, 200, TYPES.getOrDefault(extension, "application/octet-stream"), in.readAllBytes());
+			send(exchange, 200, CONTENT_TYPES.getOrDefault(extension, "application/octet-stream"), pageStream.readAllBytes());
 		}
 	}
 
 	private static void send(HttpExchange exchange, int status, String type, byte[] body) throws IOException {
 		exchange.getResponseHeaders().add("Content-Type", type);
 		exchange.sendResponseHeaders(status, body.length);
-		try (OutputStream out = exchange.getResponseBody()) {
-			out.write(body);
+		try (OutputStream responseBody = exchange.getResponseBody()) {
+			responseBody.write(body);
 		}
 	}
 }

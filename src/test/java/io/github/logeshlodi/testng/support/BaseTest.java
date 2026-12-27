@@ -1,11 +1,11 @@
-package support;
+package io.github.logeshlodi.testng.support;
 
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 
-import framework.DriverFactory;
+import io.github.logeshlodi.testng.framework.DriverFactory;
 
 /**
  * Parent class for browser tests: a fresh browser before every test method, closed after it.

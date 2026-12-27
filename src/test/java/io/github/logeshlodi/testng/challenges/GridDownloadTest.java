@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -16,8 +16,8 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
-import config.Settings;
-import support.Site;
+import io.github.logeshlodi.testng.config.Settings;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Downloading a file on a remote (Selenium Grid) browser.
@@ -32,19 +32,19 @@ import support.Site;
  * the download page the Selenium project keeps for its documentation, instead of a file that only
  * existed in the local practice site.
  */
-public class DownloadFiles2 {
+public class GridDownloadTest {
 
 	@Test(groups = "grid")
-	public void downloadFiles() throws Exception {
+	public void downloadOnGrid() throws Exception {
 		String gridUrl = Settings.get("GRID_URL");
 		if (gridUrl == null) {
 			throw new SkipException("Set GRID_URL (for example http://localhost:4444) to run this Grid example");
 		}
 
 		ChromeOptions options = new ChromeOptions();
-		Map<String, Object> prefs = new HashMap<>();
-		prefs.put("safebrowsing.enabled", false);
-		options.setExperimentalOption("prefs", prefs);
+		Map<String, Object> chromePrefs = new HashMap<>();
+		chromePrefs.put("safebrowsing.enabled", false);
+		options.setExperimentalOption("prefs", chromePrefs);
 		options.setEnableDownloads(true); // sets se:downloadsEnabled so the Grid keeps the files
 
 		RemoteWebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
@@ -54,13 +54,13 @@ public class DownloadFiles2 {
 
 			// Downloads finish in the background: poll the node until the file shows up.
 			new FluentWait<>(driver).withTimeout(Duration.ofSeconds(15)).pollingEvery(Duration.ofMillis(500))
-					.until(d -> driver.getDownloadedFiles().stream().anyMatch(f -> f.getName().equals("file_1.txt")));
+					.until(remoteDriver -> remoteDriver.getDownloadedFiles().stream().anyMatch(file -> file.getName().equals("file_1.txt")));
 
 			// Copy it from the node to this machine and check it.
-			Path folder = Files.createDirectories(Path.of("target", "downloads", "grid"));
-			Files.deleteIfExists(folder.resolve("file_1.txt")); // downloadFile won't overwrite
-			driver.downloadFile("file_1.txt", folder);
-			assertThat(folder.resolve("file_1.txt")).isNotEmptyFile();
+			Path downloadFolder = Files.createDirectories(Path.of("target", "downloads", "grid"));
+			Files.deleteIfExists(downloadFolder.resolve("file_1.txt")); // downloadFile won't overwrite
+			driver.downloadFile("file_1.txt", downloadFolder);
+			assertThat(downloadFolder.resolve("file_1.txt")).isNotEmptyFile();
 		} finally {
 			driver.quit();
 		}

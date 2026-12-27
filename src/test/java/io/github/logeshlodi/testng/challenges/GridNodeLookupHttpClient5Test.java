@@ -1,4 +1,4 @@
-package challenge;
+package io.github.logeshlodi.testng.challenges;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -14,11 +14,11 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import config.Settings;
-import support.Site;
+import io.github.logeshlodi.testng.config.Settings;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
- * Same Grid download as {@link SampleTest}, second approach: the node lookup goes through
+ * Same Grid download as {@link GridNodeLookupTest}, second approach: the node lookup goes through
  * {@link ActiveNodeDeterminer} (Apache HttpClient 5) instead of the JDK HttpClient, and the Firefox
  * profile keeps the longer list of download preferences from the laptop version (PDF viewer off,
  * PDF and Excel types saved without a dialog).
@@ -32,12 +32,12 @@ import support.Site;
  * (Selenium's own download page) instead of a file that only existed in the local practice site.
  *
  * <p>Run: {@code docker compose up -d}, then
- * {@code GRID_URL=http://localhost:4444 ./mvnw test -Dsuite="TestNG XML Folder/grid.xml"}.
+ * {@code GRID_URL=http://localhost:4444 ./mvnw test -Dsuite=suites/grid.xml}.
  */
-public class SampleTestHttpClient5 {
+public class GridNodeLookupHttpClient5Test {
 
 	private RemoteWebDriver driver;
-	private ActiveNodeDeterminer determiner;
+	private ActiveNodeDeterminer nodeDeterminer;
 
 	@BeforeClass
 	public void setup() throws Exception {
@@ -45,7 +45,7 @@ public class SampleTestHttpClient5 {
 		if (gridUrl == null) {
 			throw new SkipException("Set GRID_URL (for example http://localhost:4444) to run this Grid example");
 		}
-		determiner = new ActiveNodeDeterminer(gridUrl);
+		nodeDeterminer = new ActiveNodeDeterminer(gridUrl);
 
 		String downloadTypes = "text/plain,application/octet-stream,application/pdf,application/x-pdf,"
 				+ "application/vnd.pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,"
@@ -68,8 +68,8 @@ public class SampleTestHttpClient5 {
 	}
 
 	@Test(groups = "grid")
-	public void test() {
-		ActiveNodeDeterminer.GridNode node = determiner.getNodeInfoForSession(driver.getSessionId());
+	public void printNodeAndDownload() {
+		ActiveNodeDeterminer.GridNode node = nodeDeterminer.getNodeInfoForSession(driver.getSessionId());
 		System.out.println("Node : " + node);
 		assertThat(node.getNodeIp()).isNotBlank();
 		assertThat(node.getNodePort()).isPositive();

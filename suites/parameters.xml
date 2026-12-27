@@ -8,13 +8,13 @@
   <test thread-count="5" name="chromedriver">
   <parameter name="browser" value="chrome"></parameter>
     <classes>
-      <class name="TestNGBasics.TestNG_ParametersExamples"/>
+      <class name="io.github.logeshlodi.testng.basics.ParametersTest"/>
     </classes>
   </test> <!-- Test -->
   <test thread-count="5" name="firefoxdriver">
   <parameter name="browser" value="firefox"></parameter>
     <classes>
-      <class name="TestNGBasics.TestNG_ParametersExamples"/>
+      <class name="io.github.logeshlodi.testng.basics.ParametersTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->

@@ -1,11 +1,11 @@
-package interviewQuestions;
+package io.github.logeshlodi.testng.interview;
 
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
 
-public class Guess {
+public class ExecutionOrderQuizTest {
 	@BeforeSuite
-	void before() {
+	void beforeSuite() {
 		System.out.println("3. suite");
 	}
 	
@@ -13,12 +13,12 @@ public class Guess {
 		System.out.println("1. static");
 	}
 	
-	public Guess() {
+	public ExecutionOrderQuizTest() {
 		System.out.println("2. constructor");
 	}
 	
 	@Test
-	void myTest() {
+	void testMethod() {
 		System.out.println("4. test");
 	}
 	

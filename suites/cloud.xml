@@ -5,8 +5,8 @@
   <test name="Sauce Labs and BrowserStack">
     <groups><run><include name="cloud"/></run></groups>
     <classes>
-      <class name="gridScript.JqueryUi"/>
-      <class name="TestNG_Maven.UploadFiles"/>
+      <class name="io.github.logeshlodi.testng.grid.SauceLabsFrameTest"/>
+      <class name="io.github.logeshlodi.testng.browser.FileUploadTest"/>
     </classes>
   </test>
 </suite>

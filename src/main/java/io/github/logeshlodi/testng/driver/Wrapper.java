@@ -1,4 +1,4 @@
-package myDriver;
+package io.github.logeshlodi.testng.driver;
 
 import java.io.IOException;
 
@@ -22,15 +22,15 @@ public interface Wrapper {
 
 	void enterByXpath(String xpath, String value) throws IOException;
 
-	void clickByid(String id) throws IOException;
+	void clickById(String id) throws IOException;
 
 	void clickByXpath(String xpath) throws IOException;
 
 	void clickByName(String name) throws IOException;
 
-	void clickByClass(String clas) throws IOException;
+	void clickByClass(String className) throws IOException;
 
-	void clickBytag(String tag) throws IOException;
+	void clickByTag(String tagName) throws IOException;
 
-	void takeSnap() throws IOException;
+	void takeScreenshot() throws IOException;
 }

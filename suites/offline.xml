@@ -3,16 +3,16 @@
 <!-- Default suite for "mvn test" and CI: TestNG examples that need no browser and no network. -->
 <suite name="Offline TestNG basics">
   <listeners>
-    <listener class-name="TestNGBasics.TestNG_ITestListenersExamples"/>
+    <listener class-name="io.github.logeshlodi.testng.basics.LoggingTestListener"/>
   </listeners>
   <test name="Annotations, priority and dependencies">
     <classes>
-      <class name="TestNGBasics.TestNG_AnnotationOrderExamples"/>
-      <class name="TestNGBasics.TestNG_PriorityExamples"/>
-      <class name="TestNGBasics.TestNG_withoutPriorityExamples"/>
-      <class name="TestNGBasics.TestNG_DependOnMethodExamples"/>
-      <class name="TestNGBasics.TestNG_ExpectedExceptionsExamples"/>
-      <class name="interviewQuestions.Guess"/>
+      <class name="io.github.logeshlodi.testng.basics.AnnotationOrderTest"/>
+      <class name="io.github.logeshlodi.testng.basics.PriorityTest"/>
+      <class name="io.github.logeshlodi.testng.basics.WithoutPriorityTest"/>
+      <class name="io.github.logeshlodi.testng.basics.DependsOnMethodsTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ExpectedExceptionsTest"/>
+      <class name="io.github.logeshlodi.testng.interview.ExecutionOrderQuizTest"/>
     </classes>
   </test>
   <test name="Groups">
@@ -23,22 +23,22 @@
       </run>
     </groups>
     <classes>
-      <class name="TestNGBasics.TestNG_GroupsExamples"/>
+      <class name="io.github.logeshlodi.testng.basics.GroupsTest"/>
     </classes>
   </test>
   <test name="Assertions, data and timeouts">
     <classes>
-      <class name="TestNGBasics.TestNG_AssertionExamples"/>
-      <class name="TestNGBasics.TestNG_ExcelDataProviderExamples"/>
-      <class name="dataBaseTesting.DataBaseConnectionTest"/>
-      <class name="challenge.SendEmailReportTest"/>
-      <class name="TestNGBasics.TestNG_threadPoolSize_TimeoutExamples">
+      <class name="io.github.logeshlodi.testng.basics.AssertionTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ExcelDataProviderTest"/>
+      <class name="io.github.logeshlodi.testng.database.InMemoryDatabaseTest"/>
+      <class name="io.github.logeshlodi.testng.challenges.SendEmailReportTest"/>
+      <class name="io.github.logeshlodi.testng.basics.ThreadPoolSizeTimeoutTest">
         <methods><include name="finishesWithinTwoSeconds"/></methods>
       </class>
     </classes>
   </test>
   <suite-files>
     <!-- Retries need a suite-level listener, so they have their own suite file. -->
-    <suite-file path="TestNG_RerunFailedTestCases.xml"/>
+    <suite-file path="rerun-failed-tests.xml"/>
   </suite-files>
 </suite>

@@ -1,4 +1,4 @@
-package TestNG_SeleniumExamples;
+package io.github.logeshlodi.testng.selenium;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -7,7 +7,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.testng.annotations.Test;
 
-import support.BaseTest;
+import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
  * Typing, appending with TAB, reading a default value, clearing, and checking a disabled field.
@@ -16,7 +16,7 @@ import support.BaseTest;
  * same tasks. Its ids are made up by the page framework and can change, so each field is found from
  * the {@code <h5>} heading above it.
  */
-public class EditFieldsExamples extends BaseTest {
+public class EditFieldsTest extends BaseTest {
 
 	static final String INPUT_PAGE = "https://www.leafground.com/input.xhtml";
 
@@ -29,27 +29,27 @@ public class EditFieldsExamples extends BaseTest {
 	public void editFields() {
 		driver.get(page(INPUT_PAGE, "leafground/input.html"));
 
-		WebElement email = driver.findElement(fieldAfter("Type email and Tab"));
-		email.sendKeys("learner@example.com" + Keys.TAB);
-		assertThat(email.getDomProperty("value")).isEqualTo("learner@example.com");
-		assertThat(driver.switchTo().activeElement()).as("TAB moved the focus on").isNotEqualTo(email);
+		WebElement emailField = driver.findElement(fieldAfter("Type email and Tab"));
+		emailField.sendKeys("learner@example.com" + Keys.TAB);
+		assertThat(emailField.getDomProperty("value")).isEqualTo("learner@example.com");
+		assertThat(driver.switchTo().activeElement()).as("TAB moved the focus on").isNotEqualTo(emailField);
 
-		WebElement appendText = driver.findElement(fieldAfter("Append Country to this City"));
-		appendText.sendKeys(" India" + Keys.TAB);
-		assertThat(appendText.getDomProperty("value")).isEqualTo("Chennai India");
+		WebElement cityField = driver.findElement(fieldAfter("Append Country to this City"));
+		cityField.sendKeys(" India" + Keys.TAB);
+		assertThat(cityField.getDomProperty("value")).isEqualTo("Chennai India");
 
 		// getAttribute() is deprecated in Selenium 4: use getDomAttribute() for the HTML attribute
 		// or getDomProperty() for the live value.
-		String text = driver.findElement(fieldAfter("Retrieve the typed text")).getDomProperty("value");
-		System.out.println("Get the Text in Textbox : " + text);
-		assertThat(text).isEqualTo("My learning is superb so far.");
+		String typedText = driver.findElement(fieldAfter("Retrieve the typed text")).getDomProperty("value");
+		System.out.println("Get the Text in Textbox : " + typedText);
+		assertThat(typedText).isEqualTo("My learning is superb so far.");
 
-		WebElement clearText = driver.findElement(fieldAfter("Clear the typed text"));
-		clearText.clear();
-		assertThat(clearText.getDomProperty("value")).isEmpty();
+		WebElement clearField = driver.findElement(fieldAfter("Clear the typed text"));
+		clearField.clear();
+		assertThat(clearField.getDomProperty("value")).isEmpty();
 
-		WebElement disabled = driver.findElement(fieldAfter("Verify if text box is disabled"));
-		System.out.println("Text box enabled : " + disabled.isEnabled());
-		assertThat(disabled.isEnabled()).isFalse();
+		WebElement disabledField = driver.findElement(fieldAfter("Verify if text box is disabled"));
+		System.out.println("Text box enabled : " + disabledField.isEnabled());
+		assertThat(disabledField.isEnabled()).isFalse();
 	}
 }

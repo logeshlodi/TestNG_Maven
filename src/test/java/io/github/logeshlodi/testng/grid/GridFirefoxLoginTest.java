@@ -1,4 +1,4 @@
-package gridScript;
+package io.github.logeshlodi.testng.grid;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -13,9 +13,9 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.SkipException;
 import org.testng.annotations.Test;
 
-import config.Settings;
-import framework.BrowserType;
-import support.Site;
+import io.github.logeshlodi.testng.config.Settings;
+import io.github.logeshlodi.testng.framework.BrowserType;
+import io.github.logeshlodi.testng.support.Site;
 
 /**
  * Firefox on Selenium Grid against TestLeaf's public Leaftaps login page (live site).
@@ -27,10 +27,10 @@ import support.Site;
  * (the live run starts a Grid for it), with a small local copy of the login form for
  * {@code PRACTICE_SITE=local}, and waits for the form because the CRM is slow to answer.
  */
-public class Leaftaps {
+public class GridFirefoxLoginTest {
 
 	@Test(groups = { "grid", "live" })
-	public void login() throws Exception {
+	public void loginPageOnGrid() throws Exception {
 		String gridUrl = Settings.get("GRID_URL");
 		if (gridUrl == null) {
 			throw new SkipException("Set GRID_URL (for example http://localhost:4444) to run on Selenium Grid");
