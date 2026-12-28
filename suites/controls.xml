@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  One example for every common web control that browser.xml did not cover yet (added Dec 2026,
+  coverage round): check boxes, radio buttons, text areas, a custom drop-down, nested frames and a
+  form in an iframe, double and right click, hover, drag and drop, a slider, the keyboard,
+  scrolling, elements that disappear or become enabled, basic authentication, links and broken
+  images, cookies and storage, screenshots, tooltips, a paginated table and geolocation.
+
+  Each opens a public practice page (the-internet.herokuapp.com, selenium.dev's test pages, jQuery UI
+  demos, LetCode); PRACTICE_SITE=local uses the local copies in src/test/resources/site instead.
+
+    ./mvnw test -Dsuite=suites/controls.xml
+    ./mvnw test -Dsuite=suites/controls.xml -DPRACTICE_SITE=local
+    BROWSER=firefox ./mvnw test -Dsuite=suites/controls.xml
+-->
+<suite name="Every common control">
+  <test name="Form controls">
+    <classes>
+      <class name="io.github.logeshlodi.testng.selenium.FormControlsTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.CustomDropdownTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.SliderTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.TooltipTest"/>
+    </classes>
+  </test>
+  <test name="Frames, mouse, keyboard and scrolling">
+    <classes>
+      <class name="io.github.logeshlodi.testng.selenium.FramesAndIframesTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.MouseActionsTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.KeyboardTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.ScrollTest"/>
+    </classes>
+  </test>
+  <test name="Waits, auth, links, tables">
+    <classes>
+      <class name="io.github.logeshlodi.testng.selenium.DynamicControlsTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.BasicAuthTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.LinksAndImagesTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.PaginatedTableTest"/>
+    </classes>
+  </test>
+  <test name="Browser features">
+    <classes>
+      <class name="io.github.logeshlodi.testng.selenium.CookiesAndStorageTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.ScreenshotTest"/>
+      <class name="io.github.logeshlodi.testng.selenium.GeolocationTest"/>
+    </classes>
+  </test>
+</suite>

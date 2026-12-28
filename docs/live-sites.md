@@ -67,3 +67,36 @@ page again, and the local copies follow those live pages.
 Uploads only choose the file (a small picture made for this repository) and do not press the
 upload button, so nothing is sent to the public sites. Only the BrowserStack example uploads, and
 only with your own account.
+
+## Every common control (added December 2026)
+
+`suites/controls.xml` holds one example for each common web control that `browser.xml` did not
+cover yet. They follow the same rule: the live page by default, the local copy with
+`PRACTICE_SITE=local`. `build.yml` runs them on the local copies in Chrome and Firefox, and
+`live-sites.yml` on the live pages in Chrome and Firefox.
+
+| Example (package `selenium`) | Control | Live page |
+|------------------------------|---------|-----------|
+| `FormControlsTest` | check boxes, radio buttons, text areas, select-all shortcut | [selenium.dev formPage.html](https://www.selenium.dev/selenium/web/formPage.html) |
+| `CustomDropdownTest` | custom (JavaScript) drop-down over a hidden `<select>` | [jQuery UI selectmenu demo](https://jqueryui.com/resources/demos/selectmenu/default.html) |
+| `FramesAndIframesTest` | nested frames; a form inside an iframe | the-internet `/nested_frames`; [selenium.dev iframes.html](https://www.selenium.dev/selenium/web/iframes.html) |
+| `MouseActionsTest` | double click, right click, hover, drag and drop; hover menu; right click that opens an alert | [selenium.dev mouse_interaction.html](https://www.selenium.dev/selenium/web/mouse_interaction.html); the-internet `/hovers`, `/context_menu` |
+| `SliderTest` | range slider, set with the keyboard | the-internet `/horizontal_slider` |
+| `KeyboardTest` | single keys, Shift held down, shortcuts | the-internet `/key_presses` |
+| `ScrollTest` | mouse-wheel and JavaScript scrolling, infinite scroll | the-internet `/infinite_scroll` |
+| `DynamicControlsTest` | elements that disappear, come back, become enabled | the-internet `/dynamic_controls` |
+| `BasicAuthTest` | HTTP basic authentication (demo login `admin` / `admin` printed by the site) | the-internet `/basic_auth` |
+| `LinksAndImagesTest` | links by text, broken links (HTTP status), broken images | the-internet `/status_codes`, `/broken_images` |
+| `PaginatedTableTest` | paginated table: every page, page size, search, sort | [letcode.in/advancedtable](https://letcode.in/advancedtable) |
+| `CookiesAndStorageTest` | cookies, local and session storage | the-internet home |
+| `ScreenshotTest` | window, element, Base64 and (Firefox) full-page screenshots | the-internet home |
+| `TooltipTest` | `title` tooltip and a tooltip drawn by the page | [jQuery UI tooltip demo](https://jqueryui.com/resources/demos/tooltip/default.html) |
+| `GeolocationTest` | a faked position (DevTools in Chrome and Edge, a JavaScript stand-in elsewhere) | the-internet `/geolocation` |
+
+Already covered elsewhere: text fields (`EditFieldsTest`), buttons (`ButtonTest`), `<select>` and
+multi-select (`DropdownTest`), alerts and modals (`AlertTest`), frames (`FrameTest`), windows and
+tabs (`WindowTest`), shadow DOM (`ShadowDomTest`), waits (`WaitTest`), static tables
+(`WebTableTest`), login form (`PageObjectTest`), date picker, uploads, downloads and notifications
+(`challenges`). `suites/testng-features.xml` adds TestNG features that were missing: factories,
+`dependsOnGroups` with `@BeforeGroups`/`@AfterGroups`, `dataProviderClass`, lazy and per-method data
+providers, and suite, invoked-method and method-interceptor listeners.

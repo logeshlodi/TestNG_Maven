@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Every common control and more TestNG features (December 2026)
+
+- `suites/controls.xml`: 15 new classes in `selenium/`, one per control the browser examples did not
+  cover yet: check boxes, radios, text areas, custom drop-down, nested frames and a form in an iframe,
+  mouse actions, slider, keyboard, scrolling, dynamic elements, basic auth, links and broken images,
+  paginated table, cookies and storage, screenshots, tooltips, geolocation. Live pages by default,
+  local copies in `src/test/resources/site` (`PRACTICE_SITE=local`); `support.LocalSite` asks for the
+  basic-auth demo login like the live site. CI runs them in Chrome and Firefox on both.
+- `suites/testng-features.xml`: `@Factory` (constructor and method), `@BeforeGroups`/`dependsOnGroups`
+  with `ITestContext`, `dataProviderClass`, `Iterator` and per-method data providers, and
+  `ISuiteListener`, `IInvokedMethodListener`, `IMethodInterceptor`. CI starts it on its own.
+
 ### Restored from the old version (December 2026)
 
 - `suites/testng.xml`: the old top-level `TestNG_Maven/testng.xml` "run one class" suite, removed in

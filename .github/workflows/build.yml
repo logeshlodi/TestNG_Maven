@@ -76,6 +76,7 @@ jobs:
           - parallel.xml
           - sequential.xml
           - testng.xml
+          - testng-features.xml
         include:
           # These two fail ON PURPOSE; the step checks that exactly the expected tests fail.
           - suite: always-run-enabled.xml
@@ -132,6 +133,12 @@ jobs:
           cache: maven
       - name: Run the browser suite
         run: ./mvnw -B -ntp test -Dsuite=suites/browser.xml
+      - name: Run the controls suite (every common control, added Dec 2026)
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite=suites/controls.xml; rc=$?
+          python3 -I .github/scripts/testng-summary.py "controls.xml on local copies (${{ matrix.browser }})"
+          exit $rc
       - name: Run the Firefox examples
         if: matrix.browser == 'firefox'
         run: ./mvnw -B -ntp test -Dsuite=suites/firefox.xml

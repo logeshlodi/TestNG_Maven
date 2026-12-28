@@ -1,7 +1,7 @@
 name: Live sites and cloud
 
 # Every browser example on its live practice site: the-internet.herokuapp.com, LeafGround,
-# Selenium's own test pages on selenium.dev, jQuery UI, LetCode, TestLeaf's Leaftaps login page and
+# Selenium's own test pages on selenium.dev, jQuery UI, LetCode (also its advanced table), TestLeaf's Leaftaps login page and
 # OrangeHRM's demo. Public sites change and go down, so this workflow does not block merges: the "Build and test"
 # checks run the same tests on local copies of these pages (PRACTICE_SITE=local). It runs weekly, on
 # demand, and on pull requests that change tests, so a site that changed shows up before merging.
@@ -49,6 +49,22 @@ jobs:
           set +e
           ./mvnw -B -ntp test -Dsuite=suites/browser.xml; rc=$?
           python3 -I .github/scripts/testng-summary.py "browser.xml on live sites"
+          exit $rc
+      - name: Every common control (controls.xml, Chrome)
+        if: always()
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite=suites/controls.xml; rc=$?
+          python3 -I .github/scripts/testng-summary.py "controls.xml on live sites (Chrome)"
+          exit $rc
+      - name: Every common control (controls.xml, Firefox)
+        if: always()
+        env:
+          BROWSER: firefox
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite=suites/controls.xml; rc=$?
+          python3 -I .github/scripts/testng-summary.py "controls.xml on live sites (Firefox)"
           exit $rc
       - name: Firefox examples (firefox.xml)
         if: always()
