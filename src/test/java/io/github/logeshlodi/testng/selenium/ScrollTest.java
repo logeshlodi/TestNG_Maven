@@ -33,9 +33,6 @@ public class ScrollTest extends BaseTest {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 		wait.until(browser -> !browser.findElements(BLOCKS).isEmpty());
 
-		new Actions(driver).scrollByAmount(0, 300).perform();   // the mouse wheel
-		wait.until(browser -> ((Number) javascript.executeScript("return window.scrollY")).longValue() > 0);
-
 		int before = driver.findElements(BLOCKS).size();
 		wait.until(browser -> {
 			javascript.executeScript("window.scrollTo(0, document.body.scrollHeight)");   // to the bottom
@@ -43,6 +40,11 @@ public class ScrollTest extends BaseTest {
 		});
 		List<WebElement> blocks = driver.findElements(BLOCKS);
 		assertThat(blocks.size()).isGreaterThanOrEqualTo(before + 2);
+
+		// Back to the top, then the mouse wheel (after loading more, so the page is surely taller than the window).
+		javascript.executeScript("window.scrollTo(0, 0)");
+		new Actions(driver).scrollByAmount(0, 300).perform();
+		wait.until(browser -> ((Number) javascript.executeScript("return window.scrollY")).longValue() > 0);
 
 		// Scroll a given element into view. (Actions.scrollToElement does this with the wheel in
 		// Chrome; Firefox refuses it for an element above the window, so JavaScript is used here.)
