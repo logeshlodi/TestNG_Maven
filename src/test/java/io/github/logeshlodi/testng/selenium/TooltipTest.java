@@ -33,7 +33,8 @@ public class TooltipTest extends BaseTest {
 
 		new Actions(driver).moveToElement(age).perform();
 		WebElement tooltip = new WebDriverWait(driver, Duration.ofSeconds(10))
-				.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".ui-tooltip-content")));
+				.until(ExpectedConditions.visibilityOfElementLocated(
+						By.xpath("//div[contains(@class,'ui-tooltip-content')][normalize-space()=\"" + TEXT + "\"]")));
 		assertThat(tooltip.getText()).isEqualTo(TEXT);
 	}
 }

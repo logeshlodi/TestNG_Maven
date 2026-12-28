@@ -74,7 +74,8 @@ public class FormControlsTest extends BaseTest {
 		WebElement empty = driver.findElement(By.id("emptyTextArea"));
 		empty.sendKeys("first draft");
 		Keys selectAll = Platform.getCurrent().is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL;
-		empty.sendKeys(Keys.chord(selectAll, "a"), "final text");
+		empty.sendKeys(Keys.chord(selectAll, "a"));   // a chord, then let go of the keys
+		empty.sendKeys("final text");
 		assertThat(empty.getDomProperty("value")).isEqualTo("final text");
 
 		assertThat(driver.findElement(By.id("notWorkingArea")).isEnabled()).isFalse();

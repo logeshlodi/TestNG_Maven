@@ -54,7 +54,8 @@ public class KeyboardTest extends BaseTest {
 
 		// Select all, then Backspace: the field is empty. Macs use Cmd instead of Ctrl.
 		Keys selectAll = Platform.getCurrent().is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL;
-		input.sendKeys(Keys.chord(selectAll, "a"), Keys.BACK_SPACE);
+		input.sendKeys(Keys.chord(selectAll, "a"));
+		input.sendKeys(Keys.BACK_SPACE);
 		assertThat(input.getDomProperty("value")).isEmpty();
 	}
 }

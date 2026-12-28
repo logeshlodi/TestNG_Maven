@@ -15,7 +15,7 @@ import org.testng.annotations.Test;
 import io.github.logeshlodi.testng.support.BaseTest;
 
 /**
- * Scrolling: with the mouse wheel ({@code Actions.scrollByAmount}, {@code scrollToElement}) and
+ * Scrolling: with the mouse wheel ({@code Actions.scrollByAmount}) and
  * with JavaScript, and an "infinite scroll" page that adds content each time you reach the bottom.
  * Wait for the new content; never count on it being there right after the scroll.
  *
@@ -44,9 +44,10 @@ public class ScrollTest extends BaseTest {
 		List<WebElement> blocks = driver.findElements(BLOCKS);
 		assertThat(blocks.size()).isGreaterThanOrEqualTo(before + 2);
 
-		// Scroll a given element into view: the wheel moves until it is on screen.
+		// Scroll a given element into view. (Actions.scrollToElement does this with the wheel in
+		// Chrome; Firefox refuses it for an element above the window, so JavaScript is used here.)
 		WebElement first = blocks.get(0);
-		new Actions(driver).scrollToElement(first).perform();
+		javascript.executeScript("arguments[0].scrollIntoView({block: 'center'});", first);
 		assertThat((Boolean) javascript.executeScript(
 				"const r = arguments[0].getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight;", first))
 				.isTrue();
