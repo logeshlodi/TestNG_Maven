@@ -1,0 +1,54 @@
+package io.github.logeshlodi.testng.selenium;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
+
+import io.github.logeshlodi.testng.support.BaseTest;
+
+/**
+ * Scrolling: with the mouse wheel ({@code Actions.scrollByAmount}, {@code scrollToElement}) and
+ * with JavaScript, and an "infinite scroll" page that adds content each time you reach the bottom.
+ * Wait for the new content; never count on it being there right after the scroll.
+ *
+ * <p>Dec 2026: new example (coverage round), on the-internet.herokuapp.com/infinite_scroll (each
+ * new block is a {@code div.jscroll-added}).
+ */
+public class ScrollTest extends BaseTest {
+
+	private static final By BLOCKS = By.cssSelector(".jscroll-added");
+
+	@Test
+	public void infiniteScrollLoadsMoreWhenYouReachTheBottom() {
+		driver.get(page("https://the-internet.herokuapp.com/infinite_scroll", "theinternet/infinite_scroll.html"));
+		JavascriptExecutor javascript = (JavascriptExecutor) driver;
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+		wait.until(browser -> !browser.findElements(BLOCKS).isEmpty());
+
+		new Actions(driver).scrollByAmount(0, 300).perform();   // the mouse wheel
+		wait.until(browser -> ((Number) javascript.executeScript("return window.scrollY")).longValue() > 0);
+
+		int before = driver.findElements(BLOCKS).size();
+		wait.until(browser -> {
+			javascript.executeScript("window.scrollTo(0, document.body.scrollHeight)");   // to the bottom
+			return browser.findElements(BLOCKS).size() >= before + 2;
+		});
+		List<WebElement> blocks = driver.findElements(BLOCKS);
+		assertThat(blocks.size()).isGreaterThanOrEqualTo(before + 2);
+
+		// Scroll a given element into view: the wheel moves until it is on screen.
+		WebElement first = blocks.get(0);
+		new Actions(driver).scrollToElement(first).perform();
+		assertThat((Boolean) javascript.executeScript(
+				"const r = arguments[0].getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight;", first))
+				.isTrue();
+	}
+}

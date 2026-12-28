@@ -29,6 +29,10 @@ import io.github.logeshlodi.testng.config.Settings;
  * live pages keep working. Files in a {@code downloads} or {@code files} folder are sent as
  * attachments, so the browser saves them.
  *
+ * <p>Pages in a {@code basic_auth} file are only sent with the login {@code admin} / {@code admin}
+ * (HTTP basic authentication), as on the-internet.herokuapp.com/basic_auth; without it the server
+ * answers 401 and asks the browser for a login.
+ *
  * <p>It uses the JDK's built-in {@link HttpServer}, so no extra library is needed.
  *
  * <p>Settings: {@code SITE_PORT} (default: any free port) and {@code SITE_HOST}, the name the
@@ -45,6 +49,9 @@ public final class LocalSite {
 			"svg", "image/svg+xml",
 			"jpg", "image/jpeg",
 			"png", "image/png");
+
+	/** "admin:admin" in Base64: the demo login the-internet.herokuapp.com/basic_auth prints. */
+	private static final String BASIC_AUTH = "Basic YWRtaW46YWRtaW4=";
 
 	private static HttpServer server;
 
@@ -91,6 +98,12 @@ public final class LocalSite {
 		if (!path.substring(path.lastIndexOf('/')).contains(".")
 				&& LocalSite.class.getResource("/site" + path + ".html") != null) {
 			path = path + ".html"; // "/theinternet/windows/new" -> "/theinternet/windows/new.html"
+		}
+		if (path.contains("basic_auth") && !BASIC_AUTH.equals(exchange.getRequestHeaders().getFirst("Authorization"))) {
+			// Dec 2026: the copy of the-internet's basic_auth page asks for its demo login, like the live site.
+			exchange.getResponseHeaders().add("WWW-Authenticate", "Basic realm=\"Restricted Area\"");
+			send(exchange, 401, "text/plain", "Not authorized".getBytes());
+			return;
 		}
 		try (InputStream pageStream = LocalSite.class.getResourceAsStream("/site" + path)) {
 			if (pageStream == null) {

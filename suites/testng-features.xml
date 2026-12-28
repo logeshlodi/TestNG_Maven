@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  More TestNG features, no browser (added Dec 2026, coverage round): @Factory (a constructor fed by a
+  data provider, and a factory method), @BeforeGroups/@AfterGroups with dependsOnGroups and values
+  shared through ITestContext, data providers in another class (dataProviderClass), lazy Iterator
+  providers and per-method data, and the suite, invoked-method and method-interceptor listeners.
+
+    ./mvnw test -Dsuite=suites/testng-features.xml
+-->
+<suite name="More TestNG features">
+  <test name="Factories">
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.FactoryTest"/>
+      <class name="io.github.logeshlodi.testng.basics.FactoryMethodTest"/>
+    </classes>
+  </test>
+  <test name="Groups: before/after groups, dependsOnGroups, ITestContext">
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.DependsOnGroupsTest"/>
+    </classes>
+  </test>
+  <test name="Data providers: dataProviderClass, Iterator, per method">
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.DataProviderFeaturesTest"/>
+    </classes>
+  </test>
+  <test name="Listeners: ISuiteListener, IInvokedMethodListener, IMethodInterceptor">
+    <classes>
+      <class name="io.github.logeshlodi.testng.basics.ListenersAndInterceptorTest"/>
+    </classes>
+  </test>
+</suite>
