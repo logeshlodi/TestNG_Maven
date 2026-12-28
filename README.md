@@ -67,7 +67,7 @@ learn-testng/                    repository root, the Maven project
 ├── pom.xml
 ├── mvnw, mvnw.cmd, .mvn/        Maven wrapper
 ├── docker-compose.yml           Selenium Grid (hub, Chrome, Firefox)
-├── suites/                      TestNG suites (offline, browser, grid, cloud, one per topic)
+├── suites/                      TestNG suite XMLs (was TestNG XML Folder/): one per topic, plus offline, browser, grid, cloud
 ├── files/                       sample files for upload examples
 └── src/
     ├── main/java/io/github/logeshlodi/testng/
@@ -105,7 +105,7 @@ ones: [docs/migration-notes.md](docs/migration-notes.md).
 | `./mvnw test` | `offline.xml`: TestNG basics, assertions, retries, Excel, JDBC (no browser) |
 | `./mvnw test -Dsuite=suites/browser.xml` | All browser examples, on the live practice sites |
 | `./mvnw test -Dsuite=suites/browser.xml -DPRACTICE_SITE=local` | The same on the local copies (no internet) |
-| `./mvnw test -Dsuite=suites/groups.xml` | One topic suite |
+| `./mvnw test -Dsuite=suites/groups.xml` | One topic suite (all of them: [Suite XML files](#suite-xml-files-one-per-way-to-start-the-tests)) |
 | `./mvnw test -Dtest=DropdownTest` | One class |
 | `./mvnw test -Dtest=WaitTest#fluentWait` | One method |
 | `./mvnw test -Dsuite=suites/firefox.xml` | Firefox examples (profile download, upload) |
@@ -114,6 +114,41 @@ ones: [docs/migration-notes.md](docs/migration-notes.md).
 | `./mvnw test -Dsuite=suites/live-sites.xml` | Create records in OrangeHRM's public demo (live only) |
 | `./mvnw test -Dsuite=suites/cloud.xml` | Sauce Labs, BrowserStack (your accounts) |
 | `./mvnw test -Dsuite=suites/learning-failures.xml` | Tests that fail on purpose, to read failure reports |
+
+## Suite XML files: one per way to start the tests
+
+All TestNG suite files live in **[`suites/`](suites/)** at the repository root. Before December 2026
+they were in `TestNG_Maven/TestNG XML Folder/` (and one `TestNG_Maven/testng.xml`); every one of them
+is still here, with the same classes, groups, parameters, listeners and parallel settings, only
+renamed to kebab-case. Run any of them with `./mvnw test -Dsuite=suites/<file>`, or right-click the
+file in Eclipse or IntelliJ and choose Run. CI starts each topic suite on its own (the "Suite ... on
+its own" checks in `build.yml`).
+
+| Suite (old name) | What it shows | Run it |
+|------------------|---------------|--------|
+| `suites/annotation-order.xml` (`TestNG_AnnotationOrder.xml`) | Order of `@BeforeSuite` ... `@AfterSuite` | `./mvnw test -Dsuite=suites/annotation-order.xml` |
+| `suites/priority.xml` (`TestNG_Priority.xml`) | `priority` decides the order | `./mvnw test -Dsuite=suites/priority.xml` |
+| `suites/without-priority.xml` (`TestNG_withoutPriority.xml`) | Default order: alphabetical | `./mvnw test -Dsuite=suites/without-priority.xml` |
+| `suites/depends-on-methods.xml` (`TestNG_DependOnMethod.xml`) | `dependsOnMethods`, skipped dependants | `./mvnw test -Dsuite=suites/depends-on-methods.xml` |
+| `suites/always-run-enabled.xml` (`TestNG_alwaysRunEnabled.xml`) | `alwaysRun`, `enabled = false` (one test fails on purpose) | `./mvnw test -Dsuite=suites/always-run-enabled.xml` |
+| `suites/expected-exceptions.xml` (`TestNG_ExpectedExceptions.xml`) | `expectedExceptions` | `./mvnw test -Dsuite=suites/expected-exceptions.xml` |
+| `suites/assertion.xml` (`TestNG_Assertion.xml`) | Hard and soft asserts | `./mvnw test -Dsuite=suites/assertion.xml` |
+| `suites/groups.xml` (`TestNG_Groups.xml`) | `<groups>`: include `Sanity`, exclude `Regression` | `./mvnw test -Dsuite=suites/groups.xml` |
+| `suites/parameters.xml` (`TestNG_Parameters.xml`) | `<parameter>` at suite and test level, the same test in Chrome and Firefox, `parallel="classes"` | `./mvnw test -Dsuite=suites/parameters.xml` |
+| `suites/data-provider.xml` (`TestNG_dataProvider.xml`) | `@DataProvider` with `parallel` and `indices` | `./mvnw test -Dsuite=suites/data-provider.xml` |
+| `suites/invocation-count.xml` (`TestNG_invocationCount.xml`) | `invocationCount` | `./mvnw test -Dsuite=suites/invocation-count.xml` |
+| `suites/thread-pool-size-listeners.xml` (`TestNG_threadPoolSize_Listeners.xml`) | `threadPoolSize`, `timeOut`, a `<listeners>` block | `./mvnw test -Dsuite=suites/thread-pool-size-listeners.xml` |
+| `suites/rerun-failed-tests.xml` (`TestNG_RerunFailedTestCases.xml`) | Retries: `retryAnalyzer` and an annotation transformer as listeners | `./mvnw test -Dsuite=suites/rerun-failed-tests.xml` |
+| `suites/parallel.xml` (`parallel.xml`) | Four Selenium classes in parallel (`parallel="classes"`, `thread-count="5"`) | `./mvnw test -Dsuite=suites/parallel.xml` |
+| `suites/sequential.xml` (`sequential.xml`) | The same four classes one after another | `./mvnw test -Dsuite=suites/sequential.xml` |
+| `suites/testng.xml` (`TestNG_Maven/testng.xml`) | The "run one class" suite: change the class inside to run any single example | `./mvnw test -Dsuite=suites/testng.xml` |
+| `suites/learning-failures.xml` | Tests that fail on purpose, to read failure reports | `./mvnw test -Dsuite=suites/learning-failures.xml` |
+| `suites/offline.xml` | Default for `./mvnw test`: all TestNG basics without a browser | `./mvnw test` |
+| `suites/browser.xml`, `firefox.xml`, `desktop.xml` | All browser examples; Firefox-only; needs a screen | see [Running tests](#running-tests) |
+| `suites/grid.xml`, `cloud.xml`, `live-sites.xml` | Selenium Grid; Sauce Labs and BrowserStack; OrangeHRM demo | see [Running tests](#running-tests) |
+
+The suites that open a browser use Chrome by default (`BROWSER=firefox` for Firefox) and the live
+practice sites (`PRACTICE_SITE=local` for the local copies, no internet needed).
 
 ## Configuration
 

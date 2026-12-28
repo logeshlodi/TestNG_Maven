@@ -50,6 +50,68 @@ jobs:
           path: target/surefire-reports
           if-no-files-found: ignore
 
+  topic-suites:
+    # Every suite in suites/ can start the tests on its own (the old "TestNG XML Folder" had one
+    # suite per topic: priority, groups, parameters, parallel, ...). This job starts each one by
+    # itself, so a suite that no longer runs shows up as its own red check.
+    name: Suite ${{ matrix.suite }} on its own
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - annotation-order.xml
+          - assertion.xml
+          - depends-on-methods.xml
+          - expected-exceptions.xml
+          - groups.xml
+          - priority.xml
+          - without-priority.xml
+          - rerun-failed-tests.xml
+          - data-provider.xml
+          - invocation-count.xml
+          - thread-pool-size-listeners.xml
+          - parameters.xml
+          - parallel.xml
+          - sequential.xml
+          - testng.xml
+        include:
+          # These two fail ON PURPOSE; the step checks that exactly the expected tests fail.
+          - suite: always-run-enabled.xml
+            expect: "2 1"
+          - suite: learning-failures.xml
+            expect: "2 3"
+    env:
+      HEADLESS: "true"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run suites/${{ matrix.suite }}
+        if: matrix.expect == ''
+        run: |
+          set +e
+          ./mvnw -B -ntp test -Dsuite=suites/${{ matrix.suite }}; rc=$?
+          python3 -I .github/scripts/testng-summary.py "suites/${{ matrix.suite }}"
+          exit $rc
+      - name: Run suites/${{ matrix.suite }} (fails on purpose) and check the expected result
+        if: matrix.expect != ''
+        run: |
+          ./mvnw -B -ntp test -Dsuite=suites/${{ matrix.suite }} -Dmaven.test.failure.ignore=true
+          python3 -I .github/scripts/testng-summary.py "suites/${{ matrix.suite }}"
+          python3 -I .github/scripts/expect-results.py "suites/${{ matrix.suite }}" ${{ matrix.expect }}
+      - name: Upload TestNG reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testng-reports-suite-${{ matrix.suite }}
+          path: target/surefire-reports
+          if-no-files-found: ignore
+
   browser-suite:
     name: Browser examples (headless ${{ matrix.browser }})
     runs-on: ubuntu-latest

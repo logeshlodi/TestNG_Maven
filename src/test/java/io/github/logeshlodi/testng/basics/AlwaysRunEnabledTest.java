@@ -6,7 +6,8 @@ import org.testng.annotations.Test;
 /**
  * {@code enabled = false} switches a test off; {@code alwaysRun = true} on a dependent test runs it
  * even when the method it depends on failed. login() fails ON PURPOSE to show this, so this class
- * lives in {@code learning-failures.xml}, not in the CI suites.
+ * lives in {@code learning-failures.xml}, not in the CI suites that must pass (CI runs it on its own
+ * and checks that exactly this test fails).
  */
 public class AlwaysRunEnabledTest {
 	
