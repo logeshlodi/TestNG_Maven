@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -83,7 +82,7 @@ public class PaginatedTableTest extends BaseTest {
 
 		List<String> after = column(2);
 		boolean ascending = after.equals(after.stream().sorted(String.CASE_INSENSITIVE_ORDER).toList());
-		boolean descending = after.equals(after.stream().sorted(Comparator.comparing(String::toLowerCase).reversed()).toList());
+		boolean descending = after.equals(after.stream().sorted(String.CASE_INSENSITIVE_ORDER.reversed()).toList());
 		assertThat(ascending || descending).as("names in order: %s", after).isTrue();
 	}
 }
