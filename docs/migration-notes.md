@@ -123,6 +123,8 @@ Every suite moved from `TestNG XML Folder/` to `suites/`. Suites that already ha
 | `TestNG XML Folder/TestNG_invocationCount.xml` | `suites/invocation-count.xml` |
 | `TestNG XML Folder/TestNG_threadPoolSize_Listeners.xml` | `suites/thread-pool-size-listeners.xml` |
 | `TestNG XML Folder/TestNG_withoutPriority.xml` | `suites/without-priority.xml` |
+| `TestNG XML Folder/parallel.xml`, `sequential.xml` | `suites/parallel.xml`, `suites/sequential.xml` |
+| `TestNG_Maven/testng.xml` (removed in the first modernization PR) | `suites/testng.xml` (restored: the "run one class" suite) |
 
 ## Docs
 
@@ -173,3 +175,16 @@ Test methods with unclear names were renamed too. Data provider names (`"login"`
   check these exact names.
 - Printed output and file names that a run writes (`ZoomPage1.png`, `Alert.png`, `img1.png`) and
   the BrowserStack session name.
+
+## Restored from the old version
+
+A check of the pre-modernization code (and the laptop branches) against `main` found a few things the
+modernization had left out. They are back:
+
+| Old item | Now |
+|----------|-----|
+| `TestNG_Maven/testng.xml`, the top-level "run one class" suite (removed in the first modernization PR; on the laptop it ran `challenge.ZoomPage`) | `suites/testng.xml`, running `challenges.ZoomPageTest` |
+| `TestNG_Maven.SimpleTest`: the plain first test (own `ChromeDriver`, `@BeforeMethod`/`@AfterMethod`, `Assert.assertEquals` on the title) | `browser.PlainWebDriverTest`, in `browser.xml`; `browser.FirstBrowserTest` stays as the framework version |
+| `TestNGBasics.TestNG_AssertionExamples` as it was, with hard and soft asserts that really fail | `basics.AssertionFailuresTest`, in `learning-failures.xml`; `basics.AssertionTest` stays as the version that passes |
+| `Select.getWrappedElement()` from `dropDownExamples` | Back in `selenium.DropdownTest` |
+| One suite per way to start the tests, each runnable on its own | Every topic suite now runs by itself in CI ("Suite ... on its own" in `build.yml`); the README lists them all |

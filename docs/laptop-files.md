@@ -28,7 +28,8 @@ docker compose down
 | `TestNG_AnnotationTransformerExamples` (now `RetryAnnotationTransformer`): extra import `org.testng.internal.annotations.ITest` | Not needed: the class now implements the public `org.testng.IAnnotationTransformer` and uses no `ITest`. |
 | `SampleTest` (now `GridNodeLookupTest`): Apache HttpClient 4 code moved to HttpClient 5 | Kept as the second approach above (`ActiveNodeDeterminer`). |
 | `pom.xml`: newer versions of Selenium, TestNG, POI, MySQL, Jakarta Mail, plugins | The modernized pom has newer versions of all of them; only HttpClient 5 was added, for `ActiveNodeDeterminer`. |
-| `TestNG XML Folder/*.xml` (now `suites/`), `testng.xml`: re-indented by the IDE | No content change, so the suite files stay as they are. |
+| `TestNG XML Folder/*.xml` (now `suites/`): re-indented by the IDE | No content change, so the suite files stay as they are. |
+| `testng.xml`: re-indented, and its class changed from `TestNG_Maven.AppTest` (a class that no longer existed) to `challenge.ZoomPage` | Restored as `suites/testng.xml`, running `challenges.ZoomPageTest` (see [migration-notes.md](migration-notes.md#restored-from-the-old-version)). |
 
 ## Kept out of git
 

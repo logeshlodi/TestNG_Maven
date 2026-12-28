@@ -57,6 +57,12 @@ public class DropdownTest extends BaseTest {
 		// Multi-select: locate the select through one of its options
 		Select breakfastMultiSelect = new Select(driver.findElement(By.xpath("//option[text()='Onion gravy']/parent::select")));
 		assertThat(breakfastMultiSelect.isMultiple()).isTrue();
+
+		// getWrappedElement(): the <select> WebElement behind the Select helper, for anything Select
+		// itself can't do (attributes, size, location). Restored from the old dropDownExamples.
+		WebElement wrappedSelect = breakfastMultiSelect.getWrappedElement();
+		System.out.println("Wrapped Option is : " + wrappedSelect.getText());
+		assertThat(wrappedSelect.getTagName()).isEqualTo("select");
 		assertThat(breakfastMultiSelect.getAllSelectedOptions()).extracting(WebElement::getText)
 				.as("chosen when the page opens").containsExactly("Eggs", "Sausages");
 		breakfastMultiSelect.deselectAll();

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Restored from the old version (December 2026)
+
+- `suites/testng.xml`: the old top-level `TestNG_Maven/testng.xml` "run one class" suite, removed in
+  the first modernization PR, is back (it runs `challenges.ZoomPageTest`, as on the laptop).
+- `browser.PlainWebDriverTest`: the plain first test from `TestNG_Maven.SimpleTest` (its own
+  `ChromeDriver`, no `BaseTest`), in `browser.xml`.
+- `basics.AssertionFailuresTest`: the original assertion lesson whose hard and soft asserts really
+  fail, in `learning-failures.xml`.
+- `selenium.DropdownTest` shows `Select.getWrappedElement()` again.
+- CI starts every topic suite in `suites/` on its own (`build.yml`, "Suite ... on its own"); the
+  two that fail on purpose are checked for exactly the expected failures. The README lists every
+  suite, its old name in `TestNG XML Folder/` and how to run it.
+
 ### Naming convention (December 2026)
 
 - Every package moved under `io.github.logeshlodi.testng` with a lowercase topic name:

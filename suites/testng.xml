@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  testng.xml: the "run one class" suite. This is the old top-level TestNG_Maven/testng.xml, restored.
+  TestNG and most IDEs treat a file called testng.xml as the default suite, so it is the quickest way
+  to run a single example: change the class below to any test class and run
+      ./mvnw test -Dsuite=suites/testng.xml
+  or right-click this file in Eclipse or IntelliJ and choose Run.
+  Its last version on the laptop ran the zoom example (challenge.ZoomPage, now challenges.ZoomPageTest),
+  so that is the class it runs here. Needs a browser (Chrome by default; BROWSER, HEADLESS and
+  PRACTICE_SITE work as for browser.xml).
+-->
+<suite name="Selenium">
+  <test thread-count="5" name="TestNG">
+    <classes>
+      <class name="io.github.logeshlodi.testng.challenges.ZoomPageTest"/>
+    </classes>
+  </test> <!-- TestNG -->
+</suite> <!-- Selenium -->

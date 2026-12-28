@@ -10,6 +10,7 @@
 <suite name="Browser examples">
   <test name="Selenium basics">
     <classes>
+      <class name="io.github.logeshlodi.testng.browser.PlainWebDriverTest"/>
       <class name="io.github.logeshlodi.testng.browser.FirstBrowserTest"/>
       <class name="io.github.logeshlodi.testng.selenium.AlertTest"/>
       <class name="io.github.logeshlodi.testng.selenium.ButtonTest"/>
