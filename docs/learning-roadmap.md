@@ -49,6 +49,7 @@ Some topics have a second way to do the same thing, from earlier laptop examples
 | 35 | Cloud runs | `grid/SauceLabsFrameTest` (Sauce Labs), `browser/FileUploadTest` (BrowserStack) | `cloud.xml` with your own account |
 | 36 | CI/CD | `.github/workflows/build.yml`, `live-sites.yml`, `.github/dependabot.yml` | push a branch |
 | 37 | Real-world scenarios and best practices | [interview-prep.md](interview-prep.md), [framework-design.md](framework-design.md) | |
+| 38 | Allure reports: steps, attachments, labels, categories | [allure-reports.md](allure-reports.md), `reporting/AllureReportTest`, `reporting/AllureBrowserTest` | `allure.xml`, then `allure serve target/allure-results` |
 
 ## Suggested pace
 

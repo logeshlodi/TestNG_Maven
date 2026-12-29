@@ -26,6 +26,9 @@
 		<assertj.version>3.27.7</assertj.version>
 		<h2.version>2.6.260</h2.version>
 		<httpclient5.version>5.7</httpclient5.version>
+		<!-- Allure reports (reporting.AllureReportTest, docs/allure-reports.md) -->
+		<allure.version>3.2.0</allure.version>
+		<aspectj.version>1.9.27</aspectj.version>
 
 		<maven-compiler.version>3.16.0</maven-compiler.version>
 		<!-- Stay on Surefire 3.5.x: from 3.6.0 Surefire runs TestNG through the JUnit Platform and
@@ -104,6 +107,14 @@
 			<version>${httpclient5.version}</version>
 			<scope>test</scope>
 		</dependency>
+		<!-- Allure: the TestNG listener writes target/allure-results; the HTML report is built from it.
+		     It registers itself through ServiceLoader, so every suite produces Allure results. -->
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-testng</artifactId>
+			<version>${allure.version}</version>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -151,12 +162,25 @@
 					<suiteXmlFiles>
 						<suiteXmlFile>${suite}</suiteXmlFile>
 					</suiteXmlFiles>
+					<!-- AspectJ weaves the @Step and @Attachment annotations so each call shows up in the
+					     Allure report. Without the agent the tests still run; they just lose those steps. -->
+					<argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
 					<systemPropertyVariables>
+						<!-- Where the Allure listener writes its results -->
+						<allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
 						<!-- Apache POI logs through Log4j's API; this simple logger avoids a
 						     "could not find a logging provider" warning without adding Log4j Core. -->
 						<log4j2.loggerContextFactory>org.apache.logging.log4j.simple.SimpleLoggerContextFactory</log4j2.loggerContextFactory>
 					</systemPropertyVariables>
 				</configuration>
+				<dependencies>
+					<!-- Makes Maven download the weaver, so the javaagent path above exists -->
+					<dependency>
+						<groupId>org.aspectj</groupId>
+						<artifactId>aspectjweaver</artifactId>
+						<version>${aspectj.version}</version>
+					</dependency>
+				</dependencies>
 			</plugin>
 		</plugins>
 	</build>
