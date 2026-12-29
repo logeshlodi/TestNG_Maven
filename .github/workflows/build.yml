@@ -77,6 +77,7 @@ jobs:
           - sequential.xml
           - testng.xml
           - testng-features.xml
+          - allure.xml
         include:
           # These two fail ON PURPOSE; the step checks that exactly the expected tests fail.
           - suite: always-run-enabled.xml
@@ -111,6 +112,41 @@ jobs:
         with:
           name: testng-reports-suite-${{ matrix.suite }}
           path: target/surefire-reports
+          if-no-files-found: ignore
+
+  allure-report:
+    # Lesson: Allure reports (docs/allure-reports.md). Runs suites/allure.xml, checks that the results
+    # hold labels, steps and attachments, and builds the HTML report you can download from the run.
+    name: Allure report
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ALLURE_VERSION: 2.46.2
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run suites/allure.xml
+        run: ./mvnw -B -ntp test -Dsuite=suites/allure.xml
+      - name: Check the Allure results
+        run: python3 -I .github/scripts/allure-check.py target/allure-results
+      - name: Build the HTML report with the Allure command line (from Maven Central)
+        run: |
+          curl -fsSL -o allure.zip "https://repo1.maven.org/maven2/io/qameta/allure/allure-commandline/${ALLURE_VERSION}/allure-commandline-${ALLURE_VERSION}.zip"
+          unzip -q allure.zip -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/allure-${ALLURE_VERSION}/bin/allure" generate target/allure-results -o target/allure-report --clean
+          test -f target/allure-report/index.html
+      - name: Upload the Allure report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: |
+            target/allure-results
+            target/allure-report
           if-no-files-found: ignore
 
   browser-suite:

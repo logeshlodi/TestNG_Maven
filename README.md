@@ -192,6 +192,8 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 - `target/surefire-reports/index.html`: TestNG's full report.
 - `target/surefire-reports/emailable-report.html`: one-page summary.
 - `target/screenshots/`: screenshots of failed browser tests.
+- `target/allure-results/`: Allure results from every run; build the HTML report as
+  [docs/allure-reports.md](docs/allure-reports.md) shows.
 - CI keeps all of these as artifacts on each run.
 
 ## Documentation
@@ -206,6 +208,7 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 | [Live practice sites](docs/live-sites.md) | Which public page each example opens, how CI runs them, what changed in December 2026 |
 | [More ways: laptop examples](docs/laptop-files.md) | Earlier laptop examples kept as a second approach next to the modernized ones |
 | [Migration notes](docs/migration-notes.md) | Old and new names of every package, class, suite and doc after the December 2026 naming pass |
+| [Allure reports](docs/allure-reports.md) | Lesson 38: steps, attachments, labels and categories, how to build the report, interview questions |
 
 ## Best practices shown here
 

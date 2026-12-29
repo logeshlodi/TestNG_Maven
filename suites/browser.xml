@@ -56,6 +56,11 @@
       <class name="io.github.logeshlodi.testng.driver.WrapperTest"/>
     </classes>
   </test>
+  <test name="Allure reports with a browser">
+    <classes>
+      <class name="io.github.logeshlodi.testng.reporting.AllureBrowserTest"/>
+    </classes>
+  </test>
   <suite-files>
     <suite-file path="parameters.xml"/>
   </suite-files>
