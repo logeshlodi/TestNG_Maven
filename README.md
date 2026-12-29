@@ -200,6 +200,7 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 |-------|--------------|
 | [Learning roadmap](docs/learning-roadmap.md) | 37 steps from installation to CI, with the file and command for each |
 | [Interview preparation](docs/interview-prep.md) | Beginner to advanced questions with answers for 15 topics, scenarios |
+| [How to explain this repo](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview) | A two-minute answer, design choices, one problem solved and follow-up questions |
 | [Framework design](docs/framework-design.md) | Why each piece exists, when not to use it, trade-offs |
 | [Setup and troubleshooting](docs/setup-and-troubleshooting.md) | Install, IDEs (IntelliJ, Eclipse, VS Code), Docker, CI, common errors |
 | [Modernization report](docs/modernization-report.md) | What changed in December 2026 and why, validation results, risks |

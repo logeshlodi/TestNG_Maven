@@ -8,6 +8,9 @@
   before it clicks Save. The nightly live run on Dec 28 failed with `ElementClickInterceptedException`
   because the overlay was still covering the button.
 - `LICENSE`: the repository now has the MIT licence, like the other learning repositories.
+- `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute
+  answer, design choices, one problem solved, follow-up questions, what I would improve), in the
+  contents list and linked from the README's Documentation table.
 
 ### Every common control and more TestNG features (December 2026)
 
