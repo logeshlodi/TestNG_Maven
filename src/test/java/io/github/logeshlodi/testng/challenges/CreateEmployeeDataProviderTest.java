@@ -54,7 +54,11 @@ public class CreateEmployeeDataProviderTest extends BaseTest {
 		driver.findElement(By.name("lastName")).sendKeys(lastName);
 		String employeeId = uniqueEmployeeId();
 		typeOver(driver.findElement(EMPLOYEE_ID), employeeId);
-		driver.findElement(By.cssSelector("button[type='submit']")).click();
+		// Typing the id makes the form check it on the server and cover itself with a loading overlay
+		// for a moment; a click on Save during that time lands on the overlay
+		// (ElementClickInterceptedException, seen in the nightly run on Dec 28 2026). Wait it out.
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(FORM_LOADER));
+		wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button[type='submit']"))).click();
 
 		// Saving opens the new employee's "Personal Details", which loads the name a moment later.
 		wait.until(ExpectedConditions.urlContains("/pim/viewPersonalDetails/empNumber/"));
@@ -62,6 +66,9 @@ public class CreateEmployeeDataProviderTest extends BaseTest {
 		assertThat(driver.findElement(By.name("lastName")).getDomProperty("value")).isEqualTo(lastName);
 		assertThat(driver.findElement(EMPLOYEE_ID).getDomProperty("value")).isEqualTo(employeeId);
 	}
+
+	/** The overlay OrangeHRM puts over a form while it talks to the server. */
+	public static final By FORM_LOADER = By.cssSelector(".oxd-form-loader");
 
 	/** The input after the "Employee Id" label, on the add form and on the saved record. */
 	public static final By EMPLOYEE_ID = By.xpath("//label[text()='Employee Id']/../following-sibling::div//input");

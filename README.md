@@ -226,3 +226,7 @@ relative locators and WebDriver BiDi lessons, accessibility checks. See the
 ## Contributing and security
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE).

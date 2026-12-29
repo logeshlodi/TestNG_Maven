@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Audit fixes (December 29, 2026)
+
+- `challenges.CreateEmployeeDataProviderTest` waits for OrangeHRM's form loading overlay to go
+  before it clicks Save. The nightly live run on Dec 28 failed with `ElementClickInterceptedException`
+  because the overlay was still covering the button.
+- `LICENSE`: the repository now has the MIT licence, like the other learning repositories.
+
 ### Every common control and more TestNG features (December 2026)
 
 - `suites/controls.xml`: 15 new classes in `selenium/`, one per control the browser examples did not
