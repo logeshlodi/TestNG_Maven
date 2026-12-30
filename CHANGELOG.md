@@ -6,7 +6,8 @@
 
 - `challenges.CreateEmployeeDataProviderTest` waits for OrangeHRM's form loading overlay to go
   before it clicks Save. The nightly live run on Dec 28 failed with `ElementClickInterceptedException`
-  because the overlay was still covering the button.
+  because the overlay was still covering the button. `database.CreateEmployeeDatabaseTest` had the same
+  click and failed the same way on Dec 30; both now use `clickSaveWhenReady`.
 - `LICENSE`: the repository now has the MIT licence, like the other learning repositories.
 - `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute
   answer, design choices, one problem solved, follow-up questions, what I would improve), in the
