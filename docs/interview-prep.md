@@ -3,6 +3,7 @@
 Questions for each major topic in this repo, from beginner to advanced, with short model answers.
 Say the answers out loud, then open the file named in brackets and check yourself.
 
+- [How to explain this repo in an interview](#how-to-explain-this-repo-in-an-interview)
 - [1. TestNG annotations and execution order](#1-testng-annotations-and-execution-order)
 - [2. Dependencies, groups and test selection](#2-dependencies-groups-and-test-selection)
 - [3. Assertions](#3-assertions)
@@ -18,6 +19,68 @@ Say the answers out loud, then open the file named in brackets and check yoursel
 - [13. Maven, CI/CD and reporting](#13-maven-cicd-and-reporting)
 - [14. Database testing](#14-database-testing)
 - [15. Scenario questions](#15-scenario-questions)
+
+---
+
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my TestNG and Selenium learning repository. It goes from the first `@Test` to a small framework
+that runs on a Selenium Grid in CI, and I modernized it in December 2026. It runs on Java 21 (CI on 21 and
+25), TestNG 7.13.0, Selenium 4.55.0 with Selenium Manager, AssertJ 3.27.7, Apache POI 6.0.1 for Excel data and
+H2 for the JDBC lesson, built with the Maven wrapper. The code sits under `io.github.logeshlodi.testng`:
+`config` and `framework` in `src/main`, and topic packages such as `basics`, `selenium`, `challenges`,
+`database` and `grid` in `src/test`. TestNG XML suites in `suites/` decide what runs: `./mvnw test` runs the
+offline suite, and `-Dsuite=suites/browser.xml` runs every browser example. GitHub Actions runs the offline
+suite on Ubuntu and Windows, starts every topic suite on its own, runs the browser examples in Chrome and
+Firefox on local copies of the practice pages, and runs the Grid suite in Docker. It shows that I can design a
+framework and also explain each TestNG feature behind it."
+
+**Design choices and why**
+
+- **Surefire pinned to 3.5.6** in `pom.xml`. From 3.6.0 Surefire runs TestNG through the JUnit Platform and
+  no longer reads `suiteXmlFiles`, and suites are the heart of this repo. The cost is staying on an older
+  plugin line.
+- **`framework.DriverFactory` with a `ThreadLocal<WebDriver>`.** Each test thread gets its own browser, so
+  parallel suites are safe. The trade-off: hidden state, and a forgotten `quit()` leaks browsers.
+- **`config.Settings`** reads an environment variable first, then a `-D` property (`BROWSER`, `HEADLESS`,
+  `GRID_URL`, `PRACTICE_SITE`). The same tests run locally, headless in CI or on a Grid.
+- **Live sites by default, local copies in CI.** `support.Site` and `support.LocalSite` serve copies with the
+  same ids and texts, so a demo site that is down cannot block a merge. A weekly live run still checks the
+  real pages, without blocking.
+- **Accounts are optional.** Cloud examples such as `grid.SauceLabsFrameTest` throw `SkipException` when
+  their settings are missing, instead of failing.
+
+**One problem I solved**
+
+- **Situation:** the old code held a Sauce Labs key (committed since 2021), an SMTP password and a database
+  login.
+- **Task:** take every secret out of the code without losing the cloud, e-mail and database examples.
+- **Action:** in PRs #10 and #11 I moved them to environment variables read by `config.Settings`
+  (`SAUCE_USERNAME`, `SAUCE_ACCESS_KEY`, `SMTP_PASSWORD`, `DB_PASSWORD` and others), and the examples skip
+  themselves without them.
+- **Result:** no password or key lives in the repo now. The old values stay in git history, so the
+  modernization report lists rotating them as the remaining high-priority step.
+
+**Follow-up questions to expect**
+
+- *How do you run one topic?* `./mvnw test -Dsuite=suites/groups.xml`, or one class with
+  `-Dtest=DropdownTest`. [README, `suites/`]
+- *How do you check a suite that fails on purpose?* CI runs `always-run-enabled.xml` and
+  `learning-failures.xml` and checks for exactly the expected failures. [`.github/workflows/build.yml`]
+- *How do you retry a flaky test?* `basics.RetryAnalyzer` implements `IRetryAnalyzer`; track retried tests,
+  or flakiness hides. [`docs/framework-design.md`]
+- *A click failed with `ElementClickInterceptedException`. What do you do?* Find what covers the element.
+  `challenges.CreateEmployeeDataProviderTest` waits for OrangeHRM's `.oxd-form-loader` overlay to go before Save.
+- *Where are screenshots of failures?* `support.ScreenshotOnFailureListener` writes them to
+  `target/screenshots/`, and CI keeps them as artifacts.
+
+**If they ask what you would improve**
+
+- Properties files per environment, read by `Settings`.
+- Checkstyle and SpotBugs in CI, and an Allure report published as a CI artifact.
+- Testcontainers MySQL for the database lesson.
 
 ---
 

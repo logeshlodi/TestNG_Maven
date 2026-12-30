@@ -45,7 +45,7 @@ public class CreateEmployeeDatabaseTest extends BaseTest {
 
 		CreateEmployeeDataProviderTest.typeOver(driver.findElement(CreateEmployeeDataProviderTest.EMPLOYEE_ID),
 				CreateEmployeeDataProviderTest.uniqueEmployeeId());
-		driver.findElement(By.cssSelector("button[type='submit']")).click();
+		CreateEmployeeDataProviderTest.clickSaveWhenReady(wait);
 
 		// The saved record's page: read its id from the page, as you would a new lead's or order's.
 		wait.until(ExpectedConditions.urlContains("/pim/viewPersonalDetails/empNumber/"));
