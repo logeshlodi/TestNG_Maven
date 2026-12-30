@@ -40,5 +40,6 @@
   <suite-files>
     <!-- Retries need a suite-level listener, so they have their own suite file. -->
     <suite-file path="rerun-failed-tests.xml"/>
+    <suite-file path="test-design.xml"/>
   </suite-files>
 </suite>

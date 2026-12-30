@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Test design techniques: equivalence partitions, boundaries, a decision table, state transitions and
+     pairwise cases, each as data providers. No browser and no network. -->
+<suite name="Test design techniques">
+  <test name="Partitions, boundaries, decision table, states, pairwise">
+    <classes>
+      <class name="io.github.logeshlodi.testng.testdesign.TransferLimitTest"/>
+      <class name="io.github.logeshlodi.testng.testdesign.FraudDecisionTest"/>
+      <class name="io.github.logeshlodi.testng.testdesign.CardLifecycleTest"/>
+      <class name="io.github.logeshlodi.testng.testdesign.PairwiseCheckoutTest"/>
+    </classes>
+  </test>
+</suite>
