@@ -4,6 +4,7 @@
 ![Java 21](https://img.shields.io/badge/Java-21-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-43B02A)
 ![TestNG 7.13](https://img.shields.io/badge/TestNG-7.13-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A learning repository for **TestNG** and **Selenium WebDriver** with **Maven**, from the first
 `@Test` to a small enterprise-style framework running on a Selenium Grid in CI. Every example is a

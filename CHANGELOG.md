@@ -11,6 +11,7 @@
 - `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute
   answer, design choices, one problem solved, follow-up questions, what I would improve), in the
   contents list and linked from the README's Documentation table.
+- README: an MIT licence badge next to the other badges.
 
 ### Every common control and more TestNG features (December 2026)
 
