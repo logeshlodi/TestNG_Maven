@@ -116,6 +116,7 @@ ones: [docs/migration-notes.md](docs/migration-notes.md).
 | `./mvnw test -Dsuite=suites/learning-failures.xml` | Tests that fail on purpose, to read failure reports |
 | `./mvnw test -Dsuite=suites/controls.xml` | One example for every common web control (check boxes to geolocation), on the live practice sites |
 | `./mvnw test -Dsuite=suites/testng-features.xml` | More TestNG features: factories, `dependsOnGroups`, data-provider classes, listeners and interceptors |
+| `./mvnw test -Dsuite=suites/test-design.xml` | Test design techniques: partitions, boundaries, a decision table, state transitions, pairwise ([notes](docs/test-design-techniques.md)) |
 
 ## Suite XML files: one per way to start the tests
 
@@ -146,6 +147,7 @@ its own" checks in `build.yml`).
 | `suites/testng.xml` (`TestNG_Maven/testng.xml`) | The "run one class" suite: change the class inside to run any single example | `./mvnw test -Dsuite=suites/testng.xml` |
 | `suites/learning-failures.xml` | Tests that fail on purpose, to read failure reports | `./mvnw test -Dsuite=suites/learning-failures.xml` |
 | `suites/offline.xml` | Default for `./mvnw test`: all TestNG basics without a browser | `./mvnw test` |
+| `suites/test-design.xml` | Equivalence partitions, boundary values, decision table, state transitions, pairwise | `./mvnw test -Dsuite=suites/test-design.xml` |
 | `suites/controls.xml` (new, Dec 2026) | Every common web control: check boxes, radios, text areas, custom drop-down, nested frames, mouse actions, slider, keyboard, scrolling, dynamic elements, basic auth, broken links and images, paginated table, cookies, screenshots, tooltips, geolocation ([list](docs/live-sites.md#every-common-control-added-december-2026)) | `./mvnw test -Dsuite=suites/controls.xml` |
 | `suites/testng-features.xml` (new, Dec 2026) | `@Factory`, `@BeforeGroups`/`dependsOnGroups`, `ITestContext`, `dataProviderClass`, `Iterator` and per-method providers, `ISuiteListener`, `IInvokedMethodListener`, `IMethodInterceptor` | `./mvnw test -Dsuite=suites/testng-features.xml` |
 | `suites/browser.xml`, `firefox.xml`, `desktop.xml` | All browser examples; Firefox-only; needs a screen | see [Running tests](#running-tests) |
