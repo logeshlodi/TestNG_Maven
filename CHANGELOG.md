@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Beginner kit (January 2027)
+
+- The same beginner kit as in the other learning repositories:
+  - `docs/learning/`: [start here](docs/learning/start-here.md), a [learning order](docs/learning/README.md)
+    with Read, Run, Try and Check for each step, chapters 0 to 4 in plain English with a cricket comparison
+    for every idea, a [chapter template](docs/learning/chapter-template.md) and a [glossary](docs/learning/glossary.md);
+  - a worked example on a one-day chase: the test data `testdata/cricket-batters.csv`, the package `cricket`
+    (`StrikeRate`, `Batter`, `Innings`, and `StrikeRateTest` and `InningsTest`: a `@DataProvider` from the CSV
+    file, `smoke` and `regression` groups, `dependsOnMethods` and `expectedExceptions`) and
+    `suites/cricket-worked-example.xml`, which `offline.xml` includes and CI also runs on its own. Teams and
+    players are made up;
+  - [cheat sheet](docs/cheat-sheet.md), [architecture](docs/architecture.md) with three Mermaid diagrams, an
+    [enhancement plan](docs/enhancement-plan.md), and a "worked example" section in
+    [interview-prep.md](docs/interview-prep.md).
+- CI: new `docs.yml` (links and anchors, Markdown rules, Mermaid diagrams, actionlint) and `security.yml`
+  (CodeQL for Java and the workflows, gitleaks on each change's commits, dependency review), and a test
+  summary on the run's page after the offline, Allure, browser and Grid suites. The Grid job runs its two
+  suites as two steps, so each gets its own summary.
+
 ### Audit fixes (December 29, 2026)
 
 - `challenges.CreateEmployeeDataProviderTest` waits for OrangeHRM's form loading overlay to go

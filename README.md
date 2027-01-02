@@ -10,6 +10,22 @@ A learning repository for **TestNG** and **Selenium WebDriver** with **Maven**, 
 `@Test` to a small enterprise-style framework running on a Selenium Grid in CI. Every example is a
 runnable test that checks its result, and every topic ends with interview questions.
 
+## New here? Start with the beginner kit
+
+Never tested software, or never written Java? Go to **[Start here](docs/learning/start-here.md)**. It
+picks a path for you (school student, fresher, manual tester, automation engineer) and tells you what
+to skip for now.
+
+| You want | Read |
+| --- | --- |
+| The order to learn in, step by step | [Learning order](docs/learning/README.md): Read, Run, Try and Check for each step |
+| Your first real tests, explained slowly | [Worked example: the cricket scorecard](docs/learning/worked-example-cricket.md) |
+| Plain-English chapters with cricket comparisons | [Chapter 0: start from zero](docs/learning/00-start-from-zero.md) to [Chapter 4](docs/learning/04-grid-cloud-ci-reports.md) |
+| Commands and code on one page | [Cheat sheet](docs/cheat-sheet.md) |
+| Any word you do not know | [Glossary](docs/learning/glossary.md) |
+| How the parts fit together | [Architecture](docs/architecture.md): three diagrams |
+| What to improve next | [Enhancement plan](docs/enhancement-plan.md) |
+
 ## Learning objectives
 
 - Write and organise TestNG tests: annotations, priority, dependencies, groups, suites.
@@ -77,6 +93,7 @@ learn-testng/                    repository root, the Maven project
     │   └── driver/              keyword-style wrapper
     └── test/
         ├── java/io/github/logeshlodi/testng/
+        │   ├── cricket/         the beginner worked example: strike rate and an innings, ball by ball
         │   ├── basics/          annotations, priority, groups, asserts, data, retries, parallel
         │   ├── selenium/        locators, dropdowns, alerts, waits, frames, windows, tables…
         │   ├── challenges/      downloads, uploads, calendars, notifications, Grid
@@ -88,7 +105,7 @@ learn-testng/                    repository root, the Maven project
         │   └── support/         live or local site (Site), local server, BaseTest, screenshot listener
         └── resources/
             ├── site/                    local copies of the live practice pages, one folder per site
-            └── testdata/                Excel data
+            └── testdata/                Excel and CSV data
 docs/                            roadmap, interview prep, design, setup, modernization report
 .github/                         CI workflows, Dependabot, templates
 ```
@@ -104,6 +121,7 @@ ones: [docs/migration-notes.md](docs/migration-notes.md).
 | Command | Runs |
 |---------|------|
 | `./mvnw test` | `offline.xml`: TestNG basics, assertions, retries, Excel, JDBC (no browser) |
+| `./mvnw test -Dsuite=suites/cricket-worked-example.xml` | The beginner [cricket worked example](docs/learning/worked-example-cricket.md) (no browser) |
 | `./mvnw test -Dsuite=suites/browser.xml` | All browser examples, on the live practice sites |
 | `./mvnw test -Dsuite=suites/browser.xml -DPRACTICE_SITE=local` | The same on the local copies (no internet) |
 | `./mvnw test -Dsuite=suites/groups.xml` | One topic suite (all of them: [Suite XML files](#suite-xml-files-one-per-way-to-start-the-tests)) |
@@ -149,6 +167,7 @@ its own" checks in `build.yml`).
 | `suites/learning-failures.xml` | Tests that fail on purpose, to read failure reports | `./mvnw test -Dsuite=suites/learning-failures.xml` |
 | `suites/offline.xml` | Default for `./mvnw test`: all TestNG basics without a browser | `./mvnw test` |
 | `suites/test-design.xml` | Equivalence partitions, boundary values, decision table, state transitions, pairwise | `./mvnw test -Dsuite=suites/test-design.xml` |
+| `suites/cricket-worked-example.xml` (new, Jan 2027) | The beginner worked example: a `@DataProvider` from a CSV file, `smoke` and `regression` groups, `dependsOnMethods`, `expectedExceptions` ([walk-through](docs/learning/worked-example-cricket.md)) | `./mvnw test -Dsuite=suites/cricket-worked-example.xml` |
 | `suites/controls.xml` (new, Dec 2026) | Every common web control: check boxes, radios, text areas, custom drop-down, nested frames, mouse actions, slider, keyboard, scrolling, dynamic elements, basic auth, broken links and images, paginated table, cookies, screenshots, tooltips, geolocation ([list](docs/live-sites.md#every-common-control-added-december-2026)) | `./mvnw test -Dsuite=suites/controls.xml` |
 | `suites/testng-features.xml` (new, Dec 2026) | `@Factory`, `@BeforeGroups`/`dependsOnGroups`, `ITestContext`, `dataProviderClass`, `Iterator` and per-method providers, `ISuiteListener`, `IInvokedMethodListener`, `IMethodInterceptor` | `./mvnw test -Dsuite=suites/testng-features.xml` |
 | `suites/browser.xml`, `firefox.xml`, `desktop.xml` | All browser examples; Firefox-only; needs a screen | see [Running tests](#running-tests) |
@@ -203,6 +222,10 @@ The compose file uses host networking (Linux). On Docker Desktop, see the commen
 
 | Guide | What's in it |
 |-------|--------------|
+| [Beginner kit](docs/learning/start-here.md) | Start here, learning order, chapters 0 to 4, cricket worked example, glossary |
+| [Cheat sheet](docs/cheat-sheet.md) | Commands, annotations, `@Test` attributes, data, asserts and suite XML on one page |
+| [Architecture](docs/architecture.md) | Three diagrams: the parts, one test run, what CI does |
+| [Enhancement plan](docs/enhancement-plan.md) | Where the repository stands and what to improve next |
 | [Learning roadmap](docs/learning-roadmap.md) | 37 steps from installation to CI, with the file and command for each |
 | [Interview preparation](docs/interview-prep.md) | Beginner to advanced questions with answers for 15 topics, scenarios |
 | [How to explain this repo](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview) | A two-minute answer, design choices, one problem solved and follow-up questions |

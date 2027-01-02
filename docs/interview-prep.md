@@ -4,6 +4,7 @@ Questions for each major topic in this repo, from beginner to advanced, with sho
 Say the answers out loud, then open the file named in brackets and check yourself.
 
 - [How to explain this repo in an interview](#how-to-explain-this-repo-in-an-interview)
+- [0. The worked example: a cricket scorecard](#0-the-worked-example-a-cricket-scorecard)
 - [1. TestNG annotations and execution order](#1-testng-annotations-and-execution-order)
 - [2. Dependencies, groups and test selection](#2-dependencies-groups-and-test-selection)
 - [3. Assertions](#3-assertions)
@@ -81,6 +82,24 @@ framework and also explain each TestNG feature behind it."
 - Properties files per environment, read by `Settings`.
 - Checkstyle and SpotBugs in CI, and an Allure report published as a CI artifact.
 - Testcontainers MySQL for the database lesson.
+
+---
+
+## 0. The worked example: a cricket scorecard
+
+- **B: Walk me through one test you wrote.** "A one-day chase at 182 for 3. `@BeforeMethod` builds a fresh
+  match for every test, then `firstBallIsAFour` scores a four and checks the score, the overs and the
+  batter's runs and balls. The later tests depend on it, so if the first ball is scored wrongly they are
+  skipped instead of failing for the same reason." (`cricket/InningsTest`)
+- **B: How do you run one test method with many rows of data?** A `@DataProvider` reads
+  `testdata/cricket-batters.csv` and returns one row per batter, with the expected strike rate on the same
+  row. The test runs once per row, and a new batter is a new line in the file. (`cricket/StrikeRateTest`)
+- **I: How does a suite run only the smoke tests?** `<groups><run><include name="smoke"/></run></groups>`
+  in a `<test>` block. The `@BeforeMethod` needs `alwaysRun = true`, or the group filter leaves it out and
+  the tests fail with an empty match. (`suites/cricket-worked-example.xml`)
+- **I: What would you test at the edges?** 0 runs off 0 balls (no division by zero), negative runs
+  (refused with `expectedExceptions`), strike rotation on an odd number of runs and at the end of an over,
+  and no ball after the target is reached.
 
 ---
 

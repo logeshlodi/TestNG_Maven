@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  The beginner worked example (docs/learning/worked-example-cricket.md): a one-day chase scored ball
+  by ball, with made-up teams and players. No browser and no network.
+
+  The same two classes run twice, once per group, the way a team runs a quick smoke check first and
+  the full regression after it. Group names are case-sensitive: "smoke" here is not the "Smoke" group
+  of basics.GroupsTest.
+
+    ./mvnw test -Dsuite=suites/cricket-worked-example.xml
+-->
+<suite name="Cricket worked example">
+  <listeners>
+    <listener class-name="io.github.logeshlodi.testng.basics.LoggingTestListener"/>
+  </listeners>
+  <test name="Smoke: the quick checks first">
+    <groups>
+      <run>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="io.github.logeshlodi.testng.cricket.StrikeRateTest"/>
+      <class name="io.github.logeshlodi.testng.cricket.InningsTest"/>
+    </classes>
+  </test>
+  <test name="Regression: every check">
+    <groups>
+      <run>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="io.github.logeshlodi.testng.cricket.StrikeRateTest"/>
+      <class name="io.github.logeshlodi.testng.cricket.InningsTest"/>
+    </classes>
+  </test>
+</suite>

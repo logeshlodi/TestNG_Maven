@@ -1,7 +1,7 @@
 # Modernization report
 
-December 2026. The repo was modernized in three pull requests: #11 (security and build),
-#12 (runnable examples, practice site, framework, Grid) and #13 (documentation), on top of #10
+December 2026. The repo was modernized in three pull requests: #11 (security and build), #12
+(runnable examples, practice site, framework, Grid) and #13 (documentation), on top of #10
 (Sauce Labs key out of the code).
 
 ## Executive summary

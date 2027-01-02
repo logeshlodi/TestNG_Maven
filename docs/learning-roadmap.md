@@ -1,5 +1,9 @@
 # Learning roadmap
 
+New to testing? Start with the [beginner kit](learning/start-here.md): plain-English chapters, a
+[cricket worked example](learning/worked-example-cricket.md) and a [learning order](learning/README.md)
+that groups these steps into four chapters.
+
 Work through the steps in order. Each step names the files to read and the command that runs them.
 All commands run from the repository root. On Windows use `mvnw.cmd` instead of `./mvnw`.
 Class paths such as `basics/PriorityTest` are relative to `src/test/java/io/github/logeshlodi/testng`
@@ -12,6 +16,7 @@ Some topics have a second way to do the same thing, from earlier laptop examples
 
 | # | Topic | Read | Run |
 |---|-------|------|-----|
+| 0 | Worked example: a cricket scorecard | [Worked example](learning/worked-example-cricket.md), `cricket/StrikeRateTest`, `cricket/InningsTest` | `-Dsuite=suites/cricket-worked-example.xml` |
 | 1 | Installation | [Setup](setup-and-troubleshooting.md) | `java -version`, `./mvnw -v` |
 | 2 | Project setup | `pom.xml`, `.mvn/wrapper`, `.gitignore` | `./mvnw test` |
 | 3 | TestNG basics: `@Test`, annotation order | `basics/AnnotationOrderTest` | `-Dsuite=suites/annotation-order.xml` |

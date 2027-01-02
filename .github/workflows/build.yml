@@ -42,6 +42,9 @@ jobs:
           cache: maven
       - name: Compile and run the offline suite
         run: ./mvnw -B -ntp verify
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Offline suite on ${{ matrix.os }}, Java ${{ matrix.java }}" 'target/surefire-reports/TEST-*.xml'
       - name: Upload TestNG reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -78,6 +81,7 @@ jobs:
           - testng.xml
           - testng-features.xml
           - allure.xml
+          - cricket-worked-example.xml
         include:
           # These two fail ON PURPOSE; the step checks that exactly the expected tests fail.
           - suite: always-run-enabled.xml
@@ -131,6 +135,9 @@ jobs:
           cache: maven
       - name: Run suites/allure.xml
         run: ./mvnw -B -ntp test -Dsuite=suites/allure.xml
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Allure suite" 'target/surefire-reports/TEST-*.xml'
       - name: Check the Allure results
         run: python3 -I .github/scripts/allure-check.py target/allure-results
       - name: Build the HTML report with the Allure command line (from Maven Central)
@@ -169,6 +176,9 @@ jobs:
           cache: maven
       - name: Run the browser suite
         run: ./mvnw -B -ntp test -Dsuite=suites/browser.xml
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Browser suite on ${{ matrix.browser }}" 'target/surefire-reports/TEST-*.xml'
       - name: Run the controls suite (every common control, added Dec 2026)
         run: |
           set +e
@@ -178,6 +188,9 @@ jobs:
       - name: Run the Firefox examples
         if: matrix.browser == 'firefox'
         run: ./mvnw -B -ntp test -Dsuite=suites/firefox.xml
+      - name: Test summary on the run's page
+        if: always() && matrix.browser == 'firefox'
+        run: python3 .github/scripts/test-summary.py "Firefox examples" 'target/surefire-reports/TEST-*.xml'
       - name: Run the desktop example on a virtual screen
         if: matrix.browser == 'chrome'
         env:
@@ -217,10 +230,16 @@ jobs:
           done
           docker compose logs
           exit 1
-      - name: Run the Grid suite and the browser suite on the Grid
-        run: |
-          ./mvnw -B -ntp test -Dsuite=suites/grid.xml
-          ./mvnw -B -ntp test -Dsuite=suites/browser.xml
+      - name: Run the Grid suite
+        run: ./mvnw -B -ntp test -Dsuite=suites/grid.xml
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Grid suite" 'target/surefire-reports/TEST-*.xml'
+      - name: Run the browser suite on the Grid
+        run: ./mvnw -B -ntp test -Dsuite=suites/browser.xml
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Browser suite on the Grid" 'target/surefire-reports/TEST-*.xml'
       - name: Stop the Grid
         if: always()
         run: docker compose down
